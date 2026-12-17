@@ -1,0 +1,52 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5
+177,140,1,Sl No.,Name of the sampled HCF (Except MCHs),Number of Registration counters,Number of OPD patients during 2021-22,Avg daily patient load per Registration counter
+177,140,2,DHQHs
+177,140,3,1,Cheyyar,2,"5,16,262",707
+177,140,4,2,Erode,4,"5,74,045",393
+177,140,5,3,Kumbakonam,3,"5,75,534",526
+177,140,6,4,Perambalur,3,"4,19,092",383
+177,140,7,5,Periyakulam,2,"3,22,390",442
+177,140,8,TKHs
+177,140,9,6,Andipatti,1,"2,06,647",566
+177,140,10,7,Bhavani,1,"1,23,562",339
+177,140,11,8,Karai,1,"57,433",157
+177,140,12,9,Manmangalam,1,"1,57,600",432
+177,140,13,10,Orathanadu,2,"1,67,551",230
+177,140,14,11,Thandarampattu,1,"1,40,537",385
+177,140,15,NTKHs
+177,140,16,12,Chinnamanur,1,"2,02,452",555
+177,140,17,13,Kavandapadi,2,"99,768",137
+177,140,18,14,Thanipadi,1,"2,27,950",625
+177,140,19,15,Thirukkattupalli,2,"1,55,381",213
+177,140,20,16,Velayuthapalayam,1,"1,71,134",469
+177,140,21,Block PHCs
+177,140,22,17,Chennimalai,2,"65,157",89
+177,140,23,18,Chinnadharapuram,2,"82,605",113
+177,140,24,19,Karapattu,1,"71,364",196
+177,140,25,20,Modakurichi,2,"1,13,475",155
+177,140,26,21,Naducauvery,1,"51,016",140
+177,140,27,22,Nammiyampattu,1,"66,931",183
+177,140,28,23,Sivagiri,1,"93,532",256
+177,140,29,24,Thingalur,1,"38,030",104
+177,140,30,25,Vallam,2,"44,085",60
+177,140,31,26,Vettavalam,1,"1,22,487",336
+178,141,1,Sl No.,Name of the sampled HCF (Except MCHs),Number of Registration counters,Number of OPD patients during 2021-22,Avg daily patient load per Registration counter
+178,141,2,Upgraded PHCs
+178,141,3,27,Ammapalayam,2,"59,224",81
+178,141,4,28,Jamunamarathur,2,"1,08,113",148
+178,141,5,29,Kadamalaigundu,1,"48,469",133
+178,141,6,Rural PHCs
+178,141,7,30,Chakkarapalli,1,"44,567",122
+178,141,8,31,Kadavur,2,"63,422",87
+178,141,9,32,Kaikalathur,1,"43,118",118
+178,141,10,33,Kurangani,1,"12,778",35
+178,141,11,34,Poondi,1,"40,531",111
+178,141,12,35,Santhavasal,1,"79,148",217
+178,141,13,Urban PHCs
+178,141,14,36,Erode (Gandhiji Road),1,"56,855",156
+178,141,15,37,Gobichettipalayam,1,"44,000",121
+178,141,16,38,Karur Town,1,"66,738",183
+178,141,17,39,Kumbakonam (EVRM),1,"37,165",102
+178,141,18,40,Thanjavur (Kallukulam),1,"53,587",147
+178,141,19,41,Theni Town,1,"49,675",136
+178,141,20,42,Tiruvannamalai (Central),2,"1,04,400",143

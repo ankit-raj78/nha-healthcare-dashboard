@@ -1,0 +1,71 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+277,237,1,Sl. No.,Barcode No,Department,Device Name,Manufacturer,Purchase value (in ₹),Installation Date,Contract Status,Current Status
+277,237,2,1,229968,Orthopedic OT,Anaesthesia Workstation,Meditec International England Ltd,590000,21-06-2019,No warranty/ cmc/ amc,Not working
+277,237,3,2,229939,Labor Room,"Light, Examination",Medinain,41720,31-03-2021,Under warranty,Not working
+277,237,4,3,149365,Chest & TB,"Pulse Oximeter, High End",Covidien,49404,28-06-2019,No warranty/ cmc/ amc,Not working
+277,237,5,4,149366,Chest & TB,"Pulse Oximeter, High End",Covidien,49404,28-07-2019,No warranty/ cmc/ amc,Not working
+277,237,6,5,129400,PICU,Syringe Infusion Pump,Mindray,23800,02-02-2021,Under warranty,Not working
+277,237,7,6,129399,PICU,Syringe Infusion Pump,Mindray,23800,02-02-2021,Under warranty,Not working
+277,237,8,7,129572,Pediatric Ward,Multipara Monitor,Schiller,154000,,No warranty/ cmc/ amc,Not working
+277,237,9,8,129574,Pediatric Ward,Syringe Infusion Pump,Plenumtek,27699,,Under warranty,Not working
+277,237,10,9,177702,Blood Bank,Platelet Incubator,Remi,165000,,Under warranty,Not working
+277,237,11,10,177672,ENT OT,Micro Motor Drill,Stryker,1203111,,Under warranty,Not working
+277,237,12,11,177689,SNCU,Radiant Heat Warmer,Phoenix,26631,01-09-2019,Under warranty,Not working
+277,237,13,12,177678,SNCU,Radiant Heat Warmer,Phonix Medical,26631,01-10-2019,Under warranty,Not working
+277,237,14,13,177620,Pediatric Ward,Multipara Monitor,Schiller,154000,,No warranty/ cmc/ amc,Not working
+277,237,15,14,177697,Surgery OT,Bowl Steriliser,Geeta Industries Pvt. Ltd.,54700,13-10-2018,Under warranty,Not working
+277,237,16,15,177798,SNCU,Radiant Heat Warmer,Phoenix Medical System,26631,01-10-2019,Under warranty,Not working
+278,238,1,Sl. No.,Barcode No,Department,Device Name,Manufacturer,Purchase value (in ₹),Installation Date,Contract Status,Current Status
+278,238,2,16,177802,SNCU,Radiant Heat Warmer,Phoenix Medical System,26631,01-10-2019,Under warranty,Not working
+278,238,3,17,177804,SNCU,Radiant Heat Warmer,Phoenix Medical System,26631,01-10-2019,Under warranty,Not working
+278,238,4,18,177860,Plastic Surgery,"Electro Surgical Unit, Bipolar/ Mono Polar",Covidien,624000,20-09-2018,No warranty/ cmc/ amc,Not working
+278,238,5,19,150128,NICU,Cpap,Phoenix,250778,03-12-2019,Under warranty,Not working
+278,238,6,20,150129,NICU,Cpap,Phoenix,250778,03-12-2019,Under warranty,Not working
+278,238,7,21,177901,Male Surgery Ward,"Sterilizer, Basic",Local,4660,,No warranty/ cmc/ amc,Not working
+278,238,8,22,177894,Male Surgery Ward,Patient Monitor,Schiller,120000,12-09-2019,Under warranty,Not working
+278,238,9,23,114493,PICU,Multipara Monitor,Schiller,154000,18-08-2016,No warranty/ cmc/ amc,Not working
+278,238,10,24,114491,PICU,Multipara Monitor,Schiller,154000,18-08-2016,No warranty/ cmc/ amc,Not working
+278,238,11,25,113884,SNCU,Oxygen Concentrator,Longfian Scitech Co Ltd,25900,16-09-2015,Under warranty,Not working
+278,238,12,26,115714,CICU,"Monitor, Multipara, Cardiac Output",Mindray,795000,19-12-2018,Under warranty,Not working
+278,238,13,27,115625,Radiology,"Cr System Single Loader, With Printer",Fujifilm,1138673,01-02-2019,Under warranty,Not working
+278,238,14,28,115626,Radiology,"X-Ray Machine, 100ma",Skanray,264797,16-03-2018,Under warranty,Not working
+278,238,15,29,114393,SNCU,Radiant Heat Warmer,Neotech,50410,15-02-2018,Under warranty,Not working
+278,238,16,30,115768,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+278,238,17,31,115774,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+278,238,18,32,115776,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+278,238,19,33,115780,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,1,Sl. No.,Barcode No,Department,Device Name,Manufacturer,Purchase value (in ₹),Installation Date,Contract Status,Current Status
+279,239,2,34,115777,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,3,35,113868,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,4,36,115703,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,5,37,113297,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,6,38,115702,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,7,39,113291,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,8,40,113288,CICU,"Hospital Bed, Electronic",Medimek,85000,03-09-2019,Under warranty,Not working
+279,239,9,41,115452,NICU,Multipara Monitor,Schiller,154000,18-08-2016,No warranty/ cmc/ amc,Not working
+279,239,10,42,115237,SNCU,Oxygen Concentrator,Longfian Scitech Co Ltd,25900,05-01-2014,Under warranty,Not working
+279,239,11,43,115436,NICU,Syringe Infusion Pump,Plenum Tech Pvt Ltd,22300,17-02-2018,Under warranty,Not working
+279,239,12,44,124665,Gynecology,Fetal Monitor,Bpl Medical Technologies,8840,04-10-2018,Under warranty,Not working
+279,239,13,45,115427,Casualty,Ecg Machine 6 Channel,Contech,43658,28-02-2019,Under warranty,Not working
+279,239,14,46,115553,Casualty,Ecg Machine 6 Channel,Contech,43658,28-02-2019,Under warranty,Not working
+279,239,15,47,124577,Ophthalmology,"Microscope, Operating, Opthalmic",Topcon,700000,27-12-2017,No warranty/ cmc/ amc,Not working
+279,239,16,48,124667,Gynecology,Multipara Monitor,Schiller,287350,06-02-2019,No warranty/ cmc/ amc,Not working
+279,239,17,49,124671,Gynecology,Multipara Monitor,Schiller,287350,06-02-2019,Under warranty,Not working
+279,239,18,50,124601,Ophthalmology,Auto Refractometer/Keratometer,Unicos,294636,18-01-2018,Under warranty,Not working
+279,239,19,51,124700,Gynecology,Ot Stand Light Single Dome/Movable,Dr. Mach,575000,16-01-2018,Under warranty,Not working
+280,240,1,Sl. No.,Barcode No,Department,Device Name,Manufacturer,Purchase value (in ₹),Installation Date,Contract Status,Current Status
+280,240,2,52,124697,Gynecology,"Ot Light, Ceiling, Dual Dome",Dr-Mach,2048000,08-08-2018,Under warranty,Not working
+280,240,3,53,124727,Physiotherapy,Traction Machine,Akay Hi-Trac Unit,35000,,No warranty/ cmc/ amc,Not working
+280,240,4,54,115562,Orthopedic OT,"C Arm Image Intensifier, Basic",Kiran,1448113,01-05-2018,Under warranty,Not working
+280,240,5,55,114553,Surgery T,"Operating Table, Electro Hydraulic",Palakkad Surgical,274000,01-11-2018,Under warranty,Not working
+280,240,6,56,114544,Emergency OT,"Operating Table, Electro Hydraulic",Palakkad Surgical,274000,01-11-2018,Under warranty,Not working
+280,240,7,57,114555,Surgery OT,Anaesthesia Workstation,Meditec England,590000,01-02-2019,Under warranty,Not working
+280,240,8,58,115283,ENT OT,Cold Light Source,Sure Well,32000,,No warranty/ cmc/ amc,Not working
+280,240,9,59,134046,Pathology,Centrifuge 8 Tube,Remi,30100,,No warranty/ cmc/ amc,Not working
+280,240,10,60,115274,ENT OT,Anaesthesia Workstation,Meditec England,590000,01-02-2019,Under warranty,Not working
+280,240,11,61,114548,Emergency OT,Anaesthesia Workstation,Meditec England,590000,31-12-2018,Under warranty,Not working
+280,240,12,62,115637,Minor OT,Anaesthesia Workstation,Meditec England,590000,01-02-2019,Under warranty,Not working
+280,240,13,63,115524,Orthopedic OT,"Operating Table, Electro Hydraulic",Benq Medical,1815254,10-10-2018,Under warranty,Not working
+280,240,14,64,115299,Orthopedic OT,Anaesthesia Workstation,Meditec England,590000,31-12-2018,Under warranty,Not working
+280,240,15,65,124608,Orthopedic OT,"Operating Table, Electronic",Benq Medical,1815254,10-10-2018,Under warranty,Not working
+280,240,16,Total,20602202,,,

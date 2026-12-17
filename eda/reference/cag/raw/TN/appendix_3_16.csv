@@ -1,0 +1,25 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12
+190,153,1,Sl No.,Care of routine & Emergency cases,Sampled Block PHC
+190,153,2,Sl No.,Care of routine & Emergency cases,Chenni -malai,Chinna -dhara- puram,Kara- pattu,Moda- kurichi,Nadu- cauvery,Nammi -yam- pattu,Siva -giri,Thinga- lur,Val- lam,Vetta- valam
+190,153,3,Surgery,,,,,,,,
+190,153,4,1,"Includes dressings, incision and drainage, and surgery for Hernia, Hydrocele, Appendicitis, Haemorrhoids, Fistula, and stitching of injuries.",N,A,N,A,N,N,A,N,N,N
+190,153,5,2,"Handling of emergencies like Intestinal Obstruction, Haemorrhage, etc",N,N,N,N,N,N,N,N,N,N
+190,153,6,3,"Other management including nasal packing, tracheostomy, foreign body removal etc.",N,A,N,N,N,N,A19,N,N,N
+190,153,7,4,Fracture reduction and putting splints / plaster cast,A,A [FA]20,N,N,N,N,N,N,N,N
+190,153,8,Medical,,,,,,,,
+190,153,9,5,Dengue Haemorrhagic Fever,N,A [FA],A [FA],N,N,N,N,N,N,A
+190,153,10,6,Cerebral Malaria,N,N,N,N,N,N,N,N,N,N
+190,153,11,7,Dog & snake bite cases,A,A,A,A,A,A,A,A,A,A
+190,153,12,8,Poisonings,N,A,A,A [FA],A,A,A,A,N,A
+190,153,13,9,Congestive Heart Failure,N,A [FA],A [FA],N,N,N,N,N,N,N
+190,153,14,10,Left Ventricular Failure,N,N,N,N,N,N,N,N,N,N
+190,153,15,11,Pneumonias,N,A [FA],N,N,N,N,N,A,N,N
+191,154,1,Sl No.,Care of routine & Emergency cases,Sampled Block PHC
+191,154,2,Sl No.,Care of routine & Emergency cases,Chenni -malai,Chinna -dhara- puram,Kara- pattu,Moda- kurichi,Nadu- cauvery,Nammi -yam- pattu,Siva -giri,Thinga- lur,Val- lam,Vetta- valam
+191,154,3,12,Meningoencephalitis,N,N,N,N,N,N,N,N,N,N
+191,154,4,13,Acute respiratory conditions,N,A,A,A,A,A,A,A,N,A
+191,154,5,14,Status epilepticus,N,A [FA],A,A,N,N,A,A,N,A
+191,154,6,15,Burns,N,A [FA],A,A,N,A,A,A,N,A [FA]
+191,154,7,16,Shock,N,A [FA],A,A,N,N,A,A,N,A
+191,154,8,17,Acute dehydration,N,A,A,A,A,A,A,A,N,A
+191,154,9,18,National Health Programmes,N,A,A,A,A,A,A,A,N,A

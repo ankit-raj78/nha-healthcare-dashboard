@@ -1,0 +1,19 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7
+179,142,1,Sl No.,Name of Ward,Number of beds available
+179,142,2,Sl No.,Name of Ward,Cheyyar,Erode,Kumbakonam,Perambalur,Periyakulam
+179,142,3,1.,Burn,-,8,10,-,-
+179,142,4,2.,Dialysis,5,-,-,-,-
+179,142,5,3.,District Mental Health Programme,10,-,-,-,-
+179,142,6,4.,Emergency / Trauma,20,16,73,24,10
+179,142,7,5.,Infectious Disease,-,15,12,25,-
+179,142,8,6.,Malaria,-,17,8,-,-
+179,142,9,7.,Maternity,44,111,202,60,46
+179,142,10,8.,Medical - Male,32,80,54,26,15
+179,142,11,9.,Medical - Female,32,86,48,25,20
+179,142,12,10.,Ophthalmology,10,27,24,10,32
+179,142,13,11.,Orthopaedic,10,42,63,16,12
+179,142,14,12.,Paediatric,12,60,22,24,12
+179,142,15,13.,Post-operative,6,62,84,14,42
+179,142,16,14.,Surgical - Male,10,60,54,45,15
+179,142,17,15.,Surgical - Female,10,65,48,25,12
+179,142,18,16.,Private wards (if any) - CMCHIS,-,30,-,-,24

@@ -76,8 +76,8 @@ def render_queries(queries: list) -> None:
 # ---------------------------------------------------------------- preflight
 if not os.path.exists(agent.DB):
     st.error(f"Database not found at `{agent.DB}`")
-    st.code(".venv/bin/python eda/build_v0.py && .venv/bin/python eda/build_v1.py",
-            language="bash")
+    st.code(".venv/bin/python eda/build_v0.py && .venv/bin/python eda/build_v1.py "
+            "&& .venv/bin/python eda/build_v2.py", language="bash")
     st.stop()
 
 # ------------------------------------------------------------------- sidebar
@@ -100,14 +100,21 @@ with st.sidebar:
     st.divider()
     st.subheader("Known limits")
     st.markdown("""
-- **The matcher is unvalidated.** Entity resolution has run, but with no
-  hand-labeled pairs there is no precision/recall figure. It is deliberately
+- **The matcher is unvalidated.** Entity resolution has run, but no person has
+  labelled pairs, so there is no precision/recall figure. It is deliberately
   conservative, so totals are a slight over-count.
-- **Districts are clustered, not authoritative.** 1,051 spellings → 914; India
-  has ~790 districts, so renames (Gurgaon/Gurugram) are still split.
-- **Specialties can't be answered.** The `M1`/`S7` codes have no codebook, and
-  only 7% of records carry one at all.
+- **Public tiers still hold duplicates.** CHC, PHC and district-hospital counts
+  run high; Chhattisgarh shows about 455 CHC rows for 172 real CHCs.
+- **Districts are LGD districts**, assigned without boundary polygons. About
+  1,700 records in split or abolished districts are placed approximately.
+- **Private coverage is uneven.** The main private source has no rows for 168
+  districts and nine for all of Odisha.
+- **Specialties are empanelment packages**, present for 6.5% of facilities.
+  They do not show everything a hospital offers.
 - **Bed counts** are 0.1% populated.
+- **CAG audit data covers four states** (Chhattisgarh, Odisha, Tamil Nadu,
+  Assam) and public facilities only. It is tied to facilities by name, and the
+  links have not been checked by hand.
 """)
     st.caption("Detail: `eda/04_MERGE_REPORT.md` · `eda/03_GAP_REGISTER.md`")
 
@@ -122,9 +129,10 @@ st.title("🏥 Health Facility Explorer")
 st.caption("Ask in plain English. DuckDB produces every number — the model only writes the SQL.")
 
 st.markdown(
-    '<div class="caveat"><b>v1 data.</b> 341,720 source records resolved to 323,359 '
-    'facilities. The matcher is conservative and has no measured precision yet, so '
-    'totals still lean high. The assistant states this where it matters.</div>',
+    f'<div class="caveat"><b>v2 data.</b> {int(summary.get("records", 0)):,} source records '
+    f'resolved to {int(summary.get("facilities", 0)):,} facilities. The matcher is '
+    'conservative and has no measured precision yet, so totals still lean high. '
+    'The assistant states this where it matters.</div>',
     unsafe_allow_html=True)
 st.write("")
 
@@ -141,7 +149,7 @@ if not st.session_state.turns:
         "Public vs private ownership split",
         "Blood banks vs blood storage units",
         "Which facilities are confirmed by more than one source?",
-        "How much did entity resolution collapse each source?",
+        "What did the CAG audit find at the district hospital of Balod?",
     ]
     cols = st.columns(3)
     for i, ex in enumerate(examples):

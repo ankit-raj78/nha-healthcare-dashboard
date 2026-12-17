@@ -1,0 +1,35 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5
+263,223,1,Sl. No.,DHHs,Availability of Maternal and Child care services (Yes/No),Number of Sanctioned Beds,Number of Functional Beds
+263,223,2,1,Angul,Yes,100,167
+263,223,3,2,Balasore,Yes,100,250
+263,223,4,3,Bargarh,Yes,125,125
+263,223,5,4,Bhadrak,Yes,96,143
+263,223,6,5,Bolangir,Yes,125,125
+263,223,7,6,Boudh,Yes,28,36
+263,223,8,7,Cuttack,Yes,40,40
+263,223,9,8,Deogarh,Yes,71,71
+263,223,10,9,Dhenkanal,Yes,72,72
+263,223,11,10,Gajapati,Yes,101,101
+263,223,12,11,Ganjam,Yes,20,20
+263,223,13,12,Jagatsinghpur,Yes,60,102
+263,223,14,13,Jajpur,Yes,100,100
+263,223,15,14,Jharsuguda,Yes,30,56
+263,223,16,15,Kalahandi,Yes,100,100
+263,223,17,16,Kandhamal,Yes,100,100
+263,223,18,17,Kendrapara,Yes,100,55
+263,223,19,18,Keonjhar,Yes,50,95
+263,223,20,19,Khurda,Yes,100,100
+263,223,21,20,Koraput,Yes,50,50
+263,223,22,21,Malkangiri,Yes,0,92
+263,223,23,22,Mayurbhanj,Yes,124,214
+263,223,24,23,Nabarangpur,Yes,50,50
+263,223,25,24,Nayagarh,Yes,100,100
+263,223,26,25,Nuapada,Yes,100,100
+263,223,27,26,Puri,Yes,100,140
+263,223,28,27,Rayagada,Yes,50,50
+263,223,29,28,Sambalpur,Yes,50,50
+263,223,30,29,Subarnapur,Yes,24,24
+263,223,31,30,Sundargarh,Yes,80,85
+263,223,32,31,Capital Hospital,Yes,100,150
+263,223,33,32,RGH Rourkela,Yes,100,110
+263,223,34,,TOTAL,,2446,3073

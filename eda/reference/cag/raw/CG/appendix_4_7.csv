@@ -1,0 +1,9 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10
+418,381,1,SN,District,Unit Name,Name of the equipment,Date of supply,Qty.,Amount (`),Location,Supplied by,Reasons for idling
+418,381,2,1,Balod,CHC Dondilohara,Bouys apparatus,NP,1,"2,47,777",CHC Dondilohara,CGMSCL,No specialist doctor
+418,381,3,2,Bilaspur,CMHO Bilaspur,Vision Center Set,07-Mar-20,1,"1,41,200",UPHC Gandhi Chowk,CGMSCL,No ophthalmic assistant
+418,381,4,3,Surajpur,"CHC, Surajpur",Vision Center Set,11-Apr-19,1,"1,41,120","CHC, Surajpur",CGMSCL,No ophthalmic assistant
+418,381,5,4,Surajpur,"CHC, Bhaiyathan",Vision Center Set,11-Apr-19,1,"1,41,120","CHC, Surajpur",CGMSCL,No ophthalmic assistant
+418,381,6,5,Sukma,CHC Konta,Breast Cancer Detector,10-Jan-19,1,"15,93,000",CHC Konta,CMHO,No specialist posted
+418,381,7,6,Sukma,CHC Konta,Vision Center Set,06-May-19,1,"1,41,120",CHC Konta,CGMSCL,No ophthalmic assistant
+418,381,8,Total,6,"24,05,337",,,

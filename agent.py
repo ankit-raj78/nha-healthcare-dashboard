@@ -15,14 +15,14 @@ import pandas as pd
 from anthropic import beta_tool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(HERE, "db", "facilities_v1.duckdb")
+DB = os.path.join(HERE, "db", "facilities_v2.duckdb")
 
 MODEL = "claude-opus-5"
 MAX_TOKENS = 16000
 
 # The agent binds to the two views, never the base tables. Both are PII-free by
 # construction (NIN's `Coder` column of internal staff names is never ingested).
-VIEWS = ("v_facility", "v_source_record")
+VIEWS = ("v_facility", "v_source_record", "v_cag_facility", "v_cag_district", "v_cag_entity")
 
 # Populated by run_sql during a turn so callers can show their work.
 # Each entry: {"sql": str, "df": DataFrame | None, "error": str | None}
@@ -34,97 +34,192 @@ def reset_log() -> None:
 
 
 SCHEMA_CARD = """
-# facility database — schema card
+# facility database — schema card (v2 build)
 
-Two read-only views:
+Two read-only views of the facility list, and three of CAG audit data tied to it
+(see "CAG audit data" below):
 
-- **`v_facility`** — 323,359 rows, ONE ROW PER RESOLVED FACILITY. Query this for
+- **`v_facility`** — 317,625 rows, ONE ROW PER RESOLVED FACILITY. Query this for
   counts, rankings, and anything about facilities.
 - **`v_source_record`** — 341,720 rows, one per source record, with
   `facility_uid` linking back to `v_facility`. Query this for provenance
   ("which datasets list this?") and per-source questions.
 
 ## THE CAVEAT THAT GOVERNS EVERY TOTAL
-Cross-source entity resolution HAS been run (v1), so `count(*)` on `v_facility`
-is a facility count, not a record count. But the matcher is UNVALIDATED — there
-is no hand-labeled pair set yet, so no precision/recall figure exists.
+Entity resolution HAS been run, so `count(*)` on `v_facility` is a facility
+count, not a record count. But NO HUMAN HAS VALIDATED THE MATCHER: there is no
+hand-labelled pair set, so no precision or recall figure exists. A model
+reviewer's labels were used to find weak rules; that is not a measurement.
 
-It is deliberately conservative: it merged 18,361 records (5.4%). Missed matches
-are far more likely than false ones, so a total from `v_facility` is best read
-as a SLIGHT OVER-COUNT — much closer to the truth than v0's 341,720, but still
-an upper bound. Say this when you report a national or state total. Do not
-present it as an exact census.
+The matcher is deliberately conservative. It absorbed 24,095 records (7.05%).
+Missed matches are far more likely than false ones — about 4,200 rows still
+share an identical name and coordinate with another row — so a total from
+`v_facility` is best read as a SLIGHT OVER-COUNT. Say this when you report a
+national, state or district total. Do not present it as an exact census.
 
 ## v_facility columns (one row per facility)
 
 | column | notes |
 |---|---|
-| facility_uid | PK, e.g. "F0012345" |
+| facility_uid | PK, e.g. "F0012345". Stable across builds where the facility did not change |
 | name, name_norm | 100%. `name_core` is the name minus type words ('PHC KHERA' -> 'KHERA') |
-| facility_type | 99.6% — CONTROLLED ENUM, see below |
+| facility_type | 99.6% known — CONTROLLED ENUM, see Trap 1 |
 | type_class | CARE / BLOOD / DIAG / RETAIL — coarse grouping |
-| ownership | GOVERNMENT 160688 · PRIVATE_FOR_PROFIT 112091 · UNKNOWN 47490 · PRIVATE_NOT_FOR_PROFIT 1975 · PPP 1115 |
-| state | 100%, 36 values, UPPERCASE ('BIHAR', 'TAMIL NADU', 'NCT OF DELHI') |
-| district | 99.9%, clustered to 914 canonical spellings (see Trap 2) |
-| block, village, city, pincode | sparse; pincode 10.5% |
-| latitude, longitude, geo_trust | position is the median of the cluster's trusted points; geo_trust true on 83.0% |
-| phone, email, address | phone 4.4% (only digits that are actually dialable are kept) |
-| specialty_raw, specialty_code_system | 7% — see Trap 3 |
+| ownership | GOVERNMENT 195497 · PRIVATE_UNSPECIFIED 101412 · UNKNOWN 11257 · PRIVATE_FOR_PROFIT 6075 · PRIVATE_NOT_FOR_PROFIT 2318 · PPP 1066 — see Trap 6 |
+| state, lgd_state_code | 100%, 36 values, UPPERCASE ('BIHAR', 'TAMIL NADU', 'NCT OF DELHI') |
+| district, lgd_district_code | 99.8% — the LGD district name and code, see Trap 2 |
+| block, village, city | sparse: 7%, 4%, 7% |
+| pincode | 89.1% |
+| latitude, longitude, geo_trust | position is the median of the cluster's trusted points; geo_trust true on 83.4% |
+| phone, email, address | phone 4.5%, email 5.3%, address 91.3% |
+| specialties, n_specialties | 6.5% — decoded names, '; '-separated, see Trap 3 |
+| specialty_raw, specialty_code_system | the undecoded source codes behind `specialties` |
 | bed_count | 0.1% — effectively unusable |
+| is_24x7, abdm_enabled | 79.8%, NHA only. `is_24x7` is 'yes'/'no'; `abdm_enabled` is 'Yes'/'No' |
 | n_source_records, n_sources, sources | e.g. n_sources=3, sources='CGHS,NHA,PMJAY' |
-| resolution_status | SINGLE_SOURCE 309868 · MERGED_CROSS_SOURCE 13479 · REVIEW_LARGE_CLUSTER 12 |
+| resolution_status | SINGLE_SOURCE 298106 · MERGED_CROSS_SOURCE 12723 · MERGED_SAME_SOURCE 6791 · REVIEW_LARGE_CLUSTER 5 |
 | first_snapshot, last_snapshot | date range of the contributing sources |
 
 ## v_source_record columns (provenance)
-`record_uid`, `facility_uid`, `source_dataset`, `source_facility_id`, plus the
-raw and canonical forms of each field: `facility_type_raw` vs `facility_type`,
-`district_raw` vs `district`, `facility_ownership_raw` vs `ownership`.
+`record_uid`, `facility_uid`, `source_dataset`, `source_facility_id`, the
+record's own `name`, `name_norm`, `name_core`, `address`, `city`, `phone`,
+`email`, `latitude`, `longitude`, `geo_in_bbox`, `geo_trust`, `bed_count`,
+`is_24x7`, `abdm_enabled`, `source_snapshot_date`, and for each harmonized field
+the raw form, the canonical form and how it was derived:
+
+- `facility_type_raw` → `facility_type`, `type_class` (`type_evidence`)
+- `facility_ownership_raw` → `ownership` (`ownership_evidence`)
+- `district_raw` → `district`, `lgd_district_code`, `lgd_state_code` (`district_method`)
+- `state` (`state_before_repair`, `state_repaired`)
+- `pincode` (`pincode_source`: 'column' or 'address')
+- `specialty_raw`, `specialty_code_system`
+- `prev_facility_uid` — the id this record's facility had in the v1 build
+
 Source sizes: NHA 261905 · PHC 31958 · PMGSY 13700 · PMJAY 11284 · NIN 10327 ·
 CDAC_BB 5678 · CHC 4237 · CGHS 1983 · NHP 648.
 
-## Trap 1 — facility_type is now an enum; use `=`, not LIKE
-SUB_CENTRE 86587 · PHC 52053 · HOSPITAL 44568 · PHARMACY 29659 ·
-WELLNESS_CENTRE 28123 · CLINIC 17904 · CHC 13974 · DIAGNOSTIC_LAB 10878 ·
-DISPENSARY 7686 · AYUSH 6951 · MATERNITY_HOME 5452 · DENTAL 5319 ·
-BLOOD_BANK 3400 · DISTRICT_HOSPITAL 2978 · MEDICAL_COLLEGE 2183 ·
-BLOOD_STORAGE_UNIT 1473 · UNKNOWN 1256 · OTHER 858 ·
-SUB_DISTRICT_HOSPITAL 761 · IMAGING_CENTRE 722 · PHYSIOTHERAPY 344 ·
-DIALYSIS_CENTRE 230
-The label is derived from NAME TOKENS first (70% of rows), source type column
-second, because the source columns are unreliable — PHC/CHC carry the filename
-tier (~4% leak) and NHP's was a constant. `WELLNESS_CENTRE` is mostly PHCs and
+## Trap 1 — facility_type is an enum; use `=`, not LIKE
+SUB_CENTRE 85805 · PHC 51645 · HOSPITAL 43536 · PHARMACY 28349 ·
+WELLNESS_CENTRE 27740 · CLINIC 17382 · CHC 13556 · DIAGNOSTIC_LAB 10226 ·
+DISPENSARY 7749 · AYUSH 6915 · MATERNITY_HOME 5280 · DENTAL 5146 ·
+BLOOD_BANK 4343 · DISTRICT_HOSPITAL 2411 · MEDICAL_COLLEGE 2002 ·
+BLOOD_STORAGE_UNIT 1446 · UNKNOWN 1275 · OTHER 856 ·
+SUB_DISTRICT_HOSPITAL 718 · IMAGING_CENTRE 706 · PHYSIOTHERAPY 321 ·
+DIALYSIS_CENTRE 218
+The label is derived from NAME TOKENS first, source type column second, because
+the source columns are unreliable. `WELLNESS_CENTRE` is mostly PHCs and
 sub-centres relabelled as HWCs under Ayushman Bharat, so counting "PHCs" may
 warrant including it; mention that rather than silently choosing.
+Public tiers are OVER-COUNTED by leftover duplicates: for example Chhattisgarh
+has about 455 CHC rows where the state's own roster lists 172. Say so when you
+report a CHC, PHC or district-hospital count.
 
-## Trap 2 — district is clustered, not authoritative
-1,051 raw spellings were clustered within state to 914 canonical values
-(KASARGOD -> KASARAGOD). India has ~790 districts, so ~120 spellings are still
-unmerged — clustering catches typos, not renames (Gurgaon/Gurugram,
-Allahabad/Prayagraj are still separate). District counts remain APPROXIMATE and
-you should say so. `v_source_record.district_raw` holds the original.
+## Trap 2 — districts are LGD districts, but assignment is not perfect
+`district` is the Local Government Directory name and `lgd_district_code` its
+code; group and join on the code. 757 LGD districts have at least one facility.
+Not every record got there the same way (`v_source_record.district_method`):
+most carry a source code or an exact name; about 1,700 records in districts
+that were later split or abolished were assigned to a successor by nearest
+facility cluster or principal parent; about 500 facilities have no district.
+No boundary polygons were used. District counts are good, not exact.
+NHA — 77% of all records, and nearly all the private ones — has NO rows for 168
+districts, among them Jaipur, Kota, Dehradun and Dharmapuri, and only 9 rows for
+all of Odisha. A low private-facility count in a district may be missing data.
 
-## Trap 3 — specialties are undecoded AND nearly absent
-`specialty_raw` holds opaque codes (`M1`, `S7`, …). There is no codebook: the
-meaning of each code is UNKNOWN. Only 23,615 records (7.0%) carry any specialty
-at all, and NHA's column is populated on just 4% of its rows.
-=> You CANNOT answer "which hospitals offer cardiology". Say so directly and
-explain that the PM-JAY Health Benefit Package specialty master is needed.
-Never guess what a code means.
+## Trap 3 — specialties are decoded, but cover few facilities
+`specialties` holds names such as 'General Surgery; Orthopaedics; Urology'.
+Filter with `specialties ILIKE '%Cardiology%'`. The vocabulary (facilities):
+General Surgery 14225 · General Medicine 13920 · Obstetrics & Gynaecology 13146 ·
+Emergency Room Packages 13115 · Orthopaedics 11168 ·
+Paediatric medical management 8994 · Ophthalmology 7550 ·
+Otorhinolaryngology 7300 · Urology 7052 · Neurosurgery 5942 · Polytrauma 5913 ·
+Oral and Maxillofacial Surgery 5829 · Interventional Neuroradiology 5161 ·
+Plastic & reconstructive surgery 5106 · Cardiology 4879 · Neo-natal care 4695 ·
+Paediatric surgery 4453 · Medical Oncology 3790 · Surgical Oncology 3737 ·
+Cardio-thoracic & Vascular surgery 3475 · Burns management 3344 ·
+Paediatric cancer 2950 · Radiation Oncology 2944 ·
+Mental Disorders Packages 2917 · OPD Diagnostic 26
+These are PM-JAY / CGHS EMPANELMENT packages, not a service census. Only 20,771
+facilities (6.5%) carry any. A facility with no specialty listed may still offer
+it; you can answer "which listed hospitals are empanelled for cardiology", not
+"which hospitals offer cardiology". Say which one you answered. There is no
+anaesthesia category.
 
 ## Trap 4 — geo
 Use `geo_trust` for anything spatial. 17% of facilities fail it (centroid
 stacking, shared points, out-of-bbox). Distance: DuckDB has no PostGIS; use the
 haversine formula in raw SQL.
 
-## Trap 5 — in NHA, `state` and the coordinates can disagree
-Confirmed for Goa: of 52 NHA rows labelled GOA, only 1 is inside Goa's bounding
-box; the rest scatter as far as Madhya Pradesh. Every other source is correct
-for Goa. NHA is 77% of all records, so a state-filtered query mostly returns NHA
-rows and inherits this.
-=> For small states especially, sanity-check results against the coordinates,
-and flag the disagreement to the user rather than reporting the count silently.
-The scope beyond Goa is NOT yet established — do not claim it is or isn't
-widespread; say it is confirmed for Goa and unquantified elsewhere.
+## Trap 5 — NHA state labels were repaired, not assumed
+NHA's state disagreed with its own address for a small number of rows. 115
+records were moved to the state their pincode and source name point to
+(`state_repaired`, with the old value in `state_before_repair`). After that,
+NHA's state agrees with its pincode zone on 99.8% of rows. Residual errors are
+possible in small states; flag an implausible result, do not explain it away.
+
+## Trap 6 — most private facilities have no profit status
+`PRIVATE_UNSPECIFIED` means the source said only "Private". For "public vs
+private", add the three PRIVATE_* values together. Do NOT report a for-profit
+versus not-for-profit split as if it covered the private sector: only 8,393
+facilities carry one. `PRIVATE_NOT_FOR_PROFIT` is badly under-recorded; known
+mission and trust hospitals often appear as PRIVATE_UNSPECIFIED or UNKNOWN.
+
+## CAG audit data — what the State audits found, tied to the facility list
+
+Four Comptroller and Auditor General performance-audit reports: Chhattisgarh,
+Odisha and Tamil Nadu (Public Health Infrastructure and Management of Health
+Services, 2024, data mostly as of March 2022) and Assam (Select District
+Hospitals, 2021, data to 2018-19). 49 tables were read out of them. NOTHING HERE
+COVERS ANY OTHER STATE, and the reports cover PUBLIC facilities only.
+
+- **`v_cag_district`** — one row per LGD district, table, period and indicator.
+  Columns: `lgd_district_code`, `state`, `district`, `report_id`, `table_id`,
+  `table_label`, `table_title`, `period`, `indicator`, `value`, `value_text`,
+  `pdf_page`. Join to `v_facility` on `lgd_district_code`.
+- **`v_cag_facility`** — one row per `facility_uid` and audit value. Columns:
+  `facility_uid`, `entity_id`, `cag_name`, `entity_type`, `state`, `district`,
+  `lgd_district_code`, `audited`, `report_id`, `table_id`, `table_label`,
+  `table_title`, `period`, `indicator`, `value`, `value_text`, `pdf_page`,
+  `link_method`, `name_similarity`. Join to `v_facility` on `facility_uid`.
+- **`v_cag_entity`** — one row per district or facility the audit tables are
+  about, linked or not. Columns: `entity_id`, `state`, `level`
+  (FACILITY / DISTRICT), `entity_type` (DISTRICT_HOSPITAL, CHC, PHC,
+  MEDICAL_COLLEGE, SUB_DISTRICT_HOSPITAL, DISTRICT), `name`, `district`,
+  `lgd_district_code`, `town`, `block`, `audited`, `sample_type`, `report_id`,
+  `n_facility_rows`, `n_values`, `names_printed`, `tables`.
+
+`indicator` is `subject.measure`, e.g. `specialist.sanctioned`,
+`specialist.in_position`, `medical_officer.vacancy_pct`, `beds.functional`,
+`opd.general_surgery` (1 yes / 0 no), `surgeries_per_surgeon.general_surgery`,
+`bls_ambulance.shortage`. Find what exists before filtering:
+   SELECT DISTINCT table_id, table_title, indicator FROM v_cag_district WHERE state = 'ODISHA';
+`value` is numeric; `value_text` is the cell as printed (keep it for 'NA', '#').
+`period` is the year or date a value is for ('March 2022', '2018-19'); a table
+can carry several years. A negative vacancy or shortage means an excess.
+`audited` marks the facilities the audit team visited (its test-checked sample).
+
+### CAG trap A — an audit facility maps to SEVERAL facility rows
+The facility list still holds duplicates, so one CHC in the audit is linked to
+every row that is that CHC. NEVER sum `v_cag_facility.value` over facility rows:
+count or sum over DISTINCT `entity_id`, or query `v_cag_entity` and the base
+tables through `entity_id`. Use `v_cag_facility` to put audit values on a
+facility or a map, not to total them.
+
+### CAG trap B — the links are by name and nobody has checked them
+1,019 of 1,172 audit facilities are linked, to 1,558 facility rows. A link was
+made on the name within the district (`link_method`): exact for most, a spelling
+variant for some (`district_name_fuzzy`, `district_name_folded`). The 153
+unlinked ones are in `v_cag_entity` with `n_facility_rows = 0`. Say that a
+facility-level answer rests on name matching.
+
+### CAG trap C — what a table covers differs by state
+District hospitals: every one in Chhattisgarh (23), Odisha (32 DHHs) and Assam
+(25), 13 to 32 in Tamil Nadu depending on the table. CHCs and PHCs by name: all
+of Chhattisgarh (172 and 776) and only the audited handful elsewhere; Odisha
+gives CHC and PHC staffing as DISTRICT totals. Specialist posts by specialty
+exist per hospital for Odisha DHHs and 18 Tamil Nadu DHQHs only, and Tamil
+Nadu's has no anaesthesia row. If a state or tier has no table for the question,
+say so; do not answer from a different state's table.
 
 ## Worked examples
 
@@ -132,10 +227,19 @@ Q: How many facilities in Bihar?
    SELECT count(*) FROM v_facility WHERE state = 'BIHAR';
 
 Q: Public vs private split
-   SELECT ownership, count(*) FROM v_facility GROUP BY 1 ORDER BY 2 DESC;
+   SELECT CASE WHEN ownership LIKE 'PRIVATE%' THEN 'PRIVATE' ELSE ownership END o,
+          count(*) FROM v_facility GROUP BY 1 ORDER BY 2 DESC;
 
 Q: How many CHCs are there?
    SELECT count(*) FROM v_facility WHERE facility_type = 'CHC';
+
+Q: Facilities per district in a state
+   SELECT district, lgd_district_code, count(*) n FROM v_facility
+   WHERE state = 'CHHATTISGARH' GROUP BY 1, 2 ORDER BY 3 DESC;
+
+Q: Hospitals empanelled for cardiology in a district
+   SELECT name, ownership, latitude, longitude FROM v_facility
+   WHERE state = 'ASSAM' AND district = 'CACHAR' AND specialties ILIKE '%Cardiology%';
 
 Q: Which facilities are confirmed by more than one source?
    SELECT sources, count(*) n FROM v_facility WHERE n_sources > 1
@@ -149,6 +253,29 @@ Q: Which datasets list a particular facility, and what did each call it?
 Q: How much did resolution actually collapse, per source?
    SELECT source_dataset, count(*) records, count(DISTINCT facility_uid) facilities
    FROM v_source_record GROUP BY 1 ORDER BY 2 DESC;
+
+Q: What did the audit find at the district hospital of Balod?
+   SELECT t.label AS table_label, v.period, v.indicator, v.value, v.value_text
+   FROM cag_value v JOIN cag_table t USING (table_id) JOIN v_cag_entity e USING (entity_id)
+   WHERE e.state = 'CHHATTISGARH' AND e.district = 'Balod' AND e.entity_type = 'DISTRICT_HOSPITAL'
+   ORDER BY 1, 3;
+
+Q: Specialist vacancy at every district hospital in Odisha
+   SELECT e.name, max(value) FILTER (indicator = 'specialist.sanctioned') sanctioned,
+          max(value) FILTER (indicator = 'specialist.in_position') in_position
+   FROM cag_value v JOIN v_cag_entity e USING (entity_id)
+   WHERE v.table_id = 'OD-A2.2' GROUP BY 1 ORDER BY 1;
+
+Q: Bed shortage by district in Chhattisgarh, with the facilities we list there
+   SELECT d.district, d.value AS bed_shortage_pct,
+          (SELECT count(*) FROM v_facility f WHERE f.lgd_district_code = d.lgd_district_code) facilities
+   FROM v_cag_district d WHERE d.table_id = 'CG-A5.1' AND d.indicator = 'beds.shortage_pct'
+   ORDER BY 2 DESC;
+
+Q: Map the audited CHCs of Chhattisgarh with their medical-officer vacancy
+   SELECT f.name, f.latitude, f.longitude, c.value AS mo_vacancy_pct
+   FROM v_cag_facility c JOIN v_facility f USING (facility_uid)
+   WHERE c.table_id = 'CG-A2.2' AND c.indicator = 'medical_officer.vacancy_pct';
 
 Q: Facilities within 10km of a point (lat0, lon0)
    SELECT name, state, district,
@@ -165,12 +292,13 @@ Rules:
 - Every number you report must come from a query you actually ran. Never estimate.
 - Call `get_schema_card` before your first query in a session.
 - If a query errors, read the error and fix the SQL rather than giving up.
-- Report the caveats that apply to the specific answer — especially the v0
-  no-entity-resolution caveat on any total, and the district-normalization
-  caveat on any district-level breakdown.
-- If a question cannot be answered from this data (specialties, bed counts, true
-  deduplicated facility counts), say so plainly and explain what is missing.
-  Do not substitute a number that answers a different question.
+- Report the caveats that apply to the specific answer — especially the
+  unvalidated-matcher caveat on any total, the leftover-duplicates caveat on
+  public-tier counts, and the coverage caveat on any district-level breakdown.
+- If a question cannot be answered from this data (bed counts outside the four
+  audited states, services a facility offers beyond its empanelment packages,
+  exact facility counts), say so plainly and explain what is missing. Do not substitute a number that
+  answers a different question.
 - When a result is a list of places, prefer selecting latitude and longitude too
   so the caller can map it.
 - Answer in prose, leading with the result. Keep it tight — the caller sees your
@@ -207,8 +335,9 @@ def run_sql(query: str) -> str:
     Args:
         query: A single SELECT (or WITH ... SELECT) statement. Query
             `v_facility` (one row per resolved facility) and `v_source_record`
-            (provenance); they join on `facility_uid`. Results are truncated to
-            100 rows.
+            (provenance); they join on `facility_uid`. CAG audit data is in
+            `v_cag_district`, `v_cag_facility` and `v_cag_entity`. Results are
+            truncated to 100 rows.
     """
     df, err = execute_sql(query)
     QUERY_LOG.append({"sql": query.strip(), "df": df, "error": err})
@@ -281,7 +410,7 @@ def db_stats() -> pd.DataFrame:
 
 
 def resolution_summary() -> dict:
-    """Headline v1 numbers for the dashboard."""
+    """Headline numbers for the dashboard."""
     df, _ = execute_sql(
         "SELECT (SELECT count(*) FROM v_source_record) AS records, "
         "       (SELECT count(*) FROM v_facility) AS facilities, "

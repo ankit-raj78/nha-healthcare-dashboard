@@ -1,0 +1,22 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5
+182,145,1,Sl No.,Name of the sampled Secondary care Hospital,Number of Beds available
+182,145,2,Sl No.,Name of the sampled Secondary care Hospital,Positive Isolation Ward,Negative Isolation Ward,Total
+182,145,3,DHQHs
+182,145,4,1,Cheyyar,5,-,5
+182,145,5,2,Erode,-,-,46
+182,145,6,3,Kumbakonam,32,40,72
+182,145,7,4,Perambalur,10,15,25
+182,145,8,5,Periyakulam,Not available
+182,145,9,TKHs
+182,145,10,6,Andipatti,3,3,6
+182,145,11,7,Bhavani,Not available
+182,145,12,8,Karai,-,1,1
+182,145,13,9,Manmangalam,Not available
+182,145,14,10,Orathanadu,Not available
+182,145,15,11,Thandarampattu,-,2,2
+182,145,16,NTKHs
+182,145,17,12,Chinnamanur,Not available
+182,145,18,13,Kavandapadi,Not available
+182,145,19,14,Thanipadi,-,5,5
+182,145,20,15,Thirukkattupalli,Not available
+182,145,21,16,Velayuthapalayam,Not available

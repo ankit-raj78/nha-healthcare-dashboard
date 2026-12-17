@@ -1,0 +1,35 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+414,377,1,SN,District,Unit Name,Name of the equipment,Date of supply,Quantity,Amount (`),Location,Supplied by
+414,377,2,1,Balod,CHC Dondilohara,Bio chemical analyzer,31-Jul-20,1,"2,12,400",CHC Dondilohara,CGMSCL
+414,377,3,2,Balod,"CHC, Dondi",Semi auto analyser,21-Jul-20,1,"2,12,400","CHC, Dondi",CGMSCL
+414,377,4,3,Bilaspur,CMHO Bilaspur,Biochemical analyzer,23-Mar-20,2,"4,24,800",UPHC Gandhi Chowk,CGMSCL
+414,377,5,4,Bilaspur,CMHO Bilaspur,Blood Cell Counter,27-Mar-20,1,"4,99,514",UPHC Gandhi Chowk,CGMSCL
+414,377,6,5,Bilaspur,CMHO Bilaspur,Blood Cell Counter,31-Mar-20,1,"4,99,514",UPHC Bandhwapara,CGMSCL
+414,377,7,6,Bilaspur,"CHC, Takhatpur",Semi Auto analyzer,NP,1,"3,24,500",CHC Takhatpur,CGMSCL
+414,377,8,7,Bilaspur,"CHC, Takhatpur",CBC Machine,22-Feb-21,1,"4,30,000",CHC Takhatpur,CGMSCL
+414,377,9,8,Raipur,DME Raipur,HPLC variant NBS,22-Dec-16,1,"47,40,750",Sickle Cell Raipur,CGMSCL
+414,377,10,9,Raipur,DME Raipur,Blood Cell counter,06-Jan-20,3,"15,22,200",Sickle Cell Raipur,CGMSCL
+414,377,11,10,Raipur,DME Raipur,Automated 5 Part Hematology Analyser,27-May-20,1,"15,08,040",Sickle Cell Raipur,CGMSCL
+414,377,12,11,Raipur,DME Raipur,Fully Automated Analyser,27-May-20,1,"28,26,100",Sickle Cell Raipur,CGMSCL
+414,377,13,12,Raipur,CMHO Raipur,Biochemical analyzer,27-Jun-20,1,"2,12,400",UPHC Bhatagaon,CGMSCL
+414,377,14,13,Raipur,CMHO Raipur,Blood Cell Counter,01-Mar-21,1,"5,07,400",UPHC Mathpuraina,CGMSCL
+414,377,15,14,Raipur,CMHO Raipur,Blood Cell Counter Reagent Kit,28-Jun-21,3,"77,797",UPHC Mathpuraina,CGMSCL
+414,377,16,15,Raipur,CHC Arang,Biochemistry analyzer,25-Nov-18,1,"2,12,400",CHC Aarang. PHC Mandir Hasaud,CGMSCL
+414,377,17,16,Raipur,"CHC, Tilda",Bio Chemical Analyzer,21-Feb-18,1,"2,12,400",CHC Kharora,CGMSCL
+414,377,18,17,Raipur,"CHC, Tilda",Blood Cell Counter,09-Mar-21,1,"4,99,514",CHC Kharora,CGMSCL
+414,377,19,18,Raipur,"CHC, Tilda",Urine Analyzer,21-Feb-18,1,"1,08,200",CHC Kharora,CGMSCL
+414,377,20,19,Sukma,CHC Chhindgarh,Biochemistry analyzer,11-Dec-18,1,"3,24,500",CHC Chhindgarh,CMHO
+414,377,21,20,Sukma,CHC Chhindgarh,CBC Machine,27-Sep-18,1,"9,44,500",CHC Chhindgarh,CMHO
+415,378,1,SN,District,Unit Name,Name of the equipment,Date of supply,Quantity,Amount (`),Location,Supplied by
+415,378,2,21,Sukma,CHC Konta,Biochemistry analyzer,24-Sep-18,2,"6,49,000",CHC Konta and Dornapal,CMHO
+415,378,3,22,Sukma,CHC Konta,CBC Machine,24-Sep-18,2,"18,89,000",CHC Konta and Dornapal,CMHO
+415,378,4,23,Kondagaon,CHC Vishrampuri,Biochemistry analyzer,13-Jul-20,1,"2,12,400",CHC Vishrampuri,CGMSCL
+415,378,5,24,Kondagaon,CHC Vishrampuri,CBC Machine,23-Jun-16,1,0,CHC Vishrampuri,CMHO
+415,378,6,25,Kondagaon,CHC Vishrampuri,Urine analyzer,03-Apr-17,3,0,CHC Vishrampuri,CMHO
+415,378,7,26,Korea,CHC Janakpur,Biochemistry analyzer,16-Oct-18,1,"2,12,400",CHC Janakpur,CGMSCL
+415,378,8,27,Korea,CHC Janakpur,Blood Cell Counter,16-Oct-18,1,"5,07,400",CHC Janakpur,CGMSCL
+415,378,9,28,Korea,CHC Janakpur,Urine Analyzer,16-Oct-18,1,"1,27,440",CHC Janakpur,CGMSCL
+415,378,10,29,Korea,CHC Khadgawan,Blood Cell Counter,04-Oct-18,1,"5,07,400",CHC Khadgawan,CGMSCL
+415,378,11,30,Korea,CHC Khadgawan,Urine Analyzer,16-Oct-18,1,"1,27,440",CHC Khadgawan,CGMSCL
+415,378,12,31,Korea,CHC Khadgawan,Urine Analyzer,NP,1,"1,27,440",CHC Chirmiri,CGMSCL
+415,378,13,Total,34,"2,06,59,249",,

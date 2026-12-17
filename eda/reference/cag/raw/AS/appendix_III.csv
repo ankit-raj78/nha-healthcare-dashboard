@@ -1,0 +1,15 @@
+pdf_page,printed_page,row,c1,c2,c3,c4
+106,68,1,Sl. No.,Name of the Department,No. of Equipment required,Actually available
+106,68,2,1,Medicine,325,152
+106,68,3,2,Paediatric,133,285
+106,68,4,3,TB and Chest Disease,57,7
+106,68,5,4,Dermatology,7,0
+106,68,6,5,Psychiatry,22,13
+106,68,7,6,Surgery,243,54
+106,68,8,7,Orthopaedics,83,23
+106,68,9,8,Ophthalmology,85,56
+106,68,10,9,Otorhinolaryngology,304,240
+106,68,11,10,Obsterics & Gynaecology,425,499
+106,68,12,11,Anaesthesiology,204,131
+106,68,13,12,Radio Diagnosis,26,19
+106,68,14,,Total,1914,1479

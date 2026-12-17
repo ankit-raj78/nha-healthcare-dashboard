@@ -1,0 +1,33 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+192,155,1,Sl No.,Name of sampled HCF,Ventilators,O2 Concen- trators,Availability of Covid Drugs,Remarks
+192,155,2,Sl No.,Name of sampled HCF,PM Cares,Other sources,Total,Unservice- able,O2 Concen- trators,Availability of Covid Drugs,Remarks
+192,155,3,MCHs
+192,155,4,1,Erode,54,67,121,0,333,NO,
+192,155,5,2,Karur,20,121,141,7,221,YES,Repair under progress
+192,155,6,3,Thanjavur,58,174,232,0,449,YES,
+192,155,7,4,Theni,40,66,106,0,116,NO,
+192,155,8,5,TV Malai,20,88,108,0,157,YES,
+192,155,9,Total (1),192,516,708,7,"1,276",,
+192,155,10,DHQHs
+192,155,11,1,Cheyyar,30,10,40,0,42,YES,
+192,155,12,2,Erode,25,27,52,0,237,NO,
+192,155,13,3,Kumbakonam,11,27,38,0,42,NO,
+192,155,14,4,Perambalur,5,45,50,0,90,NO,
+192,155,15,5,Periyakulam,0,13,13,0,40,NO,
+192,155,16,Total (2),71,122,193,0,451,,
+192,155,17,TKHs
+192,155,18,1,Andipatti,0,0,0,0,18,NO,
+192,155,19,2,Bhavani,3,3,6,,104,NO,
+192,155,20,3,Karai,0,0,0,0,7,NO,
+192,155,21,4,Manmangalam,3,0,3,,4,NO,
+192,155,22,5,Orathanadu,0,0,0,0,16,YES,
+192,155,23,6,Thandarampattu,0,4,4,3,24,NO,
+192,155,24,Total (3),6,7,13,3,173,,
+192,155,25,NTKHs
+192,155,26,1,Chinnamanur,0,0,0,0,24,YES,
+192,155,27,2,Kavandapadi,0,0,0,0,23,YES,
+192,155,28,3,Thanipadi,0,1,1,,6,NO,
+192,155,29,4,Thirukkattupalli,0,0,0,0,4,NO,
+192,155,30,5,Velayuthapalayam,0,4,4,,34,YES,Remdesivir N/A
+192,155,31,Total (4),0,5,5,0,91,,
+192,155,32,GRAND TOTAL,269,650,919,10,"1,991",,

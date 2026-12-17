@@ -1,0 +1,54 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+416,379,1,SN,District,Unit Name,Name of the equipment,Date of supply,Qty.,Amount (`),Location,Supplied by
+416,379,2,1,Balod,CMHO Balod,Carbon Monoxide Monitor,03-Sep-20,2,"3,65,800",CMHO Balod,CGMSCL
+416,379,3,2,Balod,CHC Dondilohara,Calorimeter,26-Dec-19,8,"46,896",CHC Deori Bangla,CGMSCL
+416,379,4,3,Balod,CHC Dondilohara,Infant Radiant Warmer,08-Jan-20,1,"81,760",SHC Badgaon,CGMSCL
+416,379,5,4,Bilaspur,CMHO Bilaspur,Carbon Monoxide Monitor,14-Oct-20,2,"3,65,800",CMHO Bilaspur,CGMSCL
+416,379,6,5,Bilaspur,CHC Kota,Dental X.ray,NP,1,"1,25,000",CHC Kota,CGMSCL
+416,379,7,6,Bilaspur,CHC Kota,Autoclave HP vertical,20-Oct-18,1,"3,30,400",CHC Kota,CGMSCL
+416,379,8,7,Bilaspur,CHC Kota,Cautry Machine,13-Nov-18,1,"8,72,941",CHC Kota,CGMSCL
+416,379,9,8,Bilaspur,CHC Kota,Shadowless lamp Ceiling type,04-Dec-17,1,"7,16,800",CHC Kota,CGMSCL
+416,379,10,9,Bilaspur,CHC Kota,Blood Bank Refrigerator,NP,1,"2,50,000",CHC Kota,CGMSCL
+416,379,11,10,Bilaspur,"CHC, Takhatpur",Electrolyte Analyser,01-Oct-17,1,"3,00,000",CHC Takhatpur,CGMSCL
+416,379,12,11,Bilaspur,"CHC, Takhatpur",Urine Analyzer,01-Oct-17,1,Not provided,CHC Takhatpur,CGMSCL
+416,379,13,12,Bilaspur,"CHC, Takhatpur",Autoclave HP vertical,20-Oct-18,1,"3,30,400",CHC Takhatpur,CGMSCL
+416,379,14,13,Bilaspur,"CHC, Takhatpur",Surgical OT Light,NP,3,"18,00,000",CHC Takhatpur,CGMSCL
+416,379,15,14,Bilaspur,"CHC, Takhatpur",Portable Shadowless lamp LED,15-Jul-18,1,"65,856",CHC Takhatpur,CGMSCL
+416,379,16,15,Raipur,CMHO Raipur,Carbon Monoxide Monitor,03-Sep-20,2,"3,65,800",CMHO Raipur,CGMSCL
+416,379,17,16,Raipur,CMHO Raipur,Instrument Trolly,31-Jan-20,130,"17,64,100",CMHO Raipur,CGMSCL
+416,379,18,17,Raipur,CHC Arang,Autoclave HP Horizontal (2 BIN),10-Apr-18,1,"3,30,400",CHC Rakhi,CMHO
+416,379,19,18,Raipur,CHC Arang,Autoclave HP Horizontal (2 BIN),25-Apr-18,1,"3,30,400",PHC Mandir Hasaud,CMHO
+416,379,20,19,Raipur,CHC Arang,Binocular Microsc -ope with oil emer - sion,09-May-18,1,Not provided,CHC Rakhi,CGMSCL
+416,379,21,20,Raipur,CHC Arang,Calorimeter,26-Dec-19,4,"23,448",CHC Aarang,CGMSCL
+416,379,22,21,Raipur,CHC Arang,C.PAP,11-Aug-21,1,Not provided,PHC Mandir Hasaud,UCHC Ayurvedic College
+416,379,23,22,Raipur,"CHC, Tilda",Calorimeter,17-Dec-19,20,"1,17,240","CHC Tilda, PHC and SHC",CHC Bilaigarh
+416,379,24,23,Surajpur,CMHO Surajpur,Carbon Monoxide Monitor,27-Oct-20,2,"3,65,800",CMHO Surajpur,CGMSCL
+417,380,1,SN,District,Unit Name,Name of the equipment,Date of supply,Qty.,Amount (`),Location,Supplied by
+417,380,2,24,Surajpur,"CHC, Surajpur",ICU Beds,21-Sep-19,5,"7,08,000",CHC,CGMSCL
+417,380,3,25,Surajpur,"CHC, Surajpur",Autoclave HP vertical,26-Oct-18,1,"3,30,400",CHC,CGMSCL
+417,380,4,26,Surajpur,"CHC, Bhaiyathan",Dental chair,24-Sep-19,1,"4,18,033",CHC,CGMSCL
+417,380,5,27,Surajpur,"CHC, Bhaiyathan",Dental chair,4-Jan-21,1,"2,11,220",CHC,CGMSCL
+417,380,6,28,Sukma,CHC Chhindgarh,Autoclave HP Horizontal (2 BIN),04-Dec-18,1,"3,30,400",CHC Chhindgarh,CGMSCL
+417,380,7,29,Sukma,CHC Chhindgarh,Urine analyzer,08-Jul-19,1,"2,06,500",CHC Chhindgarh,CMHO
+417,380,8,30,Sukma,CHC Chhindgarh,Calorimeter,9-Feb-19,30,"1,75,860",CHC Chhindgarh,CGMSCL
+417,380,9,31,Sukma,CHC Konta,Autoclave HP Horizontal (2 BIN),28-Jun-19 11-Mar-19,2,"6,60,800",CHC Konta,CGMSCL
+417,380,10,32,Sukma,CHC Konta,Calorimeter,26-Dec-19,30,"1,75,849",CHC Konta,CGMSCL
+417,380,11,33,Kondagaon,CMHO Kondagaon,Carbon Monoxide Monitor,20-Oct-20,2,"3,65,800",CMHO Kondagaon,CGMSCL
+417,380,12,34,Kondagaon,CHC Makdi,Urine analyzer,06-Dec-21,1,Not provided,CHC Makdi,CMHO
+417,380,13,35,Kondagaon,CHC Makdi,Calorimeter,23-Oct-21,10,"58,616",CHC Makdi,CGMSCL
+417,380,14,36,Kondagaon,CHC Makdi,ECG Machine,19-Jan-21,1,"2,74,606",CHC Makdi,CGMSCL
+417,380,15,37,Kondagaon,CHC Makdi,Floor Cleaning Machine,22-Dec-20,1,"4,47,200",CHC Makdi,CMHO
+417,380,16,38,Kondagaon,CHC Makdi,Floor Cleaning MachineFloor Cleaning Machine,27-Dec-20,4,"17,88,800",4 PHCs,CMHO
+417,380,17,39,Kondagaon,CHC Makdi,Analyzer Machine,01-Feb-21,1,Not provided,PHC Lubha,CHC
+417,380,18,40,Kondagaon,CHC Vishrampuri,Auto Colorimeter,20-Dec-19,1,Not provided,CHC Vishrampuri,CMHO
+417,380,19,41,Kondagaon,CHC Vishrampuri,Blood Bank Refrigerator,20-Jan-20,1,Not provided,CHC Vishrampuri,CMHO
+417,380,20,42,Kondagaon,CHC Vishrampuri,Floor Cleaning Machine,20-Dec-20,1,"4,47,200",CHC Vishrampuri,CMHO
+417,380,21,43,Kondagaon,CHC Vishrampuri,Eureka Forbes Floor Cleaning Ma chine,29-Dec-20,4,"17,88,800",4 PHCs,CMHO
+417,380,22,44,Kondagaon,CHC Vishrampuri,Operating Table,27-Aug-16,1,"1,12,200",CHC Vishrampuri,CGMSCL
+417,380,23,45,Kondagaon,CHC Vishrampuri,Operating Table,23-Aug-16,1,"1,12,200",PHC Badbattur,CGMSCL
+417,380,24,46,Korea,CMHO Korea,ICU Beds,21-Aug-19,25,"35,40,000",All CHCs and DH,CGMSCL
+417,380,25,47,Korea,CMHO Korea,Blood Cell Counter,25-Jul-21,1,"5,07,400",UPHC Doman Hill,CGMSCL
+417,380,26,48,Korea,"CHC, Janakpur",Microscope,NP,1,"2,47,800",CHC Janakpur,CGMSCL
+417,380,27,49,Korea,CHC Khadgawan,Microscope,05-Nov-18,1,"2,47,800",CHC Khadgawan,CGMSCL
+417,380,28,50,Korea,CHC Khadgawan,Microscope,NP,1,"2,47,800",CHC Chirmiri,CGMSCL
+417,380,29,Total,317,"2,23,52,125",,

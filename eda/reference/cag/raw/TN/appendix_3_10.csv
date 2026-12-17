@@ -1,0 +1,16 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13
+180,143,1,Sl No.,Type of Wards,Number of beds available
+180,143,2,Sl No.,Type of Wards,TKHs,NTKHs
+180,143,3,Sl No.,Type of Wards,Andi- patti,Bhavani,Karai6,Manman- galam,Oratha- nadu,Thandaram- pattu,Chinna- manur,Kavanda- padi,Thanipadi,Thirukkattu- palli,Velayutha- palayam
+180,143,4,1.,Burn,6,-,-,-,-,2,-,-,-,-,-
+180,143,5,2.,Emergency / Trauma,4,4,-,6,5,2,4,-,2,-,6
+180,143,6,3.,Infectious Disease,-,4,-,6,6,-,-,-,-,-,-
+180,143,7,4.,Maternity,8,24,5,6,22,16,8,-,5,6,6
+180,143,8,5.,Medical - Male,12,10,15,12,10,10,24,8,12,8,16
+180,143,9,6.,Medical - Female,12,10,15,12,20,10,12,8,9,8,16
+180,143,10,7.,New Born,-,8,-,-,-,-,-,-,-,-,-
+180,143,11,8.,Paediatric,6,8,6,6,12,5,6,5,2,-,12
+180,143,12,9.,Post-operative,4,20,2,6,6,13,-,3,7,-,6
+180,143,13,10.,Surgical - Male,2,10,-,-,-,-,-,3,-,-,-
+180,143,14,11.,Surgical - Female,2,6,-,-,-,-,-,3,-,-,-
+180,143,15,12.,Private wards (if any) - CMCHIS,-,-,-,6,-,-,-,-,-,-,-

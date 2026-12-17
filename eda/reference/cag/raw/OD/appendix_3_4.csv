@@ -1,0 +1,91 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8
+254,214,1,DHHs,Name of the Department,Number of OPD patients
+254,214,2,DHHs,Name of the Department,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22
+254,214,3,Kandhamal,ENT,NA,2440,544,645,658,1177
+254,214,4,Kandhamal,General Medicine,NA,3688,4574,6276,6480,6456
+254,214,5,Kandhamal,Pediatrics,NA,11844,8839,27555,11496,18690
+254,214,6,Kandhamal,General Surgery,NA,2356,2784,1897,1860,1572
+254,214,7,Kandhamal,Ophthalmology,NA,11891,12409,36436,24475,24642
+254,214,8,Kandhamal,Dental,NA,1337,1036,1334,2640,2040
+254,214,9,Kandhamal,Obstetric & Gynaecology,NA,13764,14789,14236,11616,16572
+254,214,10,Kandhamal,Psychiatry,NA,1437,1544,1860,1237,1282
+254,214,11,Kandhamal,Orthopedics,NA,1156,1320,1252,1320,2196
+254,214,12,Kandhamal,Dermatology & venereology,NA,0,0,4032,1140,3084
+254,214,13,Kandhamal,"Other if any maybe mentioned (General OPD, Emergency)",NA,129384,180571,206462,99248,125542
+254,214,14,Kandhamal,Total,,"1,79,297","2,28,410","3,01,985","1,62,170","2,03,253"
+254,214,15,Nuapada,ENT,1721,1703,2052,2293,2209,2197
+254,214,16,Nuapada,General Medicine,3215,3331,4676,6506,4945,5461
+254,214,17,Nuapada,Pediatrics,6053,4290,5572,8063,7410,8101
+254,214,18,Nuapada,General Surgery,2198,3273,5321,6211,1041,656
+254,214,19,Nuapada,Ophthalmology,3713,4200,6283,7931,5727,5547
+254,214,20,Nuapada,Dental,1524,2263,1921,2623,1776,2294
+254,214,21,Nuapada,Obstetrics & Gynaecology,5197,5421,6013,6600,5735,5616
+254,214,22,Nuapada,Psychiatry,0,0,0,0,0,0
+254,214,23,Nuapada,Orthopedics,0,0,0,0,2753,3181
+254,214,24,Nuapada,Dermatology & venereology,0,0,0,0,0,0
+254,214,25,Nuapada,"Other if any maybe mentioned (General OPD, Emergency)",46791,62397,85685,96355,54759,44209
+254,214,26,Nuapada,Total,"70,412","86,878","1,17,523","1,36,582","86,355","77,262"
+254,214,27,Bhadrak,ENT,1467,3752,808,1117,706,5210
+254,214,28,Bhadrak,General Medicine,175556,136290,151973,224127,115254,129260
+254,214,29,Bhadrak,Pediatrics,24976,26021,34121,35991,17117,18222
+254,214,30,Bhadrak,General Surgery,9272,10164,38550,31891,10463,14837
+254,214,31,Bhadrak,Ophthalmology,45446,42598,44291,51886,37426,39174
+254,214,32,Bhadrak,Dental,8141,13758,10456,10454,6030,8101
+254,214,33,Bhadrak,Obstetrics & Gynaecology,10661,11594,14931,12878,6647,7552
+254,214,34,Bhadrak,Psychiatry,0,0,359,323,618,1202
+254,214,35,Bhadrak,Orthopedics,10016,9470,11090,5959,6251,10595
+254,214,36,Bhadrak,Dermatology & venereology,29404,28643,30934,22678,4761,15758
+254,214,37,Bhadrak,Other if any maybe mentioned,0,0,0,0,0,0
+255,215,1,DHHs,Name of the Department,Number of OPD patients
+255,215,2,DHHs,Name of the Department,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22
+255,215,3,DHHs,Total,"3,14,939","2,82,290","3,37,513","3,97,304","2,05,273","2,49,911"
+255,215,4,Puri,ENT,602,1202,2136,2865,3127,2873
+255,215,5,Puri,General Medicine,98118,154802,219399,292389,191022,171578
+255,215,6,Puri,Pediatrics,11964,16850,22322,53571,42021,38066
+255,215,7,Puri,General Surgery,6523,8542,8768,8974,45004,41561
+255,215,8,Puri,Ophthalmology,28875,30255,29959,36968,25844,18675
+255,215,9,Puri,Dental,15986,16120,16754,36968,12401,11203
+255,215,10,Puri,Obstetrics & Gynaecology,9918,12215,12521,11907,12655,11662
+255,215,11,Puri,Psychiatry,402,705,593,827,185,713
+255,215,12,Puri,Orthopedics,4253,6120,9880,12390,14111,11457
+255,215,13,Puri,Dermatology & venereology,3678,4325,4320,4998,5741,5324
+255,215,14,Puri,Other if any maybe mentioned,71396,92875,123956,177794,138071,162380
+255,215,15,Puri,Total,"2,51,715","3,44,011","4,50,608","6,39,651","4,90,182","4,75,492"
+255,215,16,Dhenkanal,ENT,NA,NA,2864,3197,1369,2046
+255,215,17,Dhenkanal,General Medicine,NA,NA,NA,2763,2056,2726
+255,215,18,Dhenkanal,Pediatrics,NA,NA,5015,15743,7408,11796
+255,215,19,Dhenkanal,General Surgery,NA,NA,826,875,1863,2946
+255,215,20,Dhenkanal,Ophthalmology,14204,15181,14262,12595,6747,8335
+255,215,21,Dhenkanal,Dental,NA,NA,6717,5882,4408,4619
+255,215,22,Dhenkanal,Obstetrics & Gynaecology,7473,5573,4554,4119,4571,4320
+255,215,23,Dhenkanal,Psychiatry,2459,3078,2931,3230,3315,4318
+255,215,24,Dhenkanal,Orthopedics,5095,4015,5883,4795,4959,7171
+255,215,25,Dhenkanal,Dermatology & venereology,NA,NA,NA,NA,NA,NA
+255,215,26,Dhenkanal,Other if any maybe mentioned,NA,NA,NA,NA,NA,NA
+255,215,27,Dhenkanal,Total,"29,231","27,847","43,052","53,199","36,696","48,277"
+255,215,28,Nabarangpur,ENT,0,0,18,22,22,0
+255,215,29,Nabarangpur,General Medicine,15569,18697,22650,24698,30650,9560
+255,215,30,Nabarangpur,Pediatrics,15098,16259,18236,20256,22560,2650
+255,215,31,Nabarangpur,General Surgery,2620,2856,598,896,920,12
+255,215,32,Nabarangpur,Ophthalmology,18,20,20,130,152,0
+255,215,33,Nabarangpur,Dental,3560,3859,3999,4200,3966,156
+255,215,34,Nabarangpur,Obstetrics & Gynaecology,7348,7748,9015,10091,11830,7517
+255,215,35,Nabarangpur,Psychiatry,0,0,0,0,0,0
+255,215,36,Nabarangpur,Orthopedics,265,290,302,420,452,56
+255,215,37,Nabarangpur,Dermatology & venereology,0,0,0,0,0,12
+255,215,38,Nabarangpur,Other if any maybe mentioned,26478,35236,54827,82355,8782,2261
+255,215,39,Nabarangpur,Total,"70,956","84,965","1,09,665","1,43,068","79,334","22,224"
+255,215,40,Sundargarh,ENT,1719,3561,3607,3424,3374,4141
+255,215,41,Sundargarh,General Medicine,161265,171920,189777,172422,143322,143289
+255,215,42,Sundargarh,Pediatrics,38769,41384,5005,56820,42150,44910
+256,216,1,DHHs,Name of the Department,Number of OPD patients
+256,216,2,DHHs,Name of the Department,2016-17,2017-18,2018-19,2019-20,2020-21,2021-22
+256,216,3,DHHs,General Surgery,0,0,0,0,0,0
+256,216,4,DHHs,Ophthalmology,5035,11106,15471,16155,12055,14982
+256,216,5,DHHs,Dental,2398,5555,5860,4986,5333,7544
+256,216,6,DHHs,Obstetrics & Gynaecology,3104,3415,3639,5313,7985,8500
+256,216,7,DHHs,Psychiatry,0,0,0,0,0,0
+256,216,8,DHHs,Orthopedics,0,0,0,0,0,0
+256,216,9,DHHs,Dermatology & venereology,3521,9052,12394,11826,9434,9435
+256,216,10,DHHs,Other if any maybe mentioned,33547,67927,32239,41570,69342,86324
+256,216,11,DHHs,Total,"2,49,358","3,13,920","2,67,992","3,12,516","2,92,995","3,19,125"

@@ -1,0 +1,28 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+412,375,1,Sl No,Tender Ref. no.,Name of Equipment,Tender quantity,Name of the supplier,Rate (` per unit),Total purchase,RC validity
+412,375,2,Sl No,Tender Ref. no.,Name of Equipment,Tender quantity,Name of the supplier,Rate (` per unit),Total purchase,From,To
+412,375,3,1,72(R2),CT Scan Machine on buy back basis,1,Wipro GE healthcare Pvt. Ltd.,"5,00,00,000",3,26-Dec-18,25-Dec-20
+412,375,4,2,44,Shock Wave Lithoriptor,1,NW OVERSEAS,"1,91,42,857",4,22-Jan-18,22-Jan-20
+412,375,5,3,44,Digital Radiography System with fully Functional dry Printer,1,Agfa Healthcare India Pvt. Ltd.,"1,12,00,439",3,22-Jan-18,12-Jan-20
+412,375,6,4,96(R),(Integrated) HPTLC System,1,Anchrom Enterprises Pvt. Ltd.,"1,10,26,304",2,29-Jun-19,28-Jun-21
+412,375,7,5,73(R),Plasma Sterilizer 160 ltr Specifications,1,Bagree Enterprises,"64,90,000",3,14-Sep-18,27-Mar-21
+412,375,8,6,44,IPL (Intense Pulse Light),1,Bagree Enterprises,"61,95,000",4,12-Jan-18,12-Jan-20
+412,375,9,7,58,Office Hysteroscope,3,Karl Storz- Endoscopy India Pvt Ltd,"55,70,880",4,27-Jul-18,27-Jul-20
+412,375,10,8,51,Paediatric video endoscopy system in high definition (HD) Technology,1,Karl Storz- Endoscopy India Pvt Ltd,"52,60,000",6,02-Jan-18,02-Jan-20
+412,375,11,9,35(R1),Craniotomy Drill /Craniotomy Instrument,2,Bagree Enterprises,"51,00,000",4,20-Dec-17,20-Dec-19
+412,375,12,10,35,Neonatal and Pediatric Laparoscopic set,1,Karl Storz- Endoscopy India Pvt Ltd,"47,25,490",3,31-Aug-17,29-Aug-19
+412,375,13,11,51,Radiolucent head fixation clamp,1,Asha Medical System,"44,93,125",3,27-Dec-17,01-Jan-20
+412,375,14,12,109(R2),Refrigerated Blood Component Centrifuge,1,Surana Enterprises,"44,77,274",2,19-May-20,20-May-22
+412,375,15,13,01/Auto matic RNA Extractor,Automatic Nucleic Acid extraction System (48 tube),3,Genetix Biotech Asia Pvt. Ltd.,"44,71,256",5,10-Jun-20,11-Jun-22
+412,375,16,14,51,Airway Management Set,2,Asha Medical System,"42,02,800",3,27-Dec-17,01-Jan-20
+412,375,17,15,35(R1),USG machine,4,Dee Dee Enterprises,"41,64,772",5,07-Dec-17,01-Dec-19
+412,375,18,16,35(R1),Upper GI Scope &Gastro Scope,1,Bagree Enterprises,"39,00,000",4,20-Dec-17,20-Dec-19
+412,375,19,17,35(R1),CRRT Machine,1,B Braun Medical (India) Pvt. Ltd,"35,26,900",8,08-Dec-17,08-Dec-19
+412,375,20,18,37,CR System,1,Agfa Healthcare India Private Limited,"34,25,000",7,01-Feb-18,31-Jan-20
+412,375,21,19,51,Bronchoscope for Adult,2,Sun Medical System,"32,15,600",7,27-Dec-17,27-Dec-19
+412,375,22,20,51,Radio Frequency Pain Management system,1,Asha Medical System,"30,61,250",2,22-Dec-17,22-Dec-19
+412,375,23,21,62,Echocardiology System,1,Asha Medical System,"30,12,800",3,23-May-18,24-May-20
+412,375,24,22,77(R),Fully Automated Auto- Analyser,2,Mokshit Corporation,"28,26,100",35,06-Mar-19,07-Mar-21
+412,375,25,23,35(R1),RO Plant (Capacity of 2000Ltr),2,Nipro Medical India Pvt Ltd,"28,00,000",5,08-Dec-17,08-Dec-19
+412,375,26,24,87(R),INTRA AORTIC BALLON PUMP (IABP),1,Getinge Medical India Pvt. Ltd.,"32,92,800",2,20-Nov-19,19-Nov-21
+412,375,27,25,35(R1),Pneumatic drill,1,Bagree Enterprises,"25,50,000",3,08-Dec-17,07-Dec-19

@@ -1,0 +1,26 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13
+201,164,1,Sl No.,Name of the Eqpt.,Numnber of Types req (IPHS 2012),Bed strength of TKHs / NTKHs & Availability of Eqpt.
+201,164,2,Sl No.,Name of the Eqpt.,Numnber of Types req (IPHS 2012),TKHs,NTKHs23
+201,164,3,Sl No.,Name of the Eqpt.,31- 50 bed- ded,51- 100 bed- ded,Andi- patti,Bha- vani,Karai,Manman- galam,Oratha- nadu,Thandaram- pattu,Chinna- manur,Thanipadi,Velayutha- palayam
+201,164,4,Sl No.,Name of the Eqpt.,31- 50 bed- ded,51- 100 bed- ded,56,124,36,60,72,60,54,42,62
+201,164,5,1,Imaging equipment,3,8,0,2,2,3,1,2,2,2,1
+201,164,6,2,X-Ray Room Accessories,6,6,1,33,3,30,3,6,6,6,1
+201,164,7,3,Cardiopulmonary Equipment,9,12,2,13,10,22,8,8,6,8,0
+201,164,8,4,Labour ward & Neo Natal Equipment,19,20,3,32,8,21,13,15,12,9,2
+201,164,9,5,Immunization Equipment,16,16,0,2,2,4,10,10,18,11,1
+201,164,10,6,Ear Nose Throat Equipment,22,17,0,0,1,4,4,0,0,3,3
+201,164,11,7,Eye Equipment,24,10,0,4,1,0,0,0,0,0,0
+201,164,12,8,Dental Equipment,4,4,1,5,3,6,4,1,4,2,4
+201,164,13,9,Operation Theatre Equipment,18,17,2,15,11,12,9,7,10,2,7
+202,165,1,Sl No.,Name of the Eqpt,Number of Types req [IPHS 2012],Bed strength of TKHs / NTKHs & Availability of Eqpt
+202,165,2,Sl No.,Name of the Eqpt,Number of Types req [IPHS 2012],TKHs,NTKHs
+202,165,3,Sl No.,Name of the Eqpt,31- 50 bed- ded,51- 100 bed- ded,Andi- patti,Bha- vani,Karai,Manman- galam,Oratha- nadu,Thandaram- pattu,Chinna- manur,Thanipadi,Velayutha- palayam
+202,165,4,Sl No.,Name of the Eqpt,31- 50 bed- ded,51- 100 bed- ded,56,124,36,60,72,60,54,42,62
+202,165,5,10,Laboratory Equipment,28,32,1,14,20,15,20,10,12,12,8
+202,165,6,11,Surgical Equipment Sets,31,47,5,40,18,15,23,10,21,8,6
+202,165,7,12,PMR Equipment,2,3,1,0,3,0,2,3,0,0,0
+202,165,8,13,Endoscopy Equipment,1,3,0,0,0,0,1,0,0,0,1
+202,165,9,14,Anaesthesia Equipment,15,15,2,2,14,12,14,6,13,6,3
+202,165,10,15,Post Mortem Equipment,10,10,1,10,0,0,10,0,6,3,0
+202,165,11,TOTAL,208,220,19,172,96,144,122,78,110,72,37
+202,165,12,Percentage of availability,9,78,46,65,55,35,50,35,17

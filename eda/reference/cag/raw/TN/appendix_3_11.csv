@@ -1,0 +1,29 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7
+181,144,1,Sl No.,Name of sampled PHC,Number of Beds,Availability of
+181,144,2,Sl No.,District,Type of PHC,Location,Number of Beds,Labour Room,OT (for Vasectomy & Tubectomy)
+181,144,3,1,Erode,BPHC,Chennimalai,30,A,Y
+181,144,4,2,Erode,BPHC,Modakurichi,30,A,Y
+181,144,5,3,Erode,BPHC,Sivagiri,30,A,Y
+181,144,6,4,Erode,BPHC,Thingalur,30,A,Y
+181,144,7,5,Erode,Urban PHC,Erode (Gandhiji Road),10,A,Y
+181,144,8,6,Erode,Urban PHC,Gobichettipalayam,6,A,N
+181,144,9,7,Karur,BPHC,Chinnadharapuram,30,A,Y
+181,144,10,8,Karur,APHC,Kadavur,6,A,N
+181,144,11,9,Karur,Urban PHC,Karur Town,14,A,N
+181,144,12,10,Perambalur,UPHC,Ammapalayam,30,A,Y (Only Tubectomy)
+181,144,13,11,Perambalur,PHC,Kaikalathur,67,N,N
+181,144,14,12,Thanjavur,BPHC,Naducauvery,308,A,Y
+181,144,15,13,Thanjavur,BPHC,Vallam,30,A,Y
+181,144,16,14,Thanjavur,PHC,Chakkarapalli,6,A,N
+181,144,17,15,Thanjavur,PHC,Poondi,3,A,N
+181,144,18,16,Thanjavur,Urban,Kumbakonam (EVRM),6,A,N
+181,144,19,17,Thanjavur,Urban,Thanjavur (Kallukulam),6,A,N
+181,144,20,18,Theni,UPHC,Kadamalaigundu,30,A,Y
+181,144,21,19,Theni,PHC,Kurangani,69,A,N
+181,144,22,20,Theni,Urban,Bommayagoundanpatti,6,A,N
+181,144,23,21,Tiruvannamalai,BPHC,Karapattu,30,A,Y
+181,144,24,22,Tiruvannamalai,BPHC,Nammiyampattu,30,A,A (Not functioning)
+181,144,25,23,Tiruvannamalai,BPHC,Vettavalam,30,A,Y
+181,144,26,24,Tiruvannamalai,UPHC,Jamunamarathur,30,A,Y
+181,144,27,25,Tiruvannamalai,PHC,Sandavasal,6,A,N
+181,144,28,26,Tiruvannamalai,Urban,TV Malai (Central),6,A,N

@@ -1,0 +1,16 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13
+419,382,1,S. N.,Tender no.,Name of supplier,Purchase order no.,Purchase order date,Item Description,Item Code,Invoice No. & Date,Bill Amount (`),Schedule date of delivery,Actual date of delivery,Delay (in days),Penalty recoverable at the rate of 12 per cent (`)
+419,382,2,1,50/EP,Mokshit Corporation,EQP/846A/ 2017-18: 6446,06-Dec-17,Pneumatic tube transport system,DKS PTS,"148/17-18, 1/03/2018","2,70,00,000",4-Feb-18,07-Aug-18,184,"32,40,000"
+419,382,3,2,49(R),Mediglobe Medical System Pvt Ltd,EQP/1014/ 2017-18: 9210,24-Feb-18,Oxygen Gas Plant System,DKS OGP,"MMSPL/oxy/9 14, 26/05/2018","2,59,70,000",25-Apr-18,14-Sep-18,142,"31,16,400"
+419,382,4,3,42(R),Arjo Huntleigh Healthcare India Private Limited,EQP/817A/ 2017-18: 5668,02-Nov-17,20 Bedded Burn Unit with ICU,DKS59,"T/CT/RAI/18/0 001, 21/03/2018","1,65,50,492",01-Jan-18,06-Feb-19,401,"19,86,059"
+419,382,5,4,45/EP,Mediglobe Medical System Private Limited,EQP/1012/ 2017-18: 9207,24-Feb-18,Modular ICU/Pre- operative ward,DKS61,"MMSPL/875, 19/05/2018","1,57,10,000",25-Apr-18,29-Sep-18,157,"18,85,200"
+419,382,6,5,42/EP,MDD Medical System India Private Limited,EQP/781/ 2017-18: 3473,21-Aug-17,"Medical Gas Pipe Line System for O2, N2O, MA4 Air, SA7 Air and Vaccume + AGSS",DKS57,"RA Bill no. 1, 13/2/18","1,06,92,035",20-Oct-17,02-Apr-18,164,"12,83,044"
+419,382,7,6,42/EP,MDD Medical System India Private Limited,EQP/781/ 2017-18: 3473,21-Aug-17,"Medical Gas Pipe Line System for O2, N2O, MA4 Air, SA7 Air and Vaccume + AGSS",DKS57,"MDD/MSIPL/ T-57,60,237, 204,202, 192,191,176,91 ,90, 89,58,53&5","4,26,44,597",20-Oct-17,02-Apr-18,164,"51,17,352"
+420,383,1,S. N.,Tender no.,Name of supplier,Purchase order no.,Purchase order date,Item Description,Item Code,Invoice No. & Date,Bill Amount (`),Schedule date of delivery,Actual date of delivery,Delay (in days),Penalty recoverable at the rate of 12 per cent (`)
+420,383,2,7,42/EP,MDD Medical System India Private Limited,EQP/781/ 2017-18: 3472,21-Aug-17,Neuro Modular OT,DKS60,"MDD/MSIPL/ T-193, 4, 126, 59, 10, 238 & 59","2,70,86,390",20-Oct-17,03-Apr-18,165,"32,50,367"
+420,383,3,8,45/EP,Mediglobe Medical System Private Limited,EQP/780/ 2017-18: 3474,21-Aug-17,"Modular ICU, Modular medical surgical ICU and Hospital and General Furniture",DKS,"MMSPL/414,3 87, 353,292, 204,285,273","8,73,99,438",20-Oct-17,29-Sep-18,344,"1,04,87,933"
+420,383,4,9,45/EP,Mediglobe Medical System Private Limited,EQP/780/ 2017-18: 3474,21-Aug-17,"Modular ICU, Modular medical surgical ICU and Hospital and General Furniture",DKS,MMSPL/526,"66,15,250",20-Oct-17,29-Sep-18,344,"7,93,830"
+420,383,5,10,45/EP,Mediglobe Medical System Private Limited,EQP/780/ 2017-18: 3474,21-Aug-17,"Modular ICU, Modular medical surgical ICU and Hospital and General Furniture",DKS,MMSPL/575,"4,92,46,440",20-Oct-17,29-Sep-18,344,"59,09,573"
+420,383,6,11,35/R3,Mediglobe Medi - cal System Private Limited,EQP/847/ 2017-18: 6444,06-Nov-17,Semi Modular OT,DKS01,"MMSPL/525, 15/02/2018","2,62,50,570",04-Feb-18,27-May-19,477,"31,50,068"
+420,383,7,12,35/R3,Mediglobe Medi -cal System Private Limited,EQP/847/ 2017-18: 6444,06-Dec-17,Semi Modular OT,DKS01,"MMSPL/576, 19/03/2018","4,99,63,360",04-Feb-18,27-May-19,477,"59,95,603"
+420,383,8,Total,"38,51,28,572",,"4,62,15,429"

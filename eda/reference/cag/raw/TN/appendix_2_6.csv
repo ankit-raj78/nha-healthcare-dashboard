@@ -1,0 +1,42 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5
+166,129,1,Sl. No.,Name of District,Number of ‘108’ Ambulances,Number of available
+166,129,2,Sl. No.,Name of District,Number of ‘108’ Ambulances,EMT,Pilot
+166,129,3,1,Ariyalur,20,44,44
+166,129,4,2,Chengalpattu,70,153,166
+166,129,5,3,Chennai,71,131,143
+166,129,6,4,Coimbatore,65,135,149
+166,129,7,5,Cudddalore,55,116,122
+166,129,8,6,Dharmapuri,30,50,50
+166,129,9,7,Dindigul,37,53,54
+166,129,10,8,Erode,46,103,105
+166,129,11,9,Kallakurichi,31,68,69
+166,129,12,10,Kanchipuram,35,57,59
+166,129,13,11,Kanniyakumari,18,49,51
+166,129,14,12,Karur,20,47,47
+166,129,15,13,Krishnagiri,36,95,95
+166,129,16,14,Madurai,46,100,102
+166,129,17,15,Mayiladuthurai,15,49,49
+166,129,18,16,Nagapattinam,19,44,45
+166,129,19,17,Namakkal,29,44,45
+166,129,20,18,Perambalur,19,35,35
+166,129,21,19,Pudukkottai,38,82,90
+166,129,22,20,Ramanathapuram,30,63,64
+166,129,23,21,Ranipet,20,45,45
+166,129,24,22,Salem,54,138,140
+166,129,25,23,Sivaganga,32,71,73
+166,129,26,24,Tenkasi,21,45,46
+166,129,27,25,Thanjavur,36,59,59
+166,129,28,26,The Nilgiris,42,86,89
+166,129,29,27,Theni,27,88,90
+166,129,30,28,Thiruvallur,73,144,162
+166,129,31,29,Thiruvarur,55,105,108
+166,129,32,30,Tiruchirapalli,23,44,46
+166,129,33,31,Tirunelveli,26,56,58
+166,129,34,32,Tirupathur,45,94,96
+166,129,35,33,Tiruppur,22,35,38
+166,129,36,34,Tiruvannamalai,25,38,39
+166,129,37,35,Tuticorin,31,69,76
+166,129,38,36,Vellore,25,74,74
+166,129,39,37,Villupuram,40,90,93
+166,129,40,38,Virudhunagar,26,59,59
+166,129,41,Total,"1,353","2,858","2,975"

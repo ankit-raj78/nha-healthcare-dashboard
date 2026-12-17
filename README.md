@@ -1,7 +1,11 @@
 # Indian Health Facility Data — queryable in natural language
 
 Ten government health-facility datasets, profiled, harmonized, and loaded into a
-DuckDB database you can query in plain English.
+DuckDB database you can query in plain English — with CAG audit findings for four
+states tied to the same facilities and districts.
+
+`exports/facilities_merged.csv` is the facility list behind ASAR's IndoHealMap.
+Since 2026-12-16 it is the **v2** build; the list it replaced is in `exports/v1/`.
 
 ```bash
 export ANTHROPIC_API_KEY=sk-ant-...        # or: ant auth login
@@ -24,14 +28,24 @@ Model: `claude-opus-5` with adaptive thinking ($5 / $25 per MTok).
 | `agent.py` | Shared core — schema card, SQL guardrails, model config |
 | `dashboard.py` | Streamlit UI (chat, SQL audit trail, maps, CSV export) |
 | `ask.py` | CLI |
-| `launch.sh` | Builds the DB if missing, then starts the dashboard |
+| `launch.sh` | Builds the DB if missing, loads the CAG tables, then starts the dashboard |
 | `datasets/` | The 10 source CSVs — untracked, 124 MB |
 | `eda/` | Per-dataset profiles, the plan, and the gap register |
 | `eda/build_v0.py` | Ingests all 10 CSVs → `db/facilities_v0.duckdb` (one row per source record) |
 | `eda/build_v1.py` | Homogenizes vocabularies + resolves entities → `db/facilities_v1.duckdb` (one row per facility) |
+| `eda/build_v2.py` | LGD districts, same-source duplicates, pincodes, specialties, stable ids → `db/facilities_v2.duckdb` |
 | `eda/homogenize.py` | Controlled enums for type/ownership, within-state district clustering |
 | `eda/resolve.py` | Geo-primary blocking, rule-based matching, transitive closure |
-| `db/` | Built database — untracked, regenerate with the script above |
+| `eda/lgd.py` | Resolves every record to an LGD district code |
+| `eda/enrich.py` | Pincode from address, specialty decoding, ownership and type refinements |
+| `eda/reference/` | LGD district list, reviewed district aliases, specialty codebook |
+| `eda/review_stats.py` | Agreement between the matcher and the review labels, per rule |
+| `eda/export.py` | Database → `exports/` (v2, what the map loads); `export.py v1` → `exports/v1/` |
+| `eda/cag/` | CAG audit tables: read them out of the PDFs, name their districts and facilities, link them to `facility_uid` |
+| `eda/reference/cag/` | The extracted CAG tables as CSV (the PDFs themselves are not in the repo) |
+| `tests/` | `pytest` — the v2 and CAG rules, each written against a failure seen in the data |
+| `db/` | Built database — untracked, regenerate with the scripts above |
+| `exports/` | Flat-file copies for the map — untracked, regenerate with `eda/export.py` and `eda/cag/load.py` |
 | `archive/` | Superseded prior work (see below) |
 
 `ask.py` and `dashboard.py` both import `agent.py`, so the schema card and
@@ -58,7 +72,7 @@ blank-row blocks, and duplicated files inflated them by 8,100 rows before any
 deduplication. NHA's 323,460 raw rows collapse to **258,756 real facilities**
 once a `24/7` yes/no fan-out is removed.
 
-**v1 resolves these to 323,359 facilities** — 18,361 records absorbed (5.4%),
+**v1 resolved these to 323,359 facilities** — 18,361 records absorbed (5.4%),
 13,491 facilities confirmed by more than one source. `facility_type` is a
 22-value enum, `ownership` a 5-value enum, and district spellings are clustered
 1,051 → 914.
@@ -69,26 +83,134 @@ a facility invisibly, a missed merge only leaves the count high — so totals st
 lean high, and the agent is instructed to say so. `eda/er_review_sample.csv`
 holds 285 stratified pairs; labeling them is what turns this into a number.
 
+## v2
+
+`eda/build_v2.py` builds `db/facilities_v2.duckdb` beside v1. **v2 is the current
+build**: the agent, the dashboard and `exports/` all read it. v1 stays on disk
+because v2 takes its facility ids from it; `exports/v1/` keeps the old list, and
+`exports/uid_crosswalk_v1_to_v2.csv` maps every v1 id to its v2 id for anything
+still keyed on one.
+
+341,720 source records → **317,625 facilities** (v1: 323,359).
+
+| | v1 | v2 |
+|---|---|---|
+| districts | 948 clustered spellings | **LGD district code on 99.8% of facilities**, 757 districts |
+| duplicates inside one source | never merged | merged on identity only: a repeated source id, or an identical name at one point |
+| pincode | 10.5% | **89.1%**, read from the end of NHA's addresses |
+| ownership known | 85.3% | **96.5%**; a bare "Private" no longer claims for-profit |
+| specialties | undecoded codes | decoded for 20,771 facilities, both code systems in one vocabulary |
+| blood banks | 4,873; 277 registry rows merged into the host hospital | 5,789; none merged into a hospital |
+| NHA rows under the wrong state | scope unknown | 115 rows moved; NHA's state agrees with its pincode zone on 99.8% of rows |
+| facility ids | positional | inherited from v1; `uid_crosswalk` maps every v1 id to its v2 id |
+
+v2 also tightens v1's fuzzy rules, which had chained unrelated facilities
+together (eleven hospitals on one road in Bareilly; every sector dispensary in
+Chandigarh; a government hospital with the private one next door). That splits
+1,593 v1 facilities back apart. Each guard has a test named for the failure it
+answers in `tests/test_resolve_v2.py`.
+
+**Still not measured.** Nobody has hand-labeled the review pairs. A model
+reviewer that did not see the matcher's decisions judged 248 of 263 accepted
+pairs (94%) to be the same facility on a first pass, and its disagreements drove
+most of the guards above. That is evidence about where the rules were weak. It
+is not a precision figure: see "Review" in
+[eda/04_MERGE_REPORT.md](eda/04_MERGE_REPORT.md) for why, and
+`eda/review_stats.py` for the numbers. Filling in the `label` column of
+`eda/er_review_sample_v2.csv` is still what would make it one.
+
+**Known limits of v2**
+
+- District assignment uses no boundary polygons. 172 records are placed by
+  location alone and 729 have no district; `district_method` says which.
+- A district that has since been split is divided between its successors by
+  nearest facility cluster (`alias_split`, 908 records). Six Rajasthan districts
+  abolished in 2024 go wholly to their principal parent (`alias_parent`, 778).
+- NHA files Guwahati under Kamrup, not Kamrup Metro, and v2 keeps what NHA says.
+- NHA has no rows at all for 168 LGD districts, among them Jaipur, Kota, Dehradun
+  and Dharmapuri. Other sources cover the public tiers there; private facilities
+  in those districts are largely missing.
+- **For some of those districts NHA files the facilities under a neighbour, and
+  v2 keeps what NHA says.** NHA has no rows coded to Baloda Bazar, Kanker or
+  Dantewada. Linking the CAG rosters showed where they are: 30 of Baloda Bazar's
+  CHCs and PHCs sit under Balod, and 50 of Kanker's and Dantewada's under Bastar.
+  Balod and Bastar are over-counted and those three under-counted until the rows
+  are re-districted by location. Other states have not been checked for this.
+- The matcher is conservative. Roughly 4,900 rows still share a name and a
+  coordinate with another row, and generic rows such as PMGSY's `bedded hospital`
+  stay separate from the hospital they sit on.
+- Beds (0.1%) and block (7%) are as empty as before. No source here has them.
+
+## CAG audit data
+
+Four Comptroller and Auditor General performance audits, read out of their PDFs
+and tied to the facility list: Chhattisgarh (Report 2 of 2024), Odisha (Report 7
+of 2024), Tamil Nadu (Report 5 of 2024) and Assam (Report 3 of 2021, district
+hospitals only).
+
+```bash
+.venv/bin/python eda/cag/extract.py <folder with the four PDFs> [--raw]   # PDFs -> eda/reference/cag/
+.venv/bin/python eda/cag/load.py                                          # -> database and exports/cag/
+```
+
+`extract.py` needs the PDFs and `pdfplumber`; its output is committed, so
+`load.py` and everything after it do not. Rerun `load.py` after every
+`build_v2.py`, which rebuilds the database without the CAG tables.
+
+**What is in it.** 49 tables, 26,504 values: staffing (sanctioned posts, in
+position, vacancy) for every district hospital, CHC and PHC of Chhattisgarh and
+every district headquarter hospital of Odisha; specialists by department for
+Odisha's DHHs and 18 Tamil Nadu DHQHs; OPD, IPD and line services, beds,
+surgeries per surgeon, ambulances and district-level staffing. They cover 103
+districts and 1,172 public facilities. `--raw` also writes every appendix of all
+four reports cell for cell (124 files in `eda/reference/cag/raw/`); the tables
+not listed in `eda/cag/specs.py` are only there.
+
+**How it joins.** District rows carry an LGD district code. Facility rows are
+linked to `facility_uid` by name within the district: 1,019 of the 1,172 audit
+facilities are linked, to 1,558 rows of the facility list. `exports/cag/README.md`
+lists the files; the agent reads the same data as `v_cag_district`,
+`v_cag_facility` and `v_cag_entity`.
+
+**What was checked.** Every count column that a report totals was summed and
+compared: 278 of 278 agree. Every table with a known length has that many rows.
+No cell was left unread.
+
+**What was not.**
+
+- Nobody has checked the links by hand. 1,258 are an exact name in the district,
+  235 a spelling variant, 65 a medical college matched on the words of its name.
+  `link_method` and `name_similarity` are there for a reviewer.
+- One audit facility links to every duplicate of it in the list, on purpose.
+  Count audit facilities by `entity_id`, never by facility row.
+- 153 audit facilities found no row: 100 PHCs and 7 CHCs of Chhattisgarh, 24 of
+  the 26 PHCs the Tamil Nadu audit visited, 20 medical colleges and 2 Tamil Nadu
+  DHQHs. `exports/cag/cag_unlinked.csv` names them.
+- Named CHCs and PHCs exist for Chhattisgarh only. Elsewhere the reports name
+  only the facilities they visited, and give the rest as district totals.
+- The reports are about public facilities. A private or mission hospital gets
+  the context of its district, not values of its own.
+- About 75 appendices are not curated: procurement, finance, equipment lists,
+  and the tables laid out with the sampled hospitals across the top.
+
 ## What it can and can't answer
 
-Works: facility counts and rankings by state, type counts against a real enum,
-ownership splits, blood bank vs storage unit, geographic and radius queries,
-single-facility lookup, and provenance — which datasets list a given facility and
-what each one called it.
+Works: facility counts and rankings by state and LGD district, type counts
+against a real enum, public/private splits, blood bank vs storage unit,
+geographic and radius queries, single-facility lookup, provenance — which
+datasets list a given facility and what each one called it — hospitals
+empanelled for a specialty package, and, for the four audited states, what the
+CAG audit recorded for a district or a public facility.
 
-Doesn't work yet:
+Doesn't work:
 
-- **Specialties.** The `M1`/`S7` codes have no codebook and only 7% of records
-  carry any specialty at all. Needs the PM-JAY Health Benefit Package master.
-- **Bed counts.** 0.1% populated.
-- **True facility counts.** Needs entity resolution (Phase 3).
-
-District-level numbers are approximate until the LGD crosswalk lands — there are
-1,051 distinct district spellings for ~790 real districts.
-
-**NHA state labels are unreliable.** Of 52 NHA rows labelled Goa, only 1 is
-actually inside Goa; every other source is correct. NHA is 77% of all records, so
-state-filtered queries inherit this. Scope beyond Goa is not yet established.
+- **Services a facility offers.** `specialties` holds PM-JAY and CGHS empanelment
+  packages for 6.5% of facilities. It is not a service census, and has no
+  anaesthesia category.
+- **Bed counts** outside the CAG tables. 0.1% populated in the facility sources.
+- **Exact facility counts.** The matcher is conservative and unvalidated; public
+  tiers in particular still hold duplicates.
+- **Profit status of private facilities.** Most sources say only "Private".
 
 ## Privacy
 

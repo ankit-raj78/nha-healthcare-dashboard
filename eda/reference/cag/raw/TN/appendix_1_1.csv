@@ -1,0 +1,29 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10
+158,121,1,Sl. No.,Sampled district,Tertiary care hospitals,Secondary care Hospitals,Primary care Health facilities
+158,121,2,Sl. No.,Sampled district,Sl. No.,Name of the Hospital,Sl. No.,Name of the Hospital,DHQH / TKH / NTKH,Sl. No.,Name of the PHC / UPHC/ Urban PHC,Type*
+158,121,3,1,Erode,1.,"GMCH, Erode",1.,Erode,DHQH,1.,Chennimalai,BPHC
+158,121,4,1,Erode,1.,"GMCH, Erode",2.,Bhavani,TKH,2.,Modakurchi,BPHC
+158,121,5,1,Erode,1.,"GMCH, Erode",3.,Kavandapadi,NTKH,3.,Sivagiri,BPHC
+158,121,6,1,Erode,1.,"GMCH, Erode",,4.,Thingalur,BPHC
+158,121,7,1,Erode,1.,"GMCH, Erode",,5.,Erode (Gandhiji Road),Urban PHC
+158,121,8,1,Erode,1.,"GMCH, Erode",,6.,Gobichettipalaiyam Town,Urban PHC
+158,121,9,2,Karur,2.,"GMCH, Karur",4.,Manmangalam,TKH,7.,Chinnadharapuram,BPHC
+158,121,10,2,Karur,2.,"GMCH, Karur",5.,Velayuthapalayam,NTKH,8.,Kadavur,APHC
+158,121,11,2,Karur,2.,"GMCH, Karur",,9.,Karur Town (Azad Road),Urban PHC
+158,121,12,3,Perambalur,,6.,Perambalur,DHQH,10.,Ammapalayam,UPHC
+158,121,13,3,Perambalur,,7.,Karai,TKH,11.,Kaikalathur,PHC
+158,121,14,4,Thanjavur,3.,"GMCH, Thanjavur",8.,Kumbakonam,DHQH,12.,Naducauvery,BPHC
+158,121,15,4,Thanjavur,3.,"GMCH, Thanjavur",9.,Orathanadu,TKH,13.,Vallam,BPHC
+158,121,16,4,Thanjavur,3.,"GMCH, Thanjavur",10.,Thirukkattupalli,NTKH,14.,Chakkarapalli,PHC
+158,121,17,4,Thanjavur,3.,"GMCH, Thanjavur",,15.,Poondi,PHC
+158,121,18,4,Thanjavur,3.,"GMCH, Thanjavur",,16.,Kumbakonam Town (EVRM),Urban PHC
+158,121,19,4,Thanjavur,3.,"GMCH, Thanjavur",,17.,Thanjavur (Kallukulam),Urban PHC
+158,121,20,5,Theni,4.,"GMCH, Theni",11.,Periyakulam,DHQH,18.,Kadamalaigundu,UPHC
+158,121,21,5,Theni,4.,"GMCH, Theni",12.,Andipatti,TKH,19.,Kurangani,PHC
+158,121,22,5,Theni,4.,"GMCH, Theni",13.,Chinnamanur,NTKH,20.,Theni Town (Bommayagoundan- patti),Urban PHC
+158,121,23,6,Tiruvanna- malai,5.,"GMCH, Tiruvanna- malai",14.,Cheyyar,DHQH,21.,Vettavalam,BPHC
+158,121,24,6,Tiruvanna- malai,5.,"GMCH, Tiruvanna- malai",15.,Thandarampattu,TKH,22.,Jamunamarathur,UPHC
+158,121,25,6,Tiruvanna- malai,5.,"GMCH, Tiruvanna- malai",16.,Thanipadi,NTKH,23.,Karapattu,BPHC
+158,121,26,6,Tiruvanna- malai,5.,"GMCH, Tiruvanna- malai",,,,24.,Nammiyampattu,BPHC
+158,121,27,6,Tiruvanna- malai,5.,"GMCH, Tiruvanna- malai",,25.,Santhavasal,PHC
+158,121,28,6,Tiruvanna- malai,5.,"GMCH, Tiruvanna- malai",,26.,Tiruvannamalai Town (Central),Urban PHC

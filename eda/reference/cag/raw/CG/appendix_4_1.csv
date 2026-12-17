@@ -1,0 +1,79 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15
+403,366,1,S.N.,Tender Code,NIT Date,No. of Items,No. of items finalised,No. of Amen- dment,Due date of tender,Extended date of tender,Date of Technical evaluation,Time taken for technical evaluation (day),Date of price bid opening,Date of finalization,Time taken for evaluation of price bid (day),Total time take for finalisation in tender (day),Time taken after elapse of 153 days
+403,366,2,1,26M,10-Feb-16,1,1,5,10-Mar-16,26-Apr-16,11-Aug-16,107,12-Aug-16,20-Oct-16,69,253,100
+403,366,3,2,01Tab,12-Feb-16,178,35,6,14-Mar-16,26-Apr-16,23-Jan-17,272,12-Nov-16,12-Nov-16,0,274,121
+403,366,4,3,02Par,15-Feb-16,145,25,6,17-Mar-16,10-May-16,29-Sep-16,142,26-Oct-16,26-Oct-16,0,254,101
+403,366,5,4,03M16-17,12-Aug-16,217,66,4,19-Sep-16,26-Oct-16,07-Mar-17,132,03-Apr-17,10-Apr-17,7,241,88
+403,366,6,5,001KT17-18,16-Aug-16,8,3,3,19-Sep-16,19-Oct-16,12-May-17,205,15-May-17,22-May-17,7,279,126
+403,366,7,6,1Homeo17-18,25-Jan-17,481,454,2,24-Feb-17,07-Mar-17,10-Apr-17,34,18-Apr-17,24-Jul-17,97,180,27
+403,366,8,7,1Unani17-18,04-Feb-17,86,40,0,03-Mar-17,NE,01-Apr-17,29,03-Apr-17,29-Jul-17,117,175,22
+403,366,9,8,01Ayush17-18,10-Feb-17,66,58,2,09-Mar-17,20-Mar-17,03-May-17,44,01-Jun-17,27-Dec-17,209,320,167
+403,366,10,9,27(R),27-Mar-17,62,43,8,10-Apr-17,12-May-17,14-Sep-17,125,19-Sep-17,17-Oct-17,28,204,51
+403,366,11,10,03M,20-Jun-17,77,15,3,19-Jul-17,29-Jul-17,29-Aug-17,31,31-Aug-17,27-Jan-18,149,221,68
+403,366,12,11,04M,20-Jun-17,118,24,2,19-Jul-17,27-Jul-17,14-Sep-17,49,19-Sep-17,30-Jan-18,133,224,71
+403,366,13,12,01SP(R),11-Aug-17,10,2,0,28-Aug-17,NE,30-Oct-17,63,01-Jan-18,30-Jan-18,29,172,19
+403,366,14,13,03M(R),29-Sep-17,60,10,2,17-Oct-17,03-Nov-17,03-Jan-18,61,02-Feb-18,14-Mar-18,40,166,13
+403,366,15,14,02SP,06-Oct-17,27,10,1,14-Nov-17,09-Nov-17,24-Apr-18,166,01-May-18,01-Jun-18,31,238,85
+403,366,16,15,03/SP,09-Oct-17,19,3,13,04-Nov-17,02-Feb-18,25-Sep-18,235,03-Oct-18,13-Dec-18,71,430,277
+403,366,17,16,9M,14-Nov-17,41,17,6,13-Dec-17,12-Jan-18,20-Apr-18,98,01-May-18,17-May-18,16,184,31
+403,366,18,17,08M,15-Nov-17,78,19,7,14-Dec-17,12-Jan-18,20-Apr-18,98,01-May-18,15-May-18,14,181,28
+403,366,19,18,10M,16-Nov-17,49,16,5,14-Dec-17,12-Jan-18,24-Apr-18,102,07-May-18,16-May-18,9,181,28
+403,366,20,19,11M,04-Jan-18,101,14,4,25-Jan-18,19-Feb-18,26-Aug-18,188,27-Aug-18,06-Oct-18,40,275,122
+403,366,21,20,12M,07-Jan-18,104,4,28,29-Jan-18,18-Jul-18,03-Aug-18,16,09-Aug-18,14-Dec-18,127,341,188
+403,366,22,21,01Ayurclass (R),09-Jan-18,7,6,3,30-Jan-18,15-Feb-18,17-May-18,91,28-May-18,11-Jul-18,44,183,30
+404,367,1,S.N.,Tender Code,NIT Date,No. of Items,No. of items finalised,No. of Amen- dment,Due date of tender,Extended date of tender,Date of Technical evaluation,Time taken for technical evaluation (day),Date of price bid opening,Date of finalization,Time taken for evaluation of price bid (day),Total time take for finalisation in tender (day),Time taken after elapse of 153 days
+404,367,2,22,13M,06-Feb-18,1,1,4,05-Mar-18,19-Mar-18,05-Jun-18,78,06-Jun-18,21-Aug-18,76,196,43
+404,367,3,23,01Unani (2R,26-Mar-18,71,41,1,11-Apr-18,23-Apr-18,31-Oct-18,191,01-Nov-18,21-Dec-18,50,270,117
+404,367,4,24,16M,28-Mar-18,57,3,4,13-Apr-18,07-May-18,29-Aug-18,114,01-Sep-18,13-Dec-18,103,260,107
+404,367,5,25,9M(R),29-May-18,19,6,1,19-Jun-18,25-Jun-18,01-Sep-18,68,06-Sep-18,13-Dec-18,98,198,45
+404,367,6,26,02Ayurclass,22-Jun-18,146,104,2,23-Jul-18,31-Jul-18,12-Oct-18,73,30-Oct-18,19-Dec-18,50,180,27
+404,367,7,27,23M,09-Jul-18,83,21,7,08-Aug-18,07-Sep-18,30-Oct-18,53,02-Nov-18,17-Dec-18,45,161,8
+404,367,8,28,36M,04-Jan-19,67,12,4,25-Jan-19,05-Mar-19,22-Jul-19,139,22-Jul-19,28-Aug-19,37,236,83
+404,367,9,29,40M,07-Jan-19,26,2,4,28-Jan-19,05-Mar-19,26-Aug-19,174,26-Aug-19,30-Aug-19,4,235,82
+404,367,10,30,37M,16-Jan-19,45,5,4,15-Feb-19,05-Mar-19,22-Jul-19,139,29-Jul-19,28-Aug-19,30,224,71
+404,367,11,31,38M,16-Jan-19,68,2,4,15-Feb-19,05-Mar-19,26-Aug-19,174,26-Aug-19,30-Aug-19,4,226,73
+404,367,12,32,41M,28-Feb-19,67,13,1,27-Mar-19,16-Apr-19,18-Sep-19,155,24-Sep-19,27-Sep-19,3,211,58
+404,367,13,33,44SP,11-Mar-19,100,2,2,10-Apr-19,20-Sep-19,15-Nov-19,56,15-Nov-19,19-Nov-19,4,253,100
+404,367,14,34,35KIT(R),28-May-19,10,7,4,29-Jun-19,22-Jul-19,07-Feb-20,200,14-Feb-20,14-Feb-20,0,262,109
+404,367,15,35,03Ayurclass,01-Jun-19,147,120,2,08-Jul-19,29-Jul-19,27-Aug-20,395,08-Sep-20,28-Oct-20,50,515,362
+404,367,16,36,03AyurPat,01-Jun-19,92,71,2,08-Jul-19,29-Jul-19,31-Aug-20,399,02-Sep-20,02-Dec-20,91,550,397
+404,367,17,37,03/AYUR- PATENT,01-Jun-19,92,71,3,08-Jul-19,01-Aug-19,31-Jan-20,183,02-Sep-20,03-Dec-20,92,551,398
+404,367,18,38,03Crude,01-Jun-19,94,76,0,30-Sep-19,NE,05-Sep-20,341,16-Dec-20,16-Dec-20,0,564,411
+404,367,19,39,03/Crude/,01-Jun-19,94,76,0,30-Sep-19,NE,05-Sep-20,341,05-Oct-20,17-Dec-20,73,565,412
+404,367,20,40,03Unani Pat,01-Jun-19,71,51,1,25-Jul-19,05-Aug-19,17-Sep-20,409,21-Sep-20,17-Feb-21,149,627,474
+404,367,21,41,03/UNANI- PATENT/,01-Jun-19,71,51,1,25-Jul-19,05-Aug-19,17-Sep-20,409,29-Sep-20,17-Feb-21,141,627,474
+404,367,22,42,47,03-Jun-19,251,107,4,05-Aug-19,12-Sep-19,29-Mar-20,199,30-Mar-20,31-Mar-20,1,302,149
+404,367,23,43,03Unani Class(R),09-Sep-19,84,75,0,27-Sep-19,04-Oct-19,17-Sep-20,349,21-Sep-20,17-Feb-21,149,527,374
+405,368,1,S.N.,Tender Code,NIT Date,No. of Items,No. of items finalised,No. of Amen- dment,Due date of tender,Extended date of tender,Date of Technical evaluation,Time taken for technical evaluation (day),Date of price bid opening,Date of finalization,Time taken for evaluation of price bid (day),Total time take for finalisation in tender (day),Time taken after elapse of 153 days
+405,368,2,44,3 UNANI- CLASICAL (R),09-Sep-19,84,75,0,27-Sep-19,04-Oct-19,17-Dec-20,440,21-Sep-20,17-Feb-21,149,527,374
+405,368,3,45,3 HOMEO- CLASICAL (R),09-Sep-19,431,417,0,27-Sep-19,NE,17-Dec-20,447,22-Dec-20,27-Mar-21,95,565,412
+405,368,4,46,3 HOMEO- PATENT(R),09-Sep-19,48,21,0,27-Sep-19,NE,17-Dec-20,447,22-Dec-20,17-Jun-21,177,647,494
+405,368,5,47,57SP,15-Nov-19,70,3,3,19-Dec-19,06-Jan-20,16-Mar-20,70,11-May-20,21-May-20,10,188,35
+405,368,6,48,58SP,15-Nov-19,70,44,3,19-Dec-19,07-Jan-20,30-Apr-20,114,07-May-20,22-May-20,15,189,36
+405,368,7,49,61SP,30-Nov-19,325,50,1,30-Dec-19,10-Jan-20,08-May-20,119,11-May-20,22-May-20,11,174,21
+405,368,8,50,62/,31-Dec-19,271,47,0,31-Jan-20,NE,09-May-20,99,15-May-20,20-Jul-21,431,567,414
+405,368,9,51,66,24-Jan-20,1,1,7,12-Jun-20,22-Jun-20,17-Jun-21,360,18-Jun-21,01-Jul-21,13,524,371
+405,368,10,52,47(R),27-Jan-20,58,9,2,03-Mar-20,12-Mar-20,17-Aug-21,523,18-Aug-21,12-Oct-21,55,624,471
+405,368,11,53,67,26-Feb-20,78,4,5,03-Jun-20,16-Jun-20,03-Feb-21,232,17-Aug-21,18-Oct-21,62,600,447
+405,368,12,54,69M(R),07-Mar-20,122,0,3,24-Mar-20,07-May-20,18-Jun-20,42,10-Jul-20,14-Sep-20,66,191,38
+405,368,13,55,68M,07-Mar-20,128,9,4,24-Mar-20,15-Jun-20,08-Jun-21,441,25-Jun-21,06-Jul-21,11,486,333
+405,368,14,56,57(R),21-May-20,67,14,1,05-Jun-20,15-Jun-20,14-Sep-20,91,19-Sep-20,09-Nov-20,51,172,19
+405,368,15,57,69M(2R),21-May-20,114,1,1,03-Jun-20,16-Jun-20,14-Sep-20,90,19-Sep-20,09-Nov-20,51,172,19
+405,368,16,58,57(R)/,21-May-20,67,14,1,02-Jun-20,15-Jun-20,14-Sep-20,91,19-Sep-20,03-Dec-20,75,196,43
+405,368,17,59,69M(2R)/,21-May-20,114,4,1,03-Jun-20,16-Jun-20,14-Sep-20,90,19-Sep-20,03-Dec-20,75,196,43
+405,368,18,60,58(R),26-May-20,296,70,2,22-Jun-20,30-Jun-20,31-May-21,335,09-Jun-21,29-Nov-21,173,552,399
+405,368,19,61,56M(2R),23-Jun-20,48,3,1,09-Jul-20,16-Jul-20,03-Feb-21,202,21-May-21,18-Jun-21,28,360,207
+405,368,20,62,71(R),25-Jun-20,42,5,1,10-Jul-20,17-Jul-20,08-Jun-21,326,13-Jul-21,19-Aug-21,37,420,267
+405,368,21,63,73,27-Jun-20,252,22,2,06-Jul-20,16-Jul-20,27-Jul-20,11,16-Jun-21,12-Jul-21,26,380,227
+405,368,22,64,74,27-Jun-20,328,15,1,13-Jul-20,28-Jul-20,06-Jul-21,343,18-Aug-21,08-Oct-21,51,468,315
+405,368,23,65,74(R),12-Nov-20,232,11,2,22-Dec-20,13-Jan-21,17-Aug-21,216,16-Sep-21,21-Oct-21,35,343,190
+405,368,24,66,73(R),12-Nov-20,398,16,2,16-Dec-20,23-Dec-20,17-Aug-21,237,16-Sep-21,23-Dec-21,98,406,253
+406,369,1,S.N.,Tender Code,NIT Date,No. of Items,No. of items finalised,No. of Amen- dment,Due date of tender,Extended date of tender,Date of Technical evaluation,Time taken for technical evaluation (day),Date of price bid opening,Date of finalization,Time taken for evaluation of price bid (day),Total time take for finalisation in tender (day),Time taken after elapse of 153 days
+406,369,2,67,74(2R),25-Feb-21,173,5,1,12-Mar-21,NE,18-Oct-21,220,12-Nov-21,27-Nov-21,15,275,122
+406,369,3,68,77,26-Feb-21,10,2,1,27-Mar-21,NE,25-Oct-21,212,16-Nov-21,04-Dec-21,18,281,128
+406,369,4,69,73(4R)/,17-Jun-21,248,64,0,02-Jul-21,NE,18-Oct-21,108,23-Nov-21,23-Dec-21,30,189,36
+406,369,5,70,77(2R),21-Jun-21,126,95,1,07-Jul-21,NE,29-Nov-21,145,13-Dec-21,22-Dec-21,9,184,31
+406,369,6,71,56M(4R)/,23-Jun-21,21,5,0,09-Jul-21,NE,18-Oct-21,101,12-Nov-21,27-Nov-21,15,157,4
+406,369,7,72,83,01-Jul-21,203,82,4,02-Aug-21,NE,16-Feb-22,198,15-Feb-22,14-Mar-22,27,256,103
+406,369,8,73,83(R),27-Sep-21,75,13,0,12-Oct-21,NE,14-Mar-22,153,16-Feb-22,14-Mar-22,26,168,15
+406,369,9,74,92(R),08-Oct-21,429,29,1,25-Oct-21,NE,28-Jan-22,95,17-Feb-22,15-Mar-22,26,158,5

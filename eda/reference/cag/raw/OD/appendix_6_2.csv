@@ -1,0 +1,9 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+284,244,1,Sl. No.,Name of the Hospital,Period,Number of days claimed,ICU beds approved,Actual Bed days,Bed days claimed,Excess bed days claimed,Excess amount claimed (In ₹)
+284,244,2,1,SUM,1-9-20 to 30-9- 20,30,125,"3,750","3,911",161,"19,32,000"
+284,244,3,2,Ashwini,16-8-20 to 31- 8-20,16,30,480,524,44,"5,28,000"
+284,244,4,3,Ashwini,1-9-20 to 15-9- 20,15,30,450,484,34,"4,08,000"
+284,244,5,4,Ashwini,16-9-20 to 30- 9-20,15,30,450,484,34,"4,08,000"
+284,244,6,5,Ashwini,1-10-20 to 15- 10-20,15,30,450,471,21,"2,52,000"
+284,244,7,6,Ashwini,16-10-20 to 31- 10-20,16,30,480,492,12,"1,44,000"
+284,244,8,Total,"6,060","6,366",306,"36,72,000"

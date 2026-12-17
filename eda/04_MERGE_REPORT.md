@@ -175,3 +175,203 @@ within 500 m, and pairs the type veto killed at the same coordinate). Fill in th
 2. Fetch the LGD district master — closes the last ~120 district spellings and
    makes the tier veto verifiable against real boundaries.
 3. Re-test the same-source veto against the labeled set.
+
+---
+
+# v2 — what v1 left open
+
+`db/facilities_v2.duckdb`, built by `eda/build_v2.py` from `db/facilities_v0.duckdb`
+in about a minute. v1 is untouched: with default arguments `resolve.py` still
+reproduces v1's 21,401 accepted pairs and 323,359 facilities exactly.
+
+**341,720 source records → 317,625 facilities.** 24,095 records absorbed (7.1%).
+12,727 facilities are confirmed by more than one source; 6,792 are one source
+listing the same facility more than once.
+
+The three items under "Next" above: LGD is done, the same-source veto is lifted,
+and the labels are half done (a model has labeled them; a person has not).
+
+## Districts → LGD codes
+
+99.8% of records carry an LGD district code, across 757 of LGD's 777 districts.
+The 20 with no facility were all created since 2021. `district_method` records
+how each record got its code:
+
+| method | records | what it means |
+|---|---:|---|
+| `source_code` | 260,901 | NHA ships an LGD code on every row |
+| `name_exact` | 69,642 | spelling equals an LGD district of that state |
+| `alias` | 5,661 | reviewed rename or spelling (`reference/district_aliases.csv`) |
+| `name_fuzzy` | 2,766 | guarded near-match inside the state |
+| `alias_split` (+ default) | 908 | district since split: nearest of its named successors |
+| `alias_parent` | 778 | six Rajasthan districts abolished in 2024 → principal parent |
+| `repaired_*` | 204 | NHA row whose code was wrong; see below |
+| `alias_nha` | 64 | spelling NHA itself ties to a code |
+| `geo_record` | 67 | placeholder district ("NA", "UNKNOWN"): nearest district |
+| `unresolved`, `conflict_unresolved` | 729 | no district; mostly blank in the source |
+
+**Geography alone was tried first and was wrong in ways that looked fine.** With
+no polygons, "which district is this in" has to mean "which district's facilities
+is it nearest". A district with no resolved facilities yet attracts nothing, so
+all of OSMANABAD went to Latur and Beed instead of Dharashiv. A large district
+loses its edges, so a quarter of AHMADNAGAR went to Nashik. That is why renames
+are a reviewed table, checked against LGD at load, and geography is the last resort.
+
+**NHA's state labels (Gap 6a).** The Goa finding was real but narrow. NHA's state
+agrees with its own pincode zone on 99.8% of rows. The rows that are wrong come
+from districts NHA mis-filed wholesale: their original district name survives
+(`buldhana`, `jangoan`, `dehradun`) while the state and the derived code do not.
+A code is overturned only when the original name is nothing like the coded
+district *and* the coordinates are nowhere near it. 115 rows moved state; the
+pincode agrees with the new state on 99% of them and agreed with the old one on 53%.
+
+## Duplicates inside one source
+
+v0 removes exact duplicate rows only. NHA still lists 3,146 of its own facility
+ids twice and registers many hospitals several times under different ids (Jorhat
+Medical College: five). v1's same-source veto hid all of them.
+
+| rule | n | condition |
+|---|---:|---|
+| R0_SAME_ID | 3,152 | same source, same source facility id |
+| R9_IDENTICAL_STRONG | 3,152 | identical name, ≤50 m, same type and district; on a stacked point the pincode must agree too, and for a chain's name the address |
+| R10_IDENTICAL_MEDIUM | 2,710 | as R9 for a one-word name, and only where ≤3 names share the point |
+
+These merge on identity, never on similarity: the fuzzy rules stay closed to
+same-source pairs. They also work at coordinates v1 distrusted. v1 treats any
+point shared by three records as a centroid, which is exactly what a hospital
+registered five times at its real location looks like.
+
+Rows sharing an identical name and coordinate but still separate: 17,632 in v1,
+4,880 in v2. What remains is generic names and stacked centroids, left alone on purpose.
+
+## v1 rules tightened
+
+`score_pairs(..., guards=True)`. Each guard answers a failure that was seen, and
+has a test named for it in `tests/test_resolve_v2.py`.
+
+Found by reading v1's largest clusters:
+
+- **Numbers.** `name_core` drops tokens of two characters or fewer, so sector,
+  ward and unit numbers never reached the score. Every `Civil Dispensary
+  Sector-NN` in Chandigarh was one 20-record facility.
+- **R5.** A name with no identifying word could absorb any same-typed neighbour
+  within 150 m. Sound on the public ladder; off it, `Care Hospital` swallowed
+  eleven hospitals on one road in Bareilly. About 800 such pairs, nearly all
+  wrong on inspection. Off the ladder the two names must now all but agree.
+
+Found by the review pass below:
+
+- **Blood banks.** The blood-bank registry (CDAC_BB) names a sixth of its rows
+  after the host hospital. The name-first type rules read those 937 rows as
+  hospitals and colleges, and 277 had merged into the host. A registry's own
+  type now outranks the name. Blood-bank facilities: 4,873 → 5,789.
+- **Types.** A shared place name is not a shared facility: a dispensary is not
+  the PHC, a clinic is not the hospital, a wellness centre is never the CHC.
+  `resolve._compatible_types` lists what may still pair (a wellness centre with
+  the PHC or sub-centre it was; a hospital named without its tier with a CHC,
+  SDH, DH or medical college).
+- **Sector.** A government and a private facility are never the same.
+- **State.** Records filed under different states do not merge on a coordinate.
+- **Chains.** An identical name found all over the country needs the same
+  address, not just the same pincode, to merge on a stacked point.
+
+Together these split 1,593 v1 facilities back apart. Clusters over 8 records
+fall from 12 to 5, all five now one facility registered many times, and clusters
+mixing public-health tiers fall from 67 to 22.
+
+The cost is real and visible: a PMGSY row named only `bedded hospital`, 42 m from
+Shaheed Hospital, was absorbed in v1 and is its own row in v2.
+
+## Facility ids
+
+v1 numbered clusters by position, so any rebuild renumbered everything. v2
+inherits: a cluster keeps a v1 id when it holds most of that id's records.
+315,637 of 323,359 ids are unchanged, 7,722 now point at another id, and 1,988
+ids are new (the split-off parts). `uid_crosswalk` has every mapping.
+
+## Other fields
+
+- **Pincode** 10.5% → 89.1%. Every NHA address ends in one.
+- **Ownership known** 85.3% → 96.5%. Public tiers and the PHC/CHC lists are
+  government by construction. A bare "Private" becomes `PRIVATE_UNSPECIFIED`
+  instead of for-profit, which is what the source actually says.
+- **Specialties** decoded for 20,771 facilities. The codebook is in
+  `reference/specialty_codes.csv` with the evidence for each row.
+- **Type.** 396 records of privately owned "general hospitals" are no longer
+  typed as district or sub-district hospitals.
+
+## Review: what exists, and what it is not
+
+A model reviewer labeled 390 stratified pairs as `match` / `no` / `unsure`. It
+saw names, types, districts, addresses and distance, in shuffled order, and was
+not told what the matcher had decided or which rule a pair came from. Its labels
+are in `eda/er_review_labels_v2.csv`.
+
+**First pass, on the build as it stood before the review-driven guards:**
+
+| bucket | pairs | judged match | judged no | unsure | agreement |
+|---|---:|---:|---:|---:|---:|
+| accept: R0_SAME_ID | 25 | 25 | 0 | 0 | 100% |
+| accept: R1_PHONE | 25 | 24 | 1 | 0 | 96% |
+| accept: R2_SAME_POINT | 25 | 23 | 1 | 1 | 96% |
+| accept: R3_GEO_NAME | 25 | 20 | 4 | 1 | 83% |
+| accept: R4_GEO_LOOSE | 25 | 18 | 5 | 2 | 78% |
+| accept: R5_GEO_GENERIC | 25 | 25 | 0 | 0 | 100% |
+| accept: R6_GEO_MEDIUM | 25 | 22 | 0 | 3 | 100% |
+| accept: R7_NAME_DIST | 25 | 22 | 1 | 2 | 96% |
+| accept: R8_PIN_NAME | 25 | 23 | 1 | 1 | 96% |
+| accept: R9_IDENTICAL_STRONG | 25 | 24 | 1 | 0 | 96% |
+| accept: R10_IDENTICAL_MEDIUM | 25 | 22 | 1 | 2 | 96% |
+| reject: near_miss | 60 | 21 | 32 | 7 | 60% |
+| reject: same_source_close | 30 | 10 | 19 | 1 | 66% |
+| reject: type_veto | 25 | 1 | 23 | 1 | 96% |
+
+Of the accepted pairs it could decide, 248 of 263 (94%) were judged a match. The
+weak rules were R3 and R4, where a shared place name carried a pair across
+different kinds of facility. The reject rows say what the conservatism costs:
+about 40% of near-misses and a third of close same-source pairs are probably
+real duplicates that stay separate. Totals still lean high.
+
+**What it led to.** The 15 disagreements fell into the classes listed under
+"Found by the review pass" above, each then counted across all accepted pairs
+(277 blood-bank merges, 185 government/private, 199 wellness/CHC, 64 cross-state)
+before anything was changed.
+
+**After the guards**, scoring every labeled pair against the build
+(`eda/review_stats.py`): of the 89 pairs judged `no`, 19 were in one facility
+before and 2 are now. Of the 280 judged `match`, 253 were merged before and 245 now.
+
+**Read these figures for what they are.**
+
+- The labels are a model's, not a person's. 25 pairs per rule puts roughly ±20
+  points on each row.
+- The first-pass table is the only unbiased figure here, and it describes a
+  build that has since been changed.
+- The after-figures are a regression check on pairs that were used to choose the
+  guards. They cannot be quoted as precision.
+- The sample is redrawn on every build. Of the current 390 pairs only 43 carry a
+  label. Filling in the `label` column of `eda/er_review_sample_v2.csv` by hand
+  is still the one thing that turns any of this into a measurement.
+
+## What is still NOT established
+
+- **No human has labeled a pair.**
+- **Two known false merges remain** from the labeled set: two THORRUR sub-centres
+  with identical names at one coordinate, and a government hospital merged with a
+  differently named hospital whose ownership no source states.
+- **District assignment for split and abolished districts is approximate**
+  (1,686 records), and NHA's own codes are taken as given where nothing
+  contradicts them. NHA files 206 Guwahati facilities under Kamrup rather than
+  Kamrup Metro.
+- **Coverage is uneven.** NHA has no rows for 168 LGD districts, among them
+  Jaipur, Kota, Dehradun and Dharmapuri, and nine rows for all of Odisha.
+- **Some of those districts are not empty in NHA, they are filed elsewhere.**
+  Found on 2026-12-16 while linking the CAG rosters (`eda/cag/load.py`,
+  `FILED_UNDER`): NHA has no rows coded to Baloda Bazar, Kanker or Dantewada.
+  30 of Baloda Bazar's CHCs and PHCs turn up under Balod, and 50 of Kanker's and
+  Dantewada's under Bastar. v2 takes the source's code, so those rows carry the
+  wrong district. Not yet checked for other states.
+- **A hospital's ownership is no longer inherited from its blood bank.** Where
+  the registry was the only source that stated it, the hospital row is now
+  `UNKNOWN` (Christian Hospital, Bissamcuttack is one).

@@ -1,0 +1,19 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5
+206,169,1,District,Name of the hospital/ PHC,Date of installation of ECG machine,Date from which not functioning,Number of cases referred to other hospitals
+206,169,2,Theni,"NTKH, Chinnamnur (1)",NA,NA,NA
+206,169,3,Tiruvannamalai,"MCH, Tiruvannamalai* (5)",NA,NA,NA
+206,169,4,Tiruvannamalai,"DHQH, Cheyyar (1)",NA,NA,Existing ECG machines were used and no cases referred out
+206,169,5,Thanjavur,"PHC, Poondi",NA,24-04-2019,NA
+206,169,6,Tiruvannamalai,"UPHC, Vettavalam",March 2016,March 2020,158
+206,169,7,Urban PHC,,,,
+206,169,8,Erode,Gobichettypalayam,2018-19,NA,237
+206,169,9,Thanjavur,Kumbakonam25,NA,NA,265
+206,169,10,District,Name of the hospital/PHC,Date of installation of USG machine,Date from which not functioning,Number of cases referred to other hospitals
+206,169,11,Erode,"GMCH, Erode TKH, Bhavani",NA,NA,NA
+206,169,12,Theni,"GMCH, Theni26",NA,20-09-2021,Nil
+206,169,13,Perambalur,"DHQH, Perambalur",NA,11-08-2020,"As the other machine is used, no patients were referred out."
+206,169,14,Karur,"NTKH, Velayuthapalayam27",NA,NA,NA
+206,169,15,Karur,"APHC, Kadavur28",NA,04-11-2020,"1,649"
+206,169,16,Thanjavur,"PHC, Poondi",NA,NA,NA
+206,169,17,Tiruvannamalai,"BPHC, Karapattu",June 2008,--,NA
+206,169,18,Theni,"Urban PHC-II, B.K. Patti",NA,NA,"2,090"

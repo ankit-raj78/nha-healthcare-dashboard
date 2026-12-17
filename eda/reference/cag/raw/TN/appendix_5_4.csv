@@ -1,0 +1,59 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5
+210,173,1,Sl No.,Sampled HCF,Authorised Bed strength,Beds Available,Excess / Deficient
+210,173,2,GOVERNMENT MEDICAL COLLEGE HOSPITALS
+210,173,3,1,Erode,510,"1,080",570
+210,173,4,2,Karur,700,"1,200",500
+210,173,5,3,Thanjavur,"1,466","1,478",12
+210,173,6,4,Theni,876,"1,126",250
+210,173,7,5,Tiruvannamalai,740,"1,003",263
+210,173,8,DISTRICT HEADQUARTERS HOSPITALS
+210,173,9,6,Cheyyar,226,226,0
+210,173,10,7,Erode,608,608,0
+210,173,11,8,Kumbakonam,774,774,0
+210,173,12,9,Perambalur,477,650,173
+210,173,13,10,Periyakulam,296,296,0
+210,173,14,TALUK HOSPITALS
+210,173,15,11,Andipatti,56,56,0
+210,173,16,12,Bhavani,124,124,0
+210,173,17,13,Karai,60,36,-24
+210,173,18,14,Manmangalam,60,60,0
+210,173,19,15,Orathanadu,72,72,0
+210,173,20,16,Thandarampattu,60,60,0
+210,173,21,NON-TALUK HOSPITALS
+210,173,22,17,Chinnamanur,54,54,0
+210,173,23,18,Kavandapadi,30,30,0
+210,173,24,19,Thanipadi,42,42,0
+210,173,25,20,Thirukkattupalli,26,26,0
+210,173,26,21,Velayuthapalayam,62,62,0
+211,174,1,Sl No.,Sampled HCF,Authorised Bed strength,Beds Available,Excess / Deficient
+211,174,2,RURAL PHCs
+211,174,3,BLOCK PHCs
+211,174,4,22,Chennimalai,30,30,0
+211,174,5,23,Chinnadharapuram,30,30,0
+211,174,6,24,Karapattu,30,30,0
+211,174,7,25,Modakurichi,30,30,0
+211,174,8,26,Naducauvery,30,23,-7
+211,174,9,27,Nammiyampattu,30,30,0
+211,174,10,28,Sivagiri,30,30,0
+211,174,11,29,Thingalur,30,30,0
+211,174,12,30,Vallam,30,30,0
+211,174,13,31,Vettavalam,30,30,0
+211,174,14,UPGRADED PHCs
+211,174,15,32,Ammapalayam,30,30,0
+211,174,16,33,Jamunamarathur,30,30,0
+211,174,17,34,Kadamalaigundu,30,30,0
+211,174,18,35,Chakkarapalli,6,6,0
+211,174,19,36,Kaikalathur,6,629,0
+211,174,20,37,Kurangani,6,4,-2
+211,174,21,38,Poondi,3,3,0
+211,174,22,39,Sandavasal,6,6,0
+211,174,23,ADDITIONAL PHCs
+211,174,24,40,Kadavur,6,6,0
+211,174,25,URBAN PHCs
+211,174,26,41,Erode (Gandhiji Road),10,10,0
+211,174,27,42,Gobichettipalayam,6,6,0
+211,174,28,43,Karur Town [Azad Road),14,14,0
+211,174,29,44,Kumbakonam (EVRM),6,6,0
+211,174,30,45,Thanjavur (Kallukulam),6,6,0
+211,174,31,46,Theni (Bommayagoundanpatti),6,6,0
+211,174,32,47,Tiruvannamalai (Central),6,6,0

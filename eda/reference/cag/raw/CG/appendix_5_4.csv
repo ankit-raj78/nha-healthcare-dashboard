@@ -1,0 +1,45 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7
+442,405,1,Agency Name,District Name,No. of work,No of work under progress,No. of work not started,Total no. of work not completed,Total no. of work completed
+442,405,2,CGMSCL,Sarguja,7,1,0,1,6
+442,405,3,CGMSCL,Bilaspur,42,1,20,21,21
+442,405,4,CGMSCL,Raipur,8,0,3,3,5
+442,405,5,CGMSCL,Dantewada,2,0,2,2,0
+442,405,6,CGMSCL,Bastar,7,7,0,7,0
+442,405,7,CGMSCL,Bemetra,4,0,4,4,0
+442,405,8,CGMSCL,Bijapur,2,0,2,2,0
+442,405,9,CGMSCL,Durg,16,0,10,10,6
+442,405,10,CGMSCL,Mahasamundra,8,0,1,1,7
+442,405,11,CGMSCL,Balod Bazar,1,0,1,1,0
+442,405,12,CGMSCL,Gariyaband,2,0,0,0,2
+442,405,13,CGMSCL,Janjagir- Champa,10,0,10,10,0
+442,405,14,CGMSCL,Narayanpur,1,0,1,1,0
+442,405,15,CGMSCL,Rajnandgaon,10,0,6,6,4
+442,405,16,CGMSCL,Balod,9,0,9,9,0
+442,405,17,Griha Nirman Mandal,Balod Bazar,3,0,3,3,0
+442,405,18,Janpad Panchayat,Gariyaband,1,0,0,0,1
+442,405,19,PWD,Sarguja,4,4,0,4,0
+442,405,20,PWD,Raipur,3,0,3,3,0
+442,405,21,PWD,Dantewada,8,2,0,2,6
+442,405,22,PWD,Bemetra,6,0,0,0,6
+442,405,23,PWD,Durg,5,0,0,0,5
+442,405,24,PWD,Kabirdham,5,0,0,0,5
+442,405,25,PWD,Mahasamundra,1,0,0,0,1
+442,405,26,PWD,Janjagir- Champa,8,0,0,0,8
+442,405,27,PWD,Kanker,1,0,0,0,1
+442,405,28,PWD,Raigarh,7,1,0,1,6
+442,405,29,PWD,Jashpur,1,0,0,0,1
+442,405,30,PWD,Korba,1,0,0,0,1
+442,405,31,RES,Korea,4,0,0,0,4
+442,405,32,RES,Balod,40,1,3,4,36
+442,405,33,RES,Bastar,2,2,0,2,0
+442,405,34,RES,Bemetra,5,0,0,0,5
+442,405,35,RES,Bijapur,3,1,1,2,1
+442,405,36,RES,Durg,3,0,0,0,3
+442,405,37,RES,Kabirdham,9,0,0,0,9
+442,405,38,RES,Gariyaband,1,0,1,1,0
+442,405,39,RES,Janjgir- Champa,4,0,0,0,4
+442,405,40,RES,Raigarh,2,0,0,0,2
+442,405,41,RES,Dhamtari,4,0,0,0,4
+442,405,42,RES,Jashpur,3,0,0,0,3
+442,405,43,RES,Korba,2,0,0,0,2
+442,405,44,Total,,265,20,80,100,165

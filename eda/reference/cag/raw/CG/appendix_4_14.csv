@@ -1,0 +1,42 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9
+436,399,1,S. N.,Sl No. (as per QC Lab),Drug Code,Drug Name,Batch No,Batch No (Provided by CGMSCL),Primary Packaging,Secondary Packaging,Tertiary Packaging
+436,399,2,1,354,D157,Dexamethasone Sodium Phosphate Inj. IP-4mg/ml,AV3891,YDX1106,Not Available,Not Available,Not Available in CGMSCL
+436,399,3,2,330,D241,Frusemide Inj. IP,AI19028,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+436,399,4,3,635,D21,Amikacin Sulphate Inj. IP,GAM1901,GAM2003,Not Available,Available,Not Available in CGMSCL
+436,399,5,4,144,D34,Amoxicillin + Clavulanic acid 600 Inj.,19BI118,MJ20008,Available (Not in GS1 Format),Available (Not in GS1 Format),Not Available in CGMSCL
+436,399,6,5,383,D105,Ceftriaxone Powder for injection 1gm IP.,B088097,ZA20001,Available (Not in GS1 Format),Available (Not in GS1 Format),Not Available in CGMSCL
+436,399,7,6,752,D527,Vitamin D3 Granules,P190303,UGS21027,Not Available,Not Provided,Not Available in CGMSCL
+436,399,8,7,78,D82,Bupivacaine HCL Inj.,N12264,BV20002,Not Available,Available (Not in GS1 Format),Not Available in CGMSCL
+436,399,9,8,175,D157,Dexamethasone Sodium Phosphate Inj. IP-4mg/ml,AV4006,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+436,399,10,9,221,D502,Thiamine Hydrochloride (Vit B1) Inj.,N12082,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+436,399,11,10,274,D529,Vitamin K1 Injection,N12262,P0384,Not Available,Available,Not Available in CGMSCL
+436,399,12,11,674,D618,Drotavarine 20 mg/ml Injection,AI18095,UIA20056,Not Available,Available (Not in GS1 Format),Not Available in CGMSCL
+436,399,13,12,770,D529,Vitamin K1 Injection,N12508,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+436,399,14,13,171,D105,Ceftriaxone Powder for injection 1gm IP.,B088094,AB080010,Not Available,Not Provided,Not Available in CGMSCL
+436,399,15,14,216,D386,Oral Rehydration Salts Powder Sachet IP,819223,P20/0050,Available (Not in GS1 Format),Not Provided,Not Available in CGMSCL
+436,399,16,15,265,D350,Midazolam Inj.IP,8B10134,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+436,399,17,16,270,D684,Meropenem 500mg Injection,B218010,AB210006,Not Available,Available,Not Available in CGMSCL
+436,399,18,17,357,D510,Tranexamic Acid 500mg/5ml Injection,N12260,UIA20010,Not Available,Not Available,Not Available in CGMSCL
+437,400,1,S. N.,Sl No. (as per QC Lab),Drug Code,Drug Name,Batch No,Batch No (Provided by CGMSCL),Primary Packaging,Secondary Packaging,Tertiary Packaging
+437,400,2,18,375,ND9,Piperacillin and Tazon bactum 4.5gm Powder for Inj.-4gm +500mg,PZ8006,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,3,19,433,D386,Oral Rehydration Salts Powder Sachet IP,819216,P20/0351,Available (Not in GS1 Format),Not Provided,Not Available in CGMSCL
+437,400,4,20,454,D738,Sucralfate Suspension 100mg/ml,STS606,Not Provided,Available,Not Provided,Not Available in CGMSCL
+437,400,5,22,89,D244,Gentamicin Sulphate Eye/Ear drop Solution,8A08258,EF21-01,Available (Not Scannable),Not Provided,Not Available in CGMSCL
+437,400,6,23,260,D527,Vitamin D3 Granules,P180804,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,7,24,323,D386,Oral Rehydration Salts Powder Sachet IP,819222,P20/0008,Available (Not in GS1 Format),Not Provided,Not Available in CGMSCL
+437,400,8,25,334,D80,Bupivacaine (hydrochloride) inj. IP,BPI1848BC,P0388,Not Available,Available,Not Available in CGMSCL
+437,400,9,26,387,D157,Dexamethasone Sodium Phosphate Inj. IP-4mg/ml,AV4032,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,10,27,391,D529,Vitamin K1 Injection,N12262,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,11,28,459,D527,Vitamin D3 Granules,P180803,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,12,29,536,D220,Ferrous Sulphate (25mg iron) Oral Solution,FSK9002,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,13,30,557,D645,Fusidic Acid 2% Cream,618FA,802FA,Available (Not in GS1 Format),Available,Not Available in CGMSCL
+437,400,14,31,558,D645,Fusidic Acid 2% Cream,617FA,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,15,32,636,D386,Oral Rehydration Salts Powder Sachet IP,819214,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,16,33,663,D527,Vitamin D3 Granules,P180806,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,17,34,745,D386,Oral Rehydration Salts Powder Sachet IP,819217,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,18,35,749,D35,Amoxicillin + Clavulanic acid 1.2 Inj,MC9012,MC20042,Available (Not in GS1 Format),Available (Not in GS1 Format),Not Available in CGMSCL
+437,400,19,36,765,D527,Vitamin D3 Granules,P180807,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+437,400,20,37,49,D550,Lactulose Solution,LLS602,Drug sample not Provided by CGMSCL,Not Available in CGMSCL
+438,401,1,S. N.,Sl No. (as per QC Lab),Drug Code,Drug Name,Batch No,Batch No (Provided by CGMSCL),Primary Packaging,Secondary Packaging,Tertiary Packaging
+438,401,2,38,449,D763,Zinc Syrup 20mg per 5 ml,MZC8002,Blacked Out for QC,Available (Not in GS1 Format),Not Provided,Not Available in CGMSCL
+438,401,3,39,651,D714,Permethrin 5% Cream,626NM,PRC-145,Availa,Not Provided,Not Available in CGMSCL

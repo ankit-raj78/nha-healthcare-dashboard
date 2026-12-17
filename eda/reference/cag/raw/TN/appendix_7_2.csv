@@ -1,0 +1,23 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6
+215,178,1,Sl No.,Name of the sampled HCF,Availability of Psychiatric Specialty services,Whether Psychiatrist posted?,Availability of Psychiatric drugs,Average annual patient strength in Psychiatric OPD during 2016-22
+215,178,2,1.,"MCH, Erode",A,A,A,"8,700"
+215,178,3,2.,"MCH, Karur",A,A,A,"16,000"
+215,178,4,3.,"MCH, Thanjavur",A,A,A,"48,554"
+215,178,5,4.,"MCH, Theni",A,A,A,"20,248"
+215,178,6,5.,"MCH, Tiruvannamalai",A,A,A,"13,376"
+215,178,7,6.,"DHQH, Cheyyar",A,A,A,"11,206"
+215,178,8,7.,"DHQH, Erode",A,A,A,"34,589"
+215,178,9,8.,"DHQH, Kumbakonam",A,A,A,"20,160"
+215,178,10,9.,"DHQH, Perambalur",A,A,A,700
+215,178,11,10.,"DHQH, Periyakulam",A,A,A,"26,927"
+215,178,12,11.,"TKH, Andipatti",N,N,N,NIL
+215,178,13,12.,"TKH, Bhavani",A (Weekly),N,A,"2,697"
+215,178,14,13.,"TKH, Karai",A,N,A,148
+215,178,15,14.,"TKH, Manmangalam",N,N,N,NIL
+215,178,16,15.,"TKH, Orathanadu",A,N (On deputation),A,256
+215,178,17,16.,"TKH, Thandarampattu",N,N,A,NIL
+215,178,18,17.,"NTKH, Chinnamanur",A,N (Visiting from Periyakulam),A,"6,937"
+215,178,19,18.,"NTKH, Kavandapadi",A (Twice a month),N,A,960
+215,178,20,19.,"NTKH, Thanipadi",A,N,A,NIL
+215,178,21,20.,"NTKH, Thirukkattupalli",A (Monthly),N,A,"20,160"
+215,178,22,21.,"NTKH, Velayuthapalayam",A,N,A,"1,090"

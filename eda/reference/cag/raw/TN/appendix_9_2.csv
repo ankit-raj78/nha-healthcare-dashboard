@@ -1,0 +1,44 @@
+pdf_page,printed_page,row,c1,c2,c3
+228,191,1,Sl. No.,Indicator No.,Name of Indicator
+228,191,2,1,3.1.1,"Maternal Mortality Ratio (per 1,00,000 live births)"
+228,191,3,2,3.1.2,Percentage of births attended by skilled health personnel (Period 5 years)
+228,191,4,3,3.1.3,Percentage of births attended by skilled health personnel (Period 1 year)
+228,191,5,4,3.1.4,"Percentage of women aged 15-49 years with a live birth, for last birth, who received antenatal care, four times or more (Period 5 years/1 year)"
+228,191,6,5,3.2.1,"Under-five mortality rate (per 1,000 live births)"
+228,191,7,6,3.2.2,"Neonatal mortality rate (per 1,000 live births)"
+228,191,8,7,3.3.1,"Number of new HIV infections per 1,000 uninfected population"
+228,191,9,8,3.3.2,"Tuberculosis incidence per 1,00,000 population"
+228,191,10,9,3.3.3,"Malaria incidence per 1,000 population"
+228,191,11,10,3.3.4,"Prevalence of Hepatitis ‘B’ per 1,00,000 population"
+228,191,12,11,3.3.5,Dengue: Case Fatality Ratio
+228,191,13,12,3.3.6,Proportion of grade-2 cases amongst new cases of Leprosy (Per million population)
+228,191,14,13,3.3.7,"Percentage of blocks reporting < 1 Kala Azar case per 10,000 population out of the total endemic blocks"
+228,191,15,14,3.3.8,Percentage of districts reporting < 1% Microfilaria rate (MF) out of Targeted Endemic districts
+228,191,16,15,3.4.1,Number of deaths due to cancer
+228,191,17,16,3.4.2,"Suicide mortality rate (per 1,00,000 population)"
+228,191,18,17,3.5.1,Number of persons treated in de-addiction centres
+228,191,19,18,3.5.2,Percentage of population (men (15-49 years) & women (15 - 49 years)) who drink alcohol about once a week out of total population (men (15-49 years) & women (15 - 49 years)) who drink alcohol
+228,191,20,19,3.5.3,"Percentage of population (15 years and above) who consume alcohol, by sex"
+228,191,21,20,3.6.1,"People killed/injured in road accidents (per 1,00,000 population) (similar to 11.2.2)"
+228,191,22,21,3.7.1,Percentage of currently married women aged 15-49 years who have their need for family planning satisfied with modern methods
+228,191,23,22,3.7.2,"Adolescent birth rate (aged 15–19 years) per 1,000 women in that age group"
+228,191,24,23,3.7.3,Percentage of Institutional Births (5 years/1 year)
+228,191,25,24,3.7.4,Percentage of currently married women (15-49 years) who use any modern family planning methods (similar to Indicator 3.8.1)
+228,191,26,25,3.7.5,Percentage of women aged 15-19 years who were already mothers or pregnant
+229,192,1,Sl. No.,Indicator No.,Name of Indicator
+229,192,2,26,3.8.1,Percentage of currently married women (15-49 years) who use any modern family planning methods (similar to Indicator 3.7.4)
+229,192,3,27,3.8.2,Proportion of population with large household expenditures on health as a share of total household expenditure or income
+229,192,4,28,3.8.3,Percentage of people living with HIV currently receiving ART among the detected number of adults and children living with HIV
+229,192,5,29,3.8.4,Prevalence of hypertension among men and women age 15-49 years (in percentage)
+229,192,6,30,3.8.5,Percentage of population in age group 15-49 who reportedly sought treatment out of total population in that age group having diabetes
+229,192,7,31,3.8.6,Percentage of women aged 30-49 who have ever undergone a screening test for cervical cancer
+229,192,8,32,3.8.7,Percentage of TB cases successfully treated (cured plus treatment completed) among TB cases notified to the national health authorities during a specified period
+229,192,9,33,3.8.8,"Total Physicians, Nurses and Midwives per 10,000 population (similar to 3.c.1)"
+229,192,10,34,3.9.2,Proportion of men and women reporting Asthma in the age group 15-49 years
+229,192,11,35,3.9.3,"Mortality rate attributed to unintentional poisoning (per 1,00,000 population)"
+229,192,12,36,3.a.1,Percentage of adults 15 years and above with use of any kind of tobacco (smoking and smokeless)
+229,192,13,37,3.b.1,"Percentage of children age 12-23 months fully vaccinated with BCG, measles and three doses each of polio and DPT or Penta vaccine (excluding polio vaccine given at birth)"
+229,192,14,38,3.b.2,Budgetary allocation for Department of Health Research (in ₹ crore)
+229,192,15,39,3.c.1,Health worker density
+229,192,16,40,3.c.2,Percentage of government spending (including current and capital expenditure) in health sector to GDP
+229,192,17,41,3.d.1,International Health Regulations (IHR) capacity and health emergency preparedness

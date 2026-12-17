@@ -1,0 +1,35 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6
+193,156,1,Sl No.,Name of sampled HCF,Still Births & Still Birth Rate during 2016-22,Number of Death Reviews conducted during 2016-22
+193,156,2,Sl No.,Name of sampled HCF,Total,SBR,Maternal,Neonatal
+193,156,3,MCHs
+193,156,4,1,Erode,3,1.07,3,29
+193,156,5,2,Karur,5,0.25,18,267
+193,156,6,3,Thanjavur,"1,594",18.55,72,72
+193,156,7,4,Theni,580,13.17,68,68
+193,156,8,5,Tiruvannamalai,70,1.20,40,72
+193,156,9,DHQHs
+193,156,10,1,Cheyyar,6,0.66,1,19
+193,156,11,2,Erode,216,11.14,16,410
+193,156,12,3,Kumbakonam,19,0.73,16,217
+193,156,13,4,Perambalur,28,0.99,7,228
+193,156,14,5,Periyakulam,2,0.23,0,4
+193,156,15,TKHs
+193,156,16,1,Thandarampattu,1,1.42,0,0
+193,156,17,NTKHs
+193,156,18,1,Chinnamanur,5,10.10,0,0
+193,156,19,2,Thanipadi,15,11.20,0,1
+193,156,20,Block PHCs
+193,156,21,1,Chennimalai,1,4.65,0,0
+193,156,22,2,Karapattu,21,7.77,0,27
+193,156,23,3,Modakurichi,1,2.11,0,0
+193,156,24,4,Nammiyampattu,16,10.45,0,0
+193,156,25,5,Vettavalam,3,5.62,0,0
+193,156,26,Upgraded PHCs
+193,156,27,1,Ammapalayam,8,8.31,0,14
+193,156,28,2,Jamunamarathur,23,7.34,0,0
+193,156,29,Rural PHCs
+193,156,30,1,Chakkarapalli,6,16.71,0,6
+193,156,31,2,Poondi,1,3.91,0,0
+193,156,32,Urban PHCs
+193,156,33,1,Gobichettipalayam,9,2.54,1,17
+193,156,34,2,Tiruvannamalai (Central),10,2.58,5,32

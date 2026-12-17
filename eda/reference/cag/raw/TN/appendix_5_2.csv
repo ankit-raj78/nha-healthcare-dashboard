@@ -1,0 +1,32 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7
+208,171,1,,Siddha,Ayurveda,Unani,Homoeopathy,Yoga and Naturopathy,Total
+208,171,2,ISM & Homoeopathy Centres run by State Budget
+208,171,3,Colleges,2,1,1,1,2,7
+208,171,4,Major Hospital,2,2,1,1,2,8
+208,171,5,Medical College Hospitals,15,4,2,9,24,54
+208,171,6,Coimbatore Medical College and ESI Hospital,1,1,1,1,1,5
+208,171,7,Multi Super Specialty Hospital (Omandurar),0,0,0,0,1,1
+208,171,8,DHQ hospitals,31,4,3,20,30,88
+208,171,9,Taluk hospitals,191,2,0,9,31,233
+208,171,10,Non-Taluk hospitals,58,2,4,0,0,64
+208,171,11,PHCs,406,24,14,5,2,451
+208,171,12,Regular Dispensary,13,6,0,5,1,25
+208,171,13,Tribal Dispensary,7,0,0,0,0,7
+208,171,14,Mobile Dispensary,1,0,0,0,0,1
+208,171,15,Rural Dispensary,45,3,0,0,0,48
+208,171,16,Total (A),772,49,26,51,94,992
+208,171,17,NHM Scheme
+208,171,18,NHM at Taluk Hospital,4,0,1,0,0,5
+208,171,19,ISM Wings at PHC,271,52,39,57,20,439
+208,171,20,Yoga and Naturopathy Maternity Clinic (GPHC),0,0,0,0,29,29
+208,171,21,Yoga and Naturopathy Maternity Clinic (Taluk Hospital),0,0,0,0,2,2
+208,171,22,Total (B),275,52,40,57,51,475
+208,171,23,AYUSH Scheme
+208,171,24,Hospital under DME,0,0,0,0,2,2
+208,171,25,Taluk hospitals,4,0,0,1,30,35
+208,171,26,Non-Taluk hospitals,2,0,1,0,0,3
+208,171,27,PHCs,26,3,0,1,0,30
+208,171,28,Tribal (Mobile Unit),2,0,0,0,0,2
+208,171,29,Regular Dispensary,0,0,0,0,2,2
+208,171,30,Total (C),34,3,1,2,34,74
+208,171,31,Grand Total (A+B+C),"1,081",104,67,110,179,"1,541"

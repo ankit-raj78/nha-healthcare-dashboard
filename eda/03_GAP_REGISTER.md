@@ -15,6 +15,41 @@ Every number below came from querying that database.
 >   so shopping-list item #8 remains the binding constraint on trusting the number.
 > - **Gaps 1, 5, 6, 6a, 7 — unchanged.** All need external artifacts.
 >
+> **Status update — v2** (`eda/build_v2.py`, `db/facilities_v2.duckdb`).
+>
+> - **Gap 1 — codebook closed, coverage unchanged.** The codebook was in the data
+>   all along: NHA's `M*_emp` / `S*_emp` flag columns line up exactly with its
+>   specialty text. S8, S9 and S11 and CGHS's two-letter codes (which are the
+>   HBP 2.0 specialty codes) come from public PM-JAY documents. Every row and its
+>   evidence is in `eda/reference/specialty_codes.csv`. Coverage is still the 7%
+>   of records that are empanelled.
+> - **Gap 2 — closed.** An LGD district list was already on disk. 99.8% of records
+>   now carry an LGD district code. Shopping-list item #2 is done.
+> - **Gap 4 — extended, still unvalidated by a human.** Same-source duplicates now
+>   merge on identity, v1's fuzzy rules were tightened, and an independent model
+>   reviewer has labeled 390 pairs. Item #8 (human labels) still stands.
+> - **Gap 5 — pincode closed without the PIN directory**: 87% of records, read
+>   from NHA's addresses. Beds and phone unchanged.
+> - **Gap 6a — scope established.** NHA's state label agrees with its own pincode
+>   zone on 99.8% of rows. The Goa finding was real but narrow: a few hundred rows
+>   from districts NHA mis-filed. 115 were moved to the right state on evidence.
+> - **Gaps 6 and 7 — unchanged.**
+>
+> **Status update — 2026-12-16.** v2 is now the build the map, the agent and the
+> dashboard read (`exports/facilities_merged.csv`; the v1 list is in `exports/v1/`).
+> CAG audit tables for Chhattisgarh, Odisha, Tamil Nadu and Assam are loaded
+> beside it (`eda/cag/`, README "CAG audit data").
+>
+> - **New gap — NHA folds some districts into a neighbour.** NHA has no rows for
+>   Baloda Bazar, Kanker or Dantewada. Linking the CAG rosters showed where they
+>   are: 30 of Baloda Bazar's CHCs and PHCs are filed under Balod, and 50 of
+>   Kanker's and Dantewada's under Bastar. v2 trusts a source's district code, so
+>   it inherits this. A location-based repair would need district boundaries
+>   (shopping-list item #2's polygons), or the other sources' rows as anchors.
+> - **Gap 5 (beds) — partly filled for four states.** The CAG tables give
+>   sanctioned and functional beds for every district hospital of Chhattisgarh,
+>   Odisha and Tamil Nadu and 25 of Assam, as audited, not as a live register.
+>
 > The 8,408 figure below is superseded: it counted exact `name + district` collisions,
 > and most are false. 93 distinct facilities in Nanded share the name
 > "PRIMARY HEALTH CENTER". Geo, not name, is what actually resolves these.

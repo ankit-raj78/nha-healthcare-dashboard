@@ -1,0 +1,18 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13
+172,135,1,Sl No.,Availability of Specialty Services [OPD],TKHs,NTKHs
+172,135,2,Sl No.,Availability of Specialty Services [OPD],Andi- patti,Bha- vani,Karai,Manman- galam,Oratha- nadu,Thandaram- pattu,Chinna- manur,Kavinda- padi,Thanipadi,Thirukkat- tupalli,Velayutha- palayam
+172,135,3,1.,Anesthesiology,-,-,-,-,A,-,-,-,-,-,-
+172,135,4,2.,Dermatology,A,A,-,A,-,-,A,-,-,-,-
+172,135,5,3.,ENT,A,A,-,A,-,-,-,A,A,-,A
+172,135,6,4.,General Medicine,A,A,-,-,-,A,A,A,A,A,A
+172,135,7,5.,General Surgery,-,A,A,A,-,A,-,A,A,A,A (Weekly)
+172,135,8,6.,Geriatics,-,A,-,-,-,A,-,-,-,-,-
+172,135,9,7.,NCD,-,-,-,-,-,A,-,-,-,-,-
+172,135,10,8.,Obstetrics & Gynaecology,A,A,-,A,-,A,A,A,-,-,A
+172,135,11,9.,Opthalmology,-,A,-,-,-,A,-,-,-,-,-
+172,135,12,10.,Orthopaedics,-,A,-,A,A,-,-,-,-,-,A (Weekly)
+172,135,13,11.,Paediatric,-,A,-,-,A,-,A,A,-,-,A
+172,135,14,12.,Psychiatry,-,A,-,-,-,-,A (Monthly twice),-,A (Monthly),A (Monthly),A (Monthly twice)
+172,135,15,13.,Pulmonary / Chest Medicine,-,A,-,-,-,-,-,-,-,-,-
+172,135,16,14.,Siddha,A,-,-,-,-,A,-,-,A,-,-
+172,135,17,15.,Dental OPD / Surgery,A,A,A,A,-,A,-,A,A,A,A

@@ -1,0 +1,36 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11
+243,203,1,Sl. No.,Districts,Number of Government Ayurvedic Dispensaries,Ayurvedic Medical Officer,Ayurvedic Assistant
+243,203,2,Sl. No.,Districts,Number of Government Ayurvedic Dispensaries,Sanctioned Strength,Persons- in- position,Shortage,%age of shortage,Sanctioned Strength,Persons-in- position,Shortage,% age of shortage
+243,203,3,1,Angul,16,16,14,2,13,16,13,3,19
+243,203,4,2,Balasore,23,23,21,2,9,23,20,3,13
+243,203,5,3,Bargarh,22,22,18,4,18,22,14,8,36
+243,203,6,4,Bhadrak,21,21,17,4,19,21,15,6,29
+243,203,7,5,Bolangir,33,33,28,5,15,33,17,16,48
+243,203,8,6,Boudh,10,10,8,2,20,10,5,5,50
+243,203,9,7,Cuttack,21,21,20,1,5,21,15,6,29
+243,203,10,8,Deogarh,8,8,6,2,25,8,5,3,38
+243,203,11,9,Dhenkanal,22,22,18,4,18,22,17,5,23
+243,203,12,10,Gajapati,7,7,4,3,43,7,5,2,29
+243,203,13,11,Ganjam,48,48,37,11,23,48,38,10,21
+243,203,14,12,Jagatsinghpur,11,11,10,1,9,11,9,2,18
+243,203,15,13,Jajpur,25,25,22,3,12,25,18,7,28
+243,203,16,14,Jharsuguda,9,9,7,2,22,9,7,2,22
+243,203,17,15,Kalahandi,20,20,19,1,5,20,8,12,60
+243,203,18,16,Kandhamal,17,17,13,4,24,17,8,9,53
+243,203,19,17,Kendrapara,15,15,13,2,13,15,11,4,27
+243,203,20,18,Keonjhar,48,48,42,6,13,48,35,13,27
+243,203,21,19,Khurda,22,22,20,2,9,22,15,7,32
+243,203,22,20,Koraput,18,18,13,5,28,18,7,11,61
+243,203,23,21,Malkangiri,7,7,6,1,14,7,4,3,43
+243,203,24,22,Mayurbhanj,45,45,37,8,18,45,30,15,33
+243,203,25,23,Nabarangpur,22,22,16,6,27,22,8,14,64
+243,203,26,24,Nayagarh,15,15,12,3,20,15,13,2,13
+243,203,27,25,Nuapada,10,10,9,1,10,10,3,7,70
+244,204,1,Sl. No.,Districts,Number of Government Ayurvedic Dispensaries,Ayurvedic Medical Officer,Ayurvedic Assistant
+244,204,2,Sl. No.,Districts,Number of Government Ayurvedic Dispensaries,Sanctioned Strength,Persons- in- position,Shortage,%age of shortage,Sanctioned Strength,Persons-in- position,Shortage,% age of shortage
+244,204,3,26,Puri,23,23,19,4,17,23,14,9,39
+244,204,4,27,Rayagada,20,20,17,3,15,20,5,15,75
+244,204,5,28,Sambalpur,15,15,13,2,13,15,8,7,47
+244,204,6,29,Subarnapur,14,14,12,2,14,14,6,8,57
+244,204,7,30,Sundargarh,33,33,25,8,24,33,20,13,39
+244,204,8,Total,620,620,516,104,17,620,393,227,37

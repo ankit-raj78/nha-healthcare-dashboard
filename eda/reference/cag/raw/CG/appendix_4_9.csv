@@ -1,0 +1,171 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11
+421,384,1,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Other state rate,Differe- nce (` per unit),Extra expenditure (` )
+421,384,2,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Name of other states,Rate (` per unit),Differe- nce (` per unit),Extra expenditure (` )
+421,384,3,,Item Code: D349 - Miconazole Nitrate 2% Cream IP 15 gm Tube (Tender no. 33M)
+421,384,4,1,Drug Cell/19-20/112900090,17-May-19,Zenith Drugs Pvt. Ltd.,6.104,"4,14,000","25,27,056",Gujarat,5.52,0.58,"2,41,114"
+421,384,5,2,Drug Cell/19-20/112900174,22-Jun-19,Zenith Drugs Pvt. Ltd.,6.104,"37,300","2,27,679",Gujarat,5.52,0.58,"21,724"
+421,384,6,3,Drug Cell/19-20/112900490,11-Sep-19,Zenith Drugs Pvt. Ltd.,6.104,"1,50,000","9,15,600",Gujarat,5.52,0.58,"87,360"
+421,384,7,4,Drug Cell/19-20/112900536,30-Sep-19,Zenith Drugs Pvt. Ltd.,6.104,"72,200","4,40,709",Gujarat,5.52,0.58,"42,049"
+421,384,8,5,Drug Cell/19-20/112900578,06-Nov-19,Zenith Drugs Pvt. Ltd.,6.104,"2,15,300","13,14,191",Gujarat,5.52,0.58,"1,25,391"
+421,384,9,6,Drug Cell/19-20/112901093,13-Jan-20,Zenith Drugs Pvt. Ltd.,6.104,"1,19,800","7,31,259",Gujarat,5.52,0.58,"69,772"
+421,384,10,7,Drug Cell/19-20/112901238,25-Feb-20,Zenith Drugs Pvt. Ltd.,6.104,"2,52,030","15,38,391",Gujarat,5.52,0.58,"1,46,782"
+421,384,11,8,Drug Cell/20-21/1ZEN2000140,05-May-20,Zenith Drugs Pvt. Ltd.,6.104,"1,33,287","8,13,584",Gujarat,5.52,0.58,"77,626"
+421,384,12,9,Drug Cell/20-21/1ZEN2000197,05-May-20,Zenith Drugs Pvt. Ltd.,6.104,"47,640","2,90,795",Gujarat,5.52,0.58,"27,746"
+421,384,13,,Item Code: D474 - Silver Sulphadiazine 1% Cream IP 50 gm Tube (Tender no. 51R),
+421,384,14,10,Drug Cell/19-20/18900836,14-Jan-20,Nanz Med Science Pharma Pvt. Ltd,27.888,"1,75,000","48,80,400",Rajasthan,20.83,7.06,"12,34,800"
+421,384,15,11,Drug Cell/19-20/18901112,14-Jan-20,Nanz Med Science Pharma Pvt. Ltd,27.888,"69,000","19,24,272",Rajasthan,20.83,7.06,"4,86,864"
+421,384,16,12,Drug Cell/19-20/18901209,25-Feb-20,Nanz Med Science Pharma Pvt. Ltd,27.888,"92,180","25,70,716",Rajasthan,20.83,7.06,"6,50,422"
+421,384,17,13,Drug Cell/20-21/1NAN2000465,15-May-20,Nanz Med Science Pharma Pvt. Ltd,27.888,"25,986","7,24,698",Rajasthan,20.83,7.06,"1,83,357"
+421,384,18,,Item Code: D221SU - Ferrous Sulphate and Folic Acid Tab.(Large Red) 10x10 Tab. (Tender no. 32M),
+421,384,19,14,Drug Cell/19-20/106100064,17-May-19,Bochem Healthcare Pvt. Ltd,17.64,"9,232","1,62,852",Odisha,15.93,1.71,"15,820"
+421,384,20,15,Drug Cell/19-20/106100089,17-May-19,Bochem Healthcare Pvt. Ltd,17.64,"4,46,000","78,67,440",Odisha,15.93,1.71,"7,64,266"
+421,384,21,16,Drug Cell/19-20/106100546,21-Oct-19,Bochem Healthcare Pvt. Ltd,17.64,"5,00,000","88,20,000",Odisha,15.93,1.71,"8,56,800"
+421,384,22,,Item Code: D579 Carboplatin 150mg Inj vial (Tender no. 56M),
+421,384,23,17,Drug Cell/20-21/1FKOL00491,15-May-20,Fresenius Kabi Oncology Ltd,413.28,"7,800","32,23,584",Rajasthan,408.8,4.48,"34,944"
+421,384,24,18,Drug Cell/20-21/1FKOL00942,06-Oct-20,Fresenius Kabi Oncology Ltd,413.28,"7,200","29,75,616",Rajasthan,408.8,4.48,"32,256"
+421,384,25,,Item Code: D709 Oxaliplatin 50 mg Injection vial (Tender no. 56M),
+421,384,26,19,Drug Cell/20-21/1ADL2000964,06-Oct-20,Adley Formulations Private Limited,232.96,"6,200","14,44,352",Rajasthan,179.2,53.76,"3,33,312"
+421,384,27,20,Drug Cell/19-20/100101383,18-Mar-20,Adley Formulations Private Limited,232.96,"4,800","11,18,208",Rajasthan,179.2,53.76,"2,58,048"
+421,384,28,,Item Code: D649 Gemcitabine 1gm injection IP vial (Tender no. 56M),
+422,385,1,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Other state rate,Differe- nce (` per unit),Extra expenditure (` )
+422,385,2,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Name of other states,Rate (` per unit),Differe- nce (` per unit),Extra expenditure (` )
+422,385,3,21,Drug Cell/20-21/1ADL2000955,06-Oct-20,Adley Formulations Private Limited,490.56,"4,080","20,01,485",Rajasthan,412.16,78.4,"3,19,872"
+422,385,4,22,Drug Cell/20-21/1ADL2000501,15-May-20,Adley Formulations Private Limited,490.56,"3,120","15,30,547",Rajasthan,412.16,78.4,"2,44,608"
+422,385,5,,Item Code: D622 Epirubicin 50 mg Injection vial (Tender no. 56M),
+422,385,6,23,Drug Cell/19-20/16501385,18-Mar-20,Naprod Life Sciences Pvt. Ltd,458.85,"7,420","34,04,667",Odisha,442.05,16.8,"1,24,656"
+422,385,7,24,Drug Cell/20-21/1NAP2000999,06-Oct-20,Naprod Life Sciences Pvt. Ltd,458.85,700,"3,21,195",Odisha,442.05,16.8,"11,760"
+422,385,8,,Item Code: D571 EBortezomeb 2mg Injection IP vial (Tender no. 56M),
+422,385,9,25,Drug Cell/20-21/1ADL2000940,06-Oct-20,Adley Formulations Pvt Ltd,602.56,300,"1,80,768",Rajasthan,488.87,113.69,"34,107"
+422,385,10,,Item Code: D566 Bevacizumeb IP vial (Tender no. 56M),
+422,385,11,26,Drug Cell/20-21/1INT2000938,06-Oct-20,Intas Pharmaceuticals Ltd,4246.66,100,"4,24,666",Rajasthan,3857.7,388.96,"38,896"
+422,385,12,,Item Code: D158 Dextrose 5% Inj. IP 500 ml bottle (Tender no. 38MR),
+422,385,13,27,Drug Cell/19-20/14001155,25-Feb-20,Otsuka Pharmaceutical India Pvt. Ltd.,17.304,"3,08,850","53,44,340",Gujarat,10.14,7.17,"22,13,837"
+422,385,14,28,Drug Cell/19-20/14000719,10-Dec-19,Otsuka Pharmaceutical India Pvt. Ltd.,17.304,"2,52,200","43,64,069",Gujarat,10.14,7.17,"18,07,770"
+422,385,15,29,Drug Cell/19-20/14000644,07-Nov-19,Otsuka Pharmaceutical India Pvt. Ltd.,17.304,"2,20,000","38,06,880",Gujarat,10.14,7.17,"15,76,960"
+422,385,16,30,Drug Cell/20-21/1OTC2000385,15-May-20,Otsuka Pharmaceutical India Pvt. Ltd.,17.304,"1,12,475","19,46,267",Gujarat,10.14,7.17,"8,06,221"
+422,385,17,31,Drug Cell/19-20/14001078,08-Jan-20,Otsuka Pharmaceutical India Pvt. Ltd.,17.304,"71,400","12,35,506",Gujarat,10.14,7.17,"5,11,795"
+422,385,18,,Item Code: D267 Hydroxy Injection
+422,385,19,32,Drug Cell/19-20/16601113,14-Jan-20,Fresenius Kabi Indi Pvt.Ltd,a 296.8,"3,500","10,38,800",Rajasthan,144.48,152.32,"5,33,120"
+422,385,20,,Item Code: D694 Monteleukast 10mg Tab. 10x10 Tab (Tender no. 46M),
+422,385,21,33,Drug Cell/19-20/101900610,06-Nov-19,Micron Pharmaceuticals,90.72,"4,900","4,44,528",Gujarat,76.15,14.57,"71,399"
+422,385,22,34,Drug Cell/20-21/1MIC2000320,15-May-20,Micron Pharmaceuticals,90.72,"1,010","91,627",Gujarat,76.15,14.57,"14,717"
+422,385,23,35,Drug Cell/19-20/11901271,25-Feb-20,Micron Pharmaceuticals,90.72,584,"52,980",Gujarat,76.15,14.57,"8,510"
+422,385,24,,Item Code: D165 Diazepam Tab. IP 10x10 Tab (Tender no. 46M),
+422,385,25,36,Drug Cell/19-20/101900666,13-Nov-19,Micron Pharmaceuticals,20.16,"5,000","1,00,800",Gujarat,13.33,6.83,"34,160"
+422,385,26,37,Drug Cell/20-21/1MIC2000122,05-May-20,Micron Pharmaceuticals,20.16,"2,138","43,102",Gujarat,13.33,6.83,"14,607"
+422,385,27,38,Drug Cell/19-20/11901274,25-Feb-20,Micron Pharmaceuticals,20.16,740,"14,918",Gujarat,13.33,6.83,"5,056"
+422,385,28,,Item Code: D482 Spiranolactone 25mg Tab. IP (Tender no. 46M),
+423,386,1,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Other state rate,Differe- nce (` per unit),Extra expenditure (` )
+423,386,2,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Name of other states,Rate (` per unit),Differe- nce (` per unit),Extra expenditure (` )
+423,386,3,39,Drug Cell/19-20/11900761,11-Dec-19,Micron Pharmaceuticals,100.8,314,"31,651",Gujarat,98.56,2.24,703
+423,386,4,,Item Code: D216 Factor VIII Concentrate vial (Tender no. 45M),
+423,386,5,40,Drug Cell/19-20/15601349,07-Mar-20,Reliance Life Sciences Pvt .Ltd.,1790.25,"2,200","39,38,550",Rajasthan,1773.45,16.8,"36,960"
+423,386,6,41,Drug Cell/19-20/15600684,26-Nov-19,Reliance Life Sciences Pvt .Ltd.,1790.25,220,"3,93,855",Rajasthan,1773.45,16.8,"3,696"
+423,386,7,,Item Code: D13 Albendazole Suspension IP 10 ml bottle (Tender no. 45M),
+423,386,8,42,Drug Cell/19-20/12601200,25-Feb-20,Syndicate Pharma,4.4576,"1,08,190","4,82,268",MP,3.9,0.56,"60,586"
+423,386,9,43,Drug Cell/19-20/12600999,08-Jan-20,Syndicate Pharma,4.4576,"23,300","1,03,862",MP,3.9,0.56,"13,048"
+423,386,10,,Item Code: D10 Acyclovir (as sodium salt) powder for inj. IP (Tender no. 45M),
+423,386,11,44,Drug Cell/20-21/1ANG2000339,15-May-20,Ang Lifesciences India Ltd,18.984,"18,920","3,59,177",Gujarat,16.63,2.35,"44,500"
+423,386,12,,Item Code: ND6 Mannitol 20% Injection IP 100 ml bottle (Tender no. 40MR),
+423,386,13,45,Drug Cell/20-21/1OTC2000163,05-May-20,Otsuka Pharmaceutical India Pvt. Ltd.,23.52,"93,675","22,03,236",Rajasthan,21.84,1.68,"1,57,374"
+423,386,14,46,Drug Cell/19-20/14001175,25-Feb-20,Otsuka Pharmaceutical India Pvt. Ltd.,23.52,"6,180","1,45,354",Rajasthan,21.84,1.68,"10,382"
+423,386,15,47,Drug Cell/20-21/1OTC2000098,05-May-20,Otsuka Pharmaceutical India Pvt. Ltd.,23.52,"3,902","91,775",Rajasthan,21.84,1.68,"6,555"
+423,386,16,,Item Code: D466 Salbutamol Sulphate MDI Inhaler (200 dose) (Tender no. 40MR),
+423,386,17,48,Drug Cell/19-20/10900822,11-Dec-19,CIPLA LIMITED,55.776,"39,500","22,03,152",Odisha,47.58,8.2,"3,23,837"
+423,386,18,49,Drug Cell/19-20/10901222,25-Feb-20,CIPLA LIMITED,55.776,"33,430","18,64,592",Odisha,47.58,8.2,"2,74,073"
+423,386,19,50,Drug Cell/19-20/10901084,08-Jan-20,CIPLA LIMITED,55.776,"25,300","14,11,133",Odisha,47.58,8.2,"2,07,420"
+423,386,20,51,Drug Cell/19-20/10900670,13-Nov-19,CIPLA LIMITED,55.776,"10,000","5,57,760",Odisha,47.58,8.2,"81,984"
+423,386,21,52,Drug Cell/20-21/1CIP2000154,05-May-20,CIPLA LIMITED,55.776,"5,550","3,09,557",Odisha,47.58,8.2,"45,501"
+423,386,22,53,Drug Cell/20-21/1CIP2000462,15-May-20,CIPLA LIMITED,55.776,"2,310","1,28,843",Odisha,47.58,8.2,"18,938"
+423,386,23,,Item Code: D346 Metroniadazole Inj IP 100 ml bottle (Tender no. 40MR),
+423,386,24,54,Drug Cell/19-20/14001221,25-Feb-20,Otsuka Pharmaceutical India Pvt. Ltd.,7.952,"2,41,400","19,19,613",Gujarat,6.99,0.96,"2,32,516"
+423,386,25,55,Drug Cell/19-20/14000647,07-Nov-19,Otsuka Pharmaceutical India Pvt. Ltd.,7.952,"2,32,500","18,48,840",Gujarat,6.99,0.96,"2,23,944"
+423,386,26,56,Drug Cell/20-21/1OTC2000185,05-May-20,Otsuka Pharmaceutical India Pvt. Ltd.,7.952,"2,17,200","17,27,174",Gujarat,6.99,0.96,"2,09,207"
+423,386,27,57,Drug Cell/20-21/1OTC2000120,05-May-20,Otsuka Pharmaceutical India Pvt. Ltd.,7.952,"81,468","6,47,834",Gujarat,6.99,0.96,"78,470"
+423,386,28,58,Drug Cell/19-20/14001098,13-Jan-20,Otsuka Pharmaceutical India Pvt. Ltd.,7.952,"67,400","5,35,965",Gujarat,6.99,0.96,"64,920"
+423,386,29,,Item Code: D214 Sterile Etoposide Concentrate 100mg/5ml injection IP vial (Tender no. 56MR),
+423,386,30,59,Drug Cell/20-21/1GP2000935,06-Oct-20,Getwell Pharmaceuticals,107.52,"36,800","39,56,736",Tamil Nadu,87.25,20.27,"7,46,010"
+424,387,1,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Other state rate,Differe- nce (` per unit),Extra expenditure (` )
+424,387,2,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Name of other states,Rate (` per unit),Differe- nce (` per unit),Extra expenditure (` )
+424,387,3,,Item Code: D387 ORS Powder IP (Tender no. 18MR),
+424,387,4,60,Drug Cell/18-19/112900668,19-Feb-19,Zenith Drugs Pvt. Ltd.,2.0895,"68,11,000","1,42,31,585",Gujarat,1.9215,0.168,"11,44,248"
+424,387,5,61,Drug Cell/19-20/112901054,08-Jan-20,Zenith Drugs Pvt. Ltd.,2.0895,"65,00,000","1,35,81,750",Gujarat,1.9215,0.168,"10,92,000"
+424,387,6,62,Drug Cell/19-20/112900743,10-Dec-19,Zenith Drugs Pvt. Ltd.,2.0895,"50,70,000","1,05,93,765",Gujarat,1.9215,0.168,"8,51,760"
+424,387,7,63,Drug Cell/19-20/112900485,11-Sep-19,Zenith Drugs Pvt. Ltd.,2.0895,"35,00,000","73,13,250",Gujarat,1.9215,0.168,"5,88,000"
+424,387,8,64,Drug Cell/19-20/112900104,03-Jun-19,Zenith Drugs Pvt. Ltd.,2.0895,"22,15,700","46,29,705",Gujarat,1.9215,0.168,"3,72,238"
+424,387,9,65,Drug Cell/19-20/112900328,22-Jul-19,Zenith Drugs Pvt. Ltd.,2.0895,"14,36,500","30,01,567",Gujarat,1.9215,0.168,"2,41,332"
+424,387,10,66,Drug Cell/18-19/112900698,21-Feb-19,Zenith Drugs Pvt. Ltd.,2.0895,"1,50,600","3,14,679",Gujarat,1.9215,0.168,"25,301"
+424,387,11,,Item Code: D46 Anti Tetanus Immunoglobulin USP (Tender no. 41M),
+424,387,12,67,Drug Cell/19-20/100401362,18-Mar-20,Bharat Serums And Vaccines Limited,1496.25,"8,580","1,28,37,825",Odisha,757.05,739.2,"63,42,336"
+424,387,13,68,Drug Cell/19-20/100400539,30-Sep-19,Bharat Serums And Vaccines Limited,1496.25,"4,700","70,32,375",Odisha,757.05,739.2,"34,74,240"
+424,387,14,69,Drug Cell/19-20/100400540,30-Sep-19,Bharat Serums And Vaccines Limited,1496.25,"1,846","27,62,078",Odisha,757.05,739.2,"13,64,563"
+424,387,15,70,Drug Cell/19-20/100401070,08-Jan-20,Bharat Serums And Vaccines Limited,1496.25,"1,800","26,93,250",Odisha,757.05,739.2,"13,30,560"
+424,387,16,71,Drug Cell/19-20/100401071,08-Jan-20,Bharat Serums And Vaccines Limited,1496.25,900,"13,46,625",Odisha,757.05,739.2,"6,65,280"
+424,387,17,,Item Code: D463 Salbutamol Sulphate Oral Syrup IP 100 ml bottle (Tender no. 41M),
+424,387,18,72,Drug Cell/19-20/112900591,06-Nov-19,Zenith Drugs Pvt. Ltd.,8.3664,"2,96,000","24,76,454",Rajasthan,7.24,1.13,"3,34,835"
+424,387,19,73,Drug Cell/20-21/1ZEN2000288,15-May-20,Zenith Drugs Pvt. Ltd.,8.3664,"1,82,680","15,28,374",Rajasthan,7.24,1.13,"2,06,648"
+424,387,20,74,Drug Cell/20-21/1ZEN2000463,15-May-20,Zenith Drugs Pvt. Ltd.,8.3664,"85,050","7,11,562",Rajasthan,7.24,1.13,"96,209"
+424,387,21,75,Drug Cell/19-20/112901197,25-Feb-20,Zenith Drugs Pvt. Ltd.,8.3664,"53,220","4,45,260",Rajasthan,7.24,1.13,"60,202"
+424,387,22,,Item Code: D725 Rabies Immunoglobulin Equine Injection 300 U/ml 5ml vial (Tender no. 41M),
+424,387,23,76,Drug Cell/20-21/1VIN2000458,15-May-20,VINS Bioproducts limited,207.9,"7,683","15,97,296",Rajasthan,187.95,19.95,"1,53,276"
+424,387,24,77,Drug Cell/20-21/1VIN2000100,05-May-20,VINS Bioproducts limited,207.9,"2,054","4,27,027",Rajasthan,187.95,19.95,"40,977"
+424,387,25,,Item Code: D761 Vitamin D3 400 IU Drop bottle (Tender no. 41M),
+424,387,26,78,Drug Cell/20-21/102600474,15-May-20,Synokem Pharmaceuticals Limited,17.752,"12,300","2,18,350",MP,8.22,9.53,"1,17,261"
+424,387,27,79,Drug Cell/19-20/19401124,25-Feb-20,Synokem Pharmaceuticals Limited,17.752,"6,800","1,20,714",MP,8.22,9.53,"64,827"
+424,387,28,80,Drug Cell/20-21/102600315,15-May-20,Synokem Pharmaceuticals Limited,17.752,"1,520","26,983",MP,8.22,9.53,"14,491"
+424,387,29,,Item Code: D38 Amphotericin B powder for Inj. IP Vial (Tender no. 41M),
+424,387,30,81,Drug Cell/20-21/1BSVL200353,15-May-20,Bharat Serums And Vaccines Limited,147,770,"1,13,190",Rajasthan,136.5,10.5,"8,085"
+425,388,1,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Other state rate,Differe- nce (` per unit),Extra expenditure (` )
+425,388,2,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Name of other states,Rate (` per unit),Differe- nce (` per unit),Extra expenditure (` )
+425,388,3,,Item Code: LPD 603 Tab. Deferasirox 500 mg 1x30 tab (Tender no. 36M),
+425,388,4,82,Drug Cell/20-21/1CIP2000380,06-Oct-20,Cipla Limited,470.4,506,"2,38,022",Rajasthan,319.2,151.2,"76,507"
+425,388,5,,Item Code: D171 Diclofenac Gel 25 gm tube (Tender no. 40M),
+425,388,6,83,Drug Cell/19-20/112901148,25-Feb-20,Zenith Drugs Pvt. Ltd.,6.6304,"12,58,830","83,46,546",Gujarat,5.71,0.92,"11,56,109"
+425,388,7,84,Drug Cell/19-20/112900818,11-Dec-19,Zenith Drugs Pvt. Ltd.,6.6304,"10,13,200","67,17,921",Gujarat,5.71,0.92,"9,30,523"
+425,388,8,85,Drug Cell/19-20/112900510,30-Sep-19,Zenith Drugs Pvt. Ltd.,6.6304,"8,34,500","55,33,069",Gujarat,5.71,0.92,"7,66,405"
+425,388,9,86,Drug Cell/19-20/112901033,08-Jan-20,Zenith Drugs Pvt. Ltd.,6.6304,"4,14,300","27,46,975",Gujarat,5.71,0.92,"3,80,493"
+425,388,10,87,Drug Cell/20-21/1ZEN2000388,15-May-20,Zenith Drugs Pvt. Ltd.,6.6304,"78,726","5,21,985",Gujarat,5.71,0.92,"72,302"
+425,388,11,,"Item Code: D14 Albumin 20% injection IP, 50ml Vial (Tender no. 33M)",
+425,388,12,88,Drug Cell/20-21/1RLSPL00342,15-May-20,Reliance Life Sciences Pvt Ltd.,1989.75,"6,870","1,36,69,583",Gujarat,1753.5,236.25,"16,23,038"
+425,388,13,,Item Code: D408 Phenytoin Sodium Tab. IP 10x10 tab (Tender no. 27M),
+425,388,14,89,Drug Cell/19-20/106400586,06-Nov-19,Unicure India Ltd.,33.488,"4,000","1,33,952",Odisha,29.06,4.42,"17,696"
+425,388,15,90,Drug Cell/20-21/1U2000714,20-Jun-20,Unicure India Ltd.,33.488,"3,000","1,00,464",Odisha,29.06,4.42,"13,272"
+425,388,16,91,Drug Cell/20-21/1U2000736,20-Jun-20,Unicure India Ltd.,33.488,"1,193","39,951",Odisha,29.06,4.42,"5,278"
+425,388,17,92,Drug Cell/18-19/106400683,21-Feb-19,Unicure India Ltd.,33.488,740,"24,781",Odisha,29.06,4.42,"3,274"
+425,388,18,93,Drug Cell/18-19/106400709,21-Feb-19,Unicure India Ltd.,33.488,666,"22,303",Odisha,29.06,4.42,"2,946"
+425,388,19,,Item Code: D285 Iron Sucrose 100mg Inj. 5ml Amp (Tender no. 41MR),
+425,388,20,94,Drug Cell/19-20/111600833,16-Dec-19,Maan Pharmaceuticals Limited,18.144,"1,75,000","31,75,200",MP,15.02,3.12,"5,46,840"
+425,388,21,95,Drug Cell/19-20/111601244,25-Feb-20,Maan Pharmaceuticals Limited,18.144,"75,080","13,62,252",MP,15.02,3.12,"2,34,610"
+425,388,22,96,Drug Cell/19-20/111601072,08-Jan-20,Maan Pharmaceuticals Limited,18.144,"49,000","8,89,056",MP,15.02,3.12,"1,53,115"
+425,388,23,97,Drug Cell/20-21/1M202000415,15-May-20,Maan Pharmaceuticals Limited,18.144,"26,000","4,71,744",MP,15.02,3.12,"81,245"
+425,388,24,98,Drug Cell/20-21/1M202000307,15-May-20,Maan Pharmaceuticals Limited,18.144,"10,940","1,98,495",MP,15.02,3.12,"34,185"
+425,388,25,,Item Code: D289 Isosorbide Dinitrate Tab. IP 10x10 tab (Tender no. 41MR),
+425,388,26,99,Drug Cell/19-20/16401339,07-Mar-20,Unicure India Ltd.,27.9888,890,"24,910",Odisha,22.39,5.6,"4,984"
+425,388,27,,Item Code: D465 Salbutamol Nebulizer Solution B.P. 15 ml bottle (Tender no. 41MR),
+425,388,28,100,Drug Cell/19-20/10901194,25-Feb-20,Cipla Limited,9.2736,"43,900","4,07,111",Gujarat,8.89,0.38,"16,717"
+426,389,1,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Other state rate,Differe- nce (` per unit),Extra expenditure (` )
+426,389,2,S. N.,Purchase Order no.,PO date,Name of supplier,Rate (` per unit),Quantity (SKU),Value (`),Name of other states,Rate (` per unit),Differe- nce (` per unit),Extra expenditure (` )
+426,389,3,101,Drug Cell/20-21/1CIP2000125,05-May-20,Name of supplier,9.2736,"38,786","3,59,686",Gujarat,8.89,0.38,"14,770"
+426,389,4,102,Drug Cell/20-21/1CIP2000188,05-May-20,Name of supplier,9.2736,"20,000","1,85,472",Gujarat,8.89,0.38,"7,616"
+426,389,5,103,Drug Cell/19-20/10901014,08-Jan-20,Name of supplier,9.2736,"18,000","1,66,925",Gujarat,8.89,0.38,"6,854"
+426,389,6,,Item Code: C16 Bleached Gauze Cloth Width: meter (Tender no. 47M),
+426,389,7,104,Drug Cell/20-21/3SSPL100256,05-May-20,Shanti Surgical Pvt Ltd,9.6096,"97,789","9,39,713",Tamil Nadu,9.41,0.2,"19,714"
+426,389,8,,Item Code: S17 Bleached Gauze Cloth Width: meter (Tender no. 47M),
+426,389,9,105,Drug Cell/20-21/2LSPL100224,05-May-20,Lotus Surgicals Pvt Ltd,311.36,"1,250","3,89,200",Tamil Nadu,308,3.36,"4,200"
+426,389,10,,Item Code: S23 Chormic with 1/2 Cir RB needle 40 mm Length 75 cm 12 foils (Tender no. 47M),
+426,389,11,106,Drug Cell/20-21/2LSPL100259,27-Aug-20,Lotus Surgicals Pvt Ltd,266.56,310,"82,634",Tamil Nadu,240.8,25.76,"7,986"
+426,389,12,,Item Code: C21 Bone Wax 2.5g (Tender no. 47M),
+426,389,13,107,Drug Cell/20-21/3MESPL00867,08-Jul-20,Meril Endo Surgery Pvt Ltd,200.48,"1,210","2,42,581",Tamil Nadu,189.28,11.2,"13,552"
+426,389,14,,Item Code: D418 Polyvalent Anti Snake Venum (Snake Anti Serum) IP (Freeze Dried) 10 ml vial (Tender no. 03MED),
+426,389,15,108,Drug Cell/17-18/111401766,20-Feb-18,VINS Bioproducts limited,440.16,"22,500","99,03,600",Rajasthan,393,47.16,"10,61,100"
+426,389,16,109,Drug Cell/17-18/111401895,03-Mar-18,VINS Bioproducts limited,440.16,"22,500","99,03,600",Rajasthan,393,47.16,"10,61,100"
+426,389,17,110,Drug Cell/17-18/111402042,21-Mar-18,VINS Bioproducts limited,440.16,"22,500","99,03,600",Rajasthan,393,47.16,"10,61,100"
+426,389,18,111,Drug Cell/18-19/111400105,27-Jun-18,VINS Bioproducts limited,440.16,"22,500","99,03,600",Rajasthan,393,47.16,"10,61,100"
+426,389,19,112,Drug Cell/17-18/111400055,08-May-17,VINS Bioproducts limited,486,"20,000","97,20,000",Rajasthan,393,93,"18,60,000"
+426,389,20,113,Drug Cell/17-18/111400333,21-Jun-17,VINS Bioproducts limited,486,"19,000","92,34,000",Rajasthan,393,93,"17,67,000"
+426,389,21,,Item Code: D29 Amoxycillin Cap. IP 10x10 (Tender no. 03MED),
+426,389,22,114,Drug Cell/18-19/19700248,30-Jul-18,Medico Remedies Pvt. Ltd.,130.524,"60,500","78,96,750",Rajasthan,123.5,7.02,"4,25,000"
+426,389,23,115,Drug Cell/17-18/19701283,12-Oct-17,Medico Remedies Pvt. Ltd.,130.524,"54,000","70,48,339",Rajasthan,123.5,7.02,"3,79,339"
+426,389,24,116,Drug Cell/17-18/19700046,22-Apr-17,Medico Remedies Pvt. Ltd.,126,"50,000","63,00,000",Rajasthan,123.5,2.5,"1,25,000"
+426,389,25,117,Drug Cell/17-18/19701710,12-Feb-18,Medico Remedies Pvt. Ltd.,130.524,"5,348","6,98,047",Rajasthan,123.5,7.02,"37,569"
+426,389,26,Total,"31,12,25,205",,"5,05,24,335"

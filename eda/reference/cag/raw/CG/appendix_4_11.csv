@@ -1,0 +1,101 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12
+428,391,1,S. No.,Name of Warehouse,Name Of Supplier,Item Code,Name of drugs,Batch no.,Expiry Date,SKU,Shelf Life,Expired qty at Warehouse,Unit rate ` per sku,Expiry Value (`)
+428,391,2,1,Raipur,B.Braun Medical(India),SP1736,I.V. Aminoacid+ Glucose+Fat 625ml,202118051,30-Apr-22,1,69.27,208,1666.56,"3,46,644"
+428,391,3,2,Raipur,B.Braun Medical(India) Pvt L,SP1736,I.V. Aminoacid+Glucose+Fat 625ml,203018051,30-Jun-22,1,77.64,1389,1666.56,"23,14,852"
+428,391,4,3,Raipur,Baxalta Bioscience India Pvt. Ltd.,D215,"Factor IX Complex (Coagulation factors II,VII,IX,X) Injection Dried",C1U019AA,31-May-21,1,35.21,35,9009,"3,15,315"
+428,391,5,4,Raipur,Baxter India Private Limited,D15,Albumin inj.,LA14C149AA,31-Oct-16,100 ml Vial,78.71,0,3832.5,0
+428,391,6,5,Raipur,Baxter India Private Limited,D471,Sevoflurane Inhaler,A074J425,31-Aug-16,Inhaler,78.98,24,5322.36,"1,27,737"
+428,391,7,6,Bilaspur,Bharat Parenterals Ltd,D498,Terbutaline 0.5mg/ml Inj. IP,P6314,31-Jul-18,1 ml Amp,78.19,325,8.26,"2,685"
+428,391,8,7,Janjgir,Bharat Parenterals Ltd,D498,Terbutaline 0.5mg/ml Inj. IP,P6314,31-Jul-18,1 ml Amp,78.33,120,8.26,991
+428,391,9,8,Raigarh,Bharat Parenterals Ltd,D498,Terbutaline 0.5mg/ml Inj. IP,P6314,31-Jul-18,1 ml Amp,78.46,1615,8.26,"13,340"
+428,391,10,9,Kawardha,Bharat Serums And Vaccines Limited,D15,Albumin inj.,T3ND6Q2001,30-Apr-19,100 ml Vial,60.32,198,3832.5,"7,58,835"
+428,391,11,10,Rajnandgaon,Bharat Serums And Vaccines Limited,D45,Human Anti D Immunoglobulin (Polyclonal/Monoclonal) Inj. B.P. 300mcg,A10017015,30-Sep-19,Prefilled Syringe or vial,71.47,46,1768.48,"81,350"
+428,391,12,11,Bilaspur,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1600920,30-Apr-22,1,67.84,1490,212.8,"3,17,072"
+428,391,13,12,Durg,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1601220,30-Jun-22,1,73.00,NA,212.8,0
+428,391,14,13,Jashpur,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1601020,31-May-22,1,71.16,106,212.8,"22,557"
+428,391,15,14,Kawardha,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1601320,31-Jul-22,1,63.56,0,212.8,0
+428,391,16,15,Raigarh,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1601120,31-May-22,1,70.94,2853,212.8,"6,07,118"
+428,391,17,16,Raipur,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1601220,30-Jun-22,1,73.00,1923,212.8,"4,09,214"
+428,391,18,17,Rajnandgaon,Biological E. Limited,D418A,Polyvalent Snake Antivenom Serum Injection,A1601120,31-May-22,1,71.16,551,212.8,"1,17,253"
+429,392,1,S. No.,Name of Warehouse,Name Of Supplier,Item Code,Name of drugs,Batch no.,Expiry Date,SKU,Shelf Life,Expired qty at Warehouse,Unit rate ` per sku,Expiry Value (`)
+429,392,2,18,Raipur,Cb Corporation,COVELSK IT,Anti SARS CoV 2 for COVID-19 ELISA Testing Kit,A06204,31-Jan-21,1 Test,50.47,4992,75.6,"3,77,395"
+429,392,3,19,Raipur,Cipla Limited,D623A,Erlotinib 150 mg Tablet,GJ00101,30-Jun-22,1 x 30,69.48,137,1982.4,"2,71,589"
+429,392,4,20,Raipur,Cipla Limited,COVTOC4 00,Tocilizumab Inj.,N7476H02,30-Sep-20,1,34.07,26,30870,"8,02,620"
+429,392,5,21,Durg,Cmg Biotech Pvt. Ltd.,D441,Propanolol 40mg Tablet IP,CT200600,31-May-22,10 x 10,71.06,0,11.85,0
+429,392,6,22,Ambikapur,Coral Laboratories Ltd,D506,Timolol Maleate 0.5% Eye Drop IP,AC6088,31-Aug-18,5 ml Vial,60.77,270,11.65,"3,146"
+429,392,7,23,Bilaspur,Coral Laboratories Ltd,D506,Timolol Maleate 0.5% Eye Drop IP,AC6088,31-Aug-18,5 ml Vial,60.91,180,11.65,"2,097"
+429,392,8,24,Ambikapur,Eli Lilly And Company (India) Pvt. Ltd,D569,Biphasic Insuline Analogue,C677101,30-Jun-19,3ml per cart,67.37,570,351.9,"2,00,583"
+429,392,9,25,Ambikapur,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C830000,30-Apr-20,3mlcrt,72.24,895,387.45,346768*
+429,392,10,26,Bilaspur,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C830000,30-Apr-20,3mlcrt,72.05,150,387.45,"58,118"
+429,392,11,27,Durg,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C627316,31-Oct-18,3mlcrt,63.65,72,387.45,"27,896"
+429,392,12,28,Janjgir,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C776930,31-Jan-20,3mlcrt,75.05,1035,387.45,"4,01,011"
+429,392,13,29,Kanker,Eli Lilly And Company (India) Pvt. Ltd,D569,Biphasic Insuline Analogue,C677101,30-Jun-19,3ml per cart,67.37,530,351.9,"1,86,507"
+429,392,14,30,Kanker,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C830000,30-Apr-20,3mlcrt,72.24,899,387.45,"3,48,318"
+429,392,15,31,Kawardha,Eli Lilly And Company (India) Pvt. Ltd,D569,Biphasic Insuline Analogue,C677101,30-Jun-19,3ml per cart,66.73,235,351.9,"82,697"
+429,392,16,32,Kawardha,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C830000,30-Apr-20,3mlcrt,72.24,1313,387.45,"5,08,722"
+429,392,17,33,Raigarh,Eli Lilly And Company (India) Pvt. Ltd,D569,Biphasic Insuline Analogue,C677101,30-Jun-19,3ml per cart,66.82,395,351.9,"1,39,001"
+429,392,18,34,Raigarh,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C830000,30-Apr-20,3mlcrt,72.24,702,387.45,"2,71,990"
+429,392,19,35,Rajnandgaon,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C776930,31-Jan-20,3mlcrt,75.05,1305,387.45,"5,05,622"
+429,392,20,36,Jashpur,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C830000,30-Apr-20,3mlcrt,72.33,810,387.45,"3,13,835"
+429,392,21,37,Jashpur,Eli Lilly And Company (India) Pvt. Ltd,D728,Rapid Acting Insuline Analogue Injection,C776930,31-Jan-20,3mlcrt,75.05,197,387.45,"76,328"
+429,392,22,38,Dhamtari,Eurolife Health Care,D125,CIPROFLOXACIN Drop IP 0.3 % w/v,99023,NA,5 ml Vial,60.55,900,3.92,"3,528"
+430,393,1,S. No.,Name of Warehouse,Name Of Supplier,Item Code,Name of drugs,Batch no.,Expiry Date,SKU,Shelf Life,Expired qty at Warehouse,Unit rate ` per sku,Expiry Value (`)
+430,393,2,39,Ambikapur,Health Biotech Limited,D308,Lignocaine HCL Inj. IP,BIO17039,31-Dec-18,30 ml Vial,79.29,7949,5.23,"41,573"
+430,393,3,40,Raipur,Health Biotech Limited,D199,Epinephrine Hydrochloride (Adrenaline Inj.) IP,BIO17011,31-Dec-17,1 ml Amp,72.53,740,2.13,"1,576"
+430,393,4,41,Jagdalpur,Indian Medicines Pharmaceutical Corporation Limited,AGU66M,Sufaf chutki,USU20,31-Jan-19,1,38.74,31,38.7362 6,1201*
+430,393,5,42,Jagdalpur,Indian Medicines Pharmaceutical Corporation Limited,AGUP84M,Ark-a-kasni (poly),UAR13,28-Feb-19,1,46.43,107,14.49,1550*
+430,393,6,43,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU14M,Kurs-a-mulyan,UQU08,30-Sep-20,1,60.27,499,44.73,"22,320"
+430,393,7,44,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU36M,Majun-falasifa,UMA26,31-Jul-20,1,62.28,499,51.98,"25,938"
+430,393,8,45,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU20M,Khamira-Marwarid,UKH06,30-Sep-20,1,69.59,300,96.39,"28,917"
+430,393,9,46,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU62M,Davaul misk,UAN03,31-Oct-20,1,72.42,75,153.3,"11,498"
+430,393,10,47,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU68M,Rogan-a-turb,URA12,31-Oct-20,1,72.42,153,7.56,"1,157"
+430,393,11,48,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU70M,Rogan-a-baijamurg,URA09,31-Oct-20,1,72.42,150,255.99,"38,399"
+430,393,12,49,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU76M,Lauk spista,ULA04,31-Oct-20,1,72.42,75,24.99,"1,874"
+430,393,13,50,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGUP81M,Majun-dabidulvard (ploy),UMA38,31-Oct-20,1,72.42,174,259.04,"45,073"
+430,393,14,51,Raigarh,Indian Medicines Pharmaceutical Corporation Limited,AGU46M,Jawaris-kamuni,UJA20,31-Aug-21,1,75.14,100,37.8,"3,780"
+430,393,15,52,Raipur,Johnson And Johnson Pvt. Ltd,SP19231,Tab Canagliflozin 50mg + Metformin 1000mg,JLB2J00,30-Nov-22,1x60,67.03,48,1612.8,"77,414"
+430,393,16,53,Rajnandgaon,Kwality Pharmaceuticals Ltd,D512,Tropicamide 0.5% eye drop IP,E781,31-Jan-20,5 ml FFS Vial,79.97,100,22.4,"2,240"
+430,393,17,54,Raigarh,Lupin Limited,ND52,Budesonide,A20012AP,31-Mar-22,Respules,69.82,4988,7.95,"39,655"
+430,393,18,55,Raigarh,Lupin Limited,ND52,Budesonide,A20030AP,30-Apr-22,Respules,73.94,2853,7.95,"22,681"
+430,393,19,56,Raipur,Msd Pharmaceuticals Pvt. Ltd.,SP19227,Tab sitagliptin phosphate 50mg + Metformin 1000mg,T024470,28-Feb-22,1x14,60.22,349,246.176,"85,915"
+431,394,1,S. No.,Name of Warehouse,Name Of Supplier,Item Code,Name of drugs,Batch no.,Expiry Date,SKU,Shelf Life,Expired qty at Warehouse,Unit rate ` per sku,Expiry Value (`)
+431,394,2,57,Raipur,Nahar Medical Agency,D388,Oseltamivir 30mg Capsule IP,MCS012,31-Aug-20,10 x 10,77.26,649,150.528,"97,693"
+431,394,3,58,Raipur,Nahar Medical Agency,D389,Oseltamivir 45mg Capsule IP,MCM012,31-Aug-20,10 x 10,77.26,429,208.051 2,"89,254"
+431,394,4,59,Raipur,Nahar Medical Agency,D390,Oseltamivir 75mg Capsule IP,MCO019,31-Aug-20,10 X 10,77.26,269,362.88,"97,615"
+431,394,5,60,Durg,Nandani Medical Laboratories Private Limited,D199,Epinephrine Hydrochloride (Adrenaline Inj.) IP,AD1506,30-Jun-16,1 ml Amp,75.62,505,2.13,"1,076"
+431,394,6,61,Raipur,Naprod Life Sciences Pvt. Ltd,D678,L-asparaginase Injection,NN0264C,30-Jun-22,Vial,74.76,1086,867.132,"9,41,705"
+431,394,7,62,Ambikapur,Novartis Healthcare Pvt. Ltd.,SP19161,Vildagliption 50mg Tab.,BNT17,30-Nov-22,2x14,66.21,10,389.8,"3,898"
+431,394,8,63,Raipur,Novartis Healthcare Pvt. Ltd.,D679,Lapatinib 250 mg Tablet,369Y,30-Sep-19,3 x 10,75.17,198,10678.5,"21,14,343"
+431,394,9,64,Ambikapur,Novartis Healthcare Pvt. Ltd.,SP19160,Vildagliption 50mg Tab. + Metformin 500 mg Tab,Y13MLCE0,NA,6x15,NA,29,1257.98,"36,481"
+431,394,10,65,Raipur,Plasti Surge Industries Pvt Ltd,NIDDCP01,Salt Testing Kit,821,31-Oct-22,1 kit,70.61,0,18.4688,0
+431,394,11,66,Raigarh,Protech Telelinks,D300M,Labetalol Inj.,L0422006C,30-Jun-22,20 ml Vial,76.27,1349,50.4,"67,990"
+431,394,12,67,Raipur,Pulse Pharmaceuticals Pvt Ltd,D625,Escitalopram 5mg Tablet,LXD1014D,31-Aug-16,10 x 10,79.18,88,54.88,"4,829"
+431,394,13,68,Raipur,Sandoz Private Limited,SP19541,RIBOCICLIB,SP19541,NA,NA,73.94,745,19264.0 6,"1,43,51,725"
+431,394,14,69,Ambikapur,Sanofi Pasteur India Private Limited,SP293,H1N1 Quadrivalent Vaccine,UJ381AA,28-Feb-21,Single dose PFS,29.52,243,240,"58,320"
+431,394,15,70,Rajnandgaon,Sanofi Pasteur India Private Limited,SP293,H1N1 Quadrivalent Vaccine,UJ381AA,02-Feb-21,Single dose PFS,18.58,1040,483,"5,02,320"
+431,394,16,71,Rajnandgaon,Sanofi Pasteur India Private Limited,SP293,H1N1 Quadrivalent Vaccine,UJ381AA,28-Feb-21,Single dose PFS,68.96,180,483,"86,940"
+431,394,17,72,Rajnandgaon,Sanofi Pasteur India Private Limited,SP293,H1N1 Quadrivalent Vaccine,UJ381AA,28-Feb-21,Single dose PFS,68.96,840,483,"4,05,720"
+431,394,18,73,Raigarh,Sanofi Pasteur India Private Limited,SP293,H1N1 Quadrivalent Vaccine,UJ381AA,28-Feb-21,Single dose PFS,68.96,200,483,"96,600"
+431,394,19,74,Durg,Shri Shyam Pulses,F001,Food Basket,SP10F18,30-Apr-19,1,74.41,1430,714,"10,21,020"
+431,394,20,75,Janjgir,Shri Shyam Pulses,F001,Food Basket,SP10B18,30-Apr-19,1,79.15,1042,714,"7,43,988"
+431,394,21,76,Rajnandgaon,Shri Shyam Pulses,F001,Food Basket,SP10C18,30-Apr-19,1,76.78,541,714,"3,86,274"
+431,394,22,77,Raipur,Shri Shyam Pulses,F001,Food Basket,SP018417,31-Aug-17,1,73.22,6,892.5,"5,355"
+432,395,1,S. No.,Name of Warehouse,Name Of Supplier,Item Code,Name of drugs,Batch no.,Expiry Date,SKU,Shelf Life,Expired qty at Warehouse,Unit rate ` per sku,Expiry Value (`)
+432,395,2,78,Bilaspur,Synokem Pharmaceuticals Limited,D374,Norethistrone Tab. IP,17SHJT008,30-Sep-19,10 X 10,79.70,6,95.2,571
+432,395,3,79,Durg,Troikaa Pharmaceuticals Limited,D81,Bupivacaine Hydrochloride Inj. IP,B12170,30-Nov-16,20 ml Vial,54.66,454,26.59,"12,072"
+432,395,4,80,Durg,Unicure India Ltd.,D305,Levothyroxine Sodium 50mcg Tab. IP,THAT806,31-Oct-21,10 x 10,75.91,1029,34.61,"35,614"
+432,395,5,81,Durg,Unilab Chemicals And Pharmaceuticals Pvt. Ltd.,D111,Chlorhexidine 5% Solution,F16117,30-Jun-19,100 ml Bottle,60.08,1155,35.99,"41,568"
+432,395,6,82,Raigarh,United Biotech Pvt Ltd,D190,Dopamine HCL Inj. USP,DPIK4A11,31-Oct-16,5 ml Amp,72.33,NA,7.67,0
+432,395,7,83,Raipur,United Biotech Pvt Limited,D561,Anastrozole 1mg Tablet,AETL4A2,30-Nov-16,10 x 10,66.03,299,433.44,"1,29,599"
+432,395,8,84,Raigarh,Vins Bioproducts Limited,D184,Diphtheria Antitoxin,04AD20002,31-Dec-21,Vial,76.71,284,1237.95,"3,51,578"
+432,395,9,85,Raipur,Vins Bioproducts Limited,D184,Diphtheria Antitoxin,04AD20002,31-Dec-21,Vial,76.71,135,1237.95,"1,67,123"
+432,395,10,86,Durg,Vital Healthcare Pvt Ltd,D485,Streptomycin sulphate Powder,VP14027,30-Apr-16,Vial,66.71,220,11.85,"2,607"
+432,395,11,87,Raipur,Vital Healthcare Pvt Ltd,D485,Streptomycin sulphate Powder for Inj. IP,VP14027,30-Apr-16,Vial,67.26,0,8.9355,0
+432,395,12,88,Raipur,Vital Healthcare Pvt Ltd,D476,Sodium bi carbonate 8.4% Inj. BP,V14460,30-Apr-16,10 ml,71.23,0,NA,0
+432,395,13,89,Rajnandgaon,Vital Healthcare Pvt Ltd,D485,Streptomycin sulphate Powder,VP14027,30-Apr-16,Vial,67.12,130,8.9355,"1,162"
+432,395,14,90,Durg,Wockhard Ltd.,D276,Human Insulin (Short Acting) 40IU/ml Inj. B.P. (Soluble),DR10302,28-Feb-18,10 ml Vial,72.98,56,68.25,"3,822"
+432,395,15,,Total,,,,,,,,"3,26,74,353"
+432,395,16,,Total,"3,26,74,353",,,,,,,
+432,395,17,,Replaced by the supplier,"3,49,519",,,,,,,
+432,395,18,,CGMSCL directed to replace the drugs valuing `,"1,71,22,947",,,,,,,
+432,395,19,,Balance value of drugs (` ),"1,52,01,887",,,,,,,

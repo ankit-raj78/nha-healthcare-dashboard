@@ -1,0 +1,22 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8
+262,222,1,Sl. No.,Item,PRM MCH (100 admissions),MKCG MCH (250 admissions)
+262,222,2,Sl. No.,Item,No. of items required,No. of items available,Shortage,No. of items required,No. of items available,Shortage
+262,222,3,1,Ventilators,3,2,1,4,4,0
+262,222,4,2,ECG machines,3,1,2,4,4,0
+262,222,5,3,Nebulizers,3,1,2,4,4,0
+262,222,6,4,Fully equipped disaster trolleys (emergency trolleys).,3,2,1,4,1,3
+262,222,7,5,Emergency X-ray (Fixed 300/500mA),1,0,1,1,1,0
+262,222,8,6,Emergency X-ray Mobile100mA,1,1,0,1,1,0
+262,222,9,7,Sonography machines in the casualty,1,0,1,2,0,2
+262,222,10,8,Pedestal lights,2,0,2,2,0,2
+262,222,11,9,Electro-surgical cautery unit,2,2,0,2,1,1
+262,222,12,10,Assorted surgical instrument sets,5,2,3,5,5,0
+262,222,13,11,Pocket masks with oxygen port,1,1,0,1,0,1
+262,222,14,12,"Oropharyngeal airways, sizes 2, 3 and 4",1,1,0,1,0,1
+262,222,15,13,"Nasopharyngeal airways, sizes 6 and 7",1,0,1,1,1,0
+262,222,16,14,Portable suction equipment,1,0,1,4,4,0
+262,222,17,15,"Laryngeal mask airways (sizes 4 and 5), or Pro Seal LMAs (sizes 4 and 5)",1,0,1,1,1,0
+262,222,18,16,Seldinger central venous catheter kits,1,0,1,1,1,0
+262,222,19,17,Arterial blood gas syringes,1,1,0,1,0,1
+262,222,20,18,Tourniquets,1,1,0,1,0,1
+262,222,21,,Total shortage,32,15,17,40,28,12

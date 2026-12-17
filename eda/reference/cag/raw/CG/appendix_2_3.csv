@@ -1,0 +1,834 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13,c14,c15,c16
+372,335,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+372,335,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+372,335,3,1,Sukma,Chindgarh,Puspal,1,1,0,0,2,2,0,0,4,1,3,75
+372,335,4,2,Sukma,Chindgarh,Tongpal,1,1,0,0,3,2,1,33,5,2,3,60
+372,335,5,3,Sukma,Chindgarh,Sautnar,1,0,1,100,3,2,1,33,4,1,3,75
+372,335,6,4,Sukma,Chindgarh,Kukanar,1,0,1,100,2,2,0,0,4,3,1,25
+372,335,7,5,Sukma,Chindgarh,Idjepal,1,0,1,100,3,2,1,33,4,1,3,75
+372,335,8,6,Sukma,Chindgarh,Gorli,1,0,1,100,3,2,1,33,4,1,3,75
+372,335,9,7,Sukma,Konta,Chintagupha,1,1,0,0,3,3,0,0,4,0,4,100
+372,335,10,8,Sukma,Konta,Chintalnar,1,0,1,100,3,3,0,0,3,1,2,67
+372,335,11,9,Sukma,Konta,Jagargunda,1,0,1,100,3,2,1,33,4,1,3,75
+372,335,12,10,Sukma,Konta,Golapalli,1,0,1,100,3,2,1,33,4,1,3,75
+372,335,13,11,Sukma,Konta,Kistaram,1,0,1,100,3,2,1,33,3,0,3,100
+372,335,14,12,Sukma,Konta,Gogunda,1,0,1,100,3,3,0,0,3,0,3,100
+372,335,15,13,Sukma,Sukma,Kerlapal,1,1,0,0,3,3,0,0,4,0,4,100
+372,335,16,14,Sukma,Sukma,Gadiras,1,0,1,100,3,1,2,67,4,0,4,100
+372,335,17,15,Sukma,Sukma,Burdi,1,0,1,100,3,1,2,67,4,1,3,75
+372,335,18,16,Kondagaon,Makdi,Anatpur,1,1,0,0,3,0,3,100,4,3,1,25
+372,335,19,17,Kondagaon,Makdi,Radhana,1,1,0,0,3,2,1,33,4,3,1,25
+372,335,20,18,Kondagaon,Makdi,Shampur,1,1,0,0,2,2,0,0,4,3,1,25
+372,335,21,19,Kondagaon,Makdi,Lubha,1,1,0,0,2,2,0,0,4,3,1,25
+372,335,22,20,Kondagaon,Makdi,Adenga,1,2,-1,-100,3,3,0,0,5,3,2,40
+372,335,23,21,Kondagaon,Makdi,Badedongar,1,1,0,0,4,4,0,0,3,3,0,0
+372,335,24,22,Kondagaon,Makdi,Badekanera,1,0,1,100,4,1,3,75,3,3,0,0
+372,335,25,23,Kondagaon,Makdi,Badbattar,0,0,0,0,3,0,3,100,1,0,1,100
+372,335,26,24,Kondagaon,Makdi,Baderajpur,0,0,0,0,2,0,2,100,2,0,2,100
+372,335,27,25,Kondagaon,Makdi,Salna,1,1,0,0,3,2,1,33,5,3,2,40
+373,336,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+373,336,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+373,336,3,26,District,Name of block,Banskot,1,0,1,100,3,2,1,33,5,1,4,80
+373,336,4,27,District,Name of block,Bahigaon,1,0,1,100,3,3,0,0,5,3,2,40
+373,336,5,28,District,Name of block,Bamhni,0,0,0,0,0,0,0,0,0,0,0,0
+373,336,6,29,District,Name of block,Bayanar,1,0,1,100,3,0,3,100,2,0,2,100
+373,336,7,30,District,Name of block,Bunagaon,1,1,0,0,3,3,0,0,5,3,2,40
+373,336,8,31,District,Name of block,Chipawand,0,1,-1,0,0,2,-2,0,0,1,-1,0
+373,336,9,32,District,Name of block,Dahikonga,1,1,0,0,3,3,0,0,3,2,1,33
+373,336,10,33,District,Name of block,Eragaon,1,0,1,100,3,3,0,0,5,3,2,40
+373,336,11,34,District,Name of block,Kondagaon,1,0,1,100,3,1,2,67,5,3,2,40
+373,336,12,35,District,Name of block,Kongud,1,1,0,0,3,3,0,0,4,4,0,0
+373,336,13,36,District,Name of block,Lanjoda,1,1,0,0,3,3,0,0,4,3,1,25
+373,336,14,37,District,Name of block,Sonabal,0,0,0,0,2,2,0,0,1,1,0,0
+373,336,15,38,Raipur,,Bhansoj,1,0,1,100,1,1,0,0,4,3,1,25
+373,336,16,39,Raipur,,Chandkhuri,2,2,0,0,2,2,0,0,4,4,0,0
+373,336,17,40,Raipur,,Farfaud,1,1,0,0,1,1,0,0,3,3,0,0
+373,336,18,41,Raipur,,Kurud Kutela,1,1,0,0,2,2,0,0,2,2,0,0
+373,336,19,42,Raipur,,Mandir Hasaud,1,1,0,0,2,3,-1,-50,5,5,0,0
+373,336,20,43,Raipur,,Reewa,1,1,0,0,3,3,0,0,3,3,0,0
+373,336,21,44,Raipur,,Bangoli,1,1,0,0,3,3,0,0,4,3,1,25
+373,336,22,45,Raipur,,Champaran,1,1,0,0,2,2,0,0,5,5,0,0
+373,336,23,46,Raipur,,Dondekala,1,1,0,0,4,4,0,0,2,2,0,0
+373,336,24,47,Raipur,,Khairkhut,1,1,0,0,2,0,2,100,5,1,4,80
+373,336,25,48,Raipur,,Khilora,1,0,1,100,1,1,0,0,4,4,0,0
+373,336,26,49,Raipur,,Khorpa,1,1,0,0,3,3,0,0,3,3,0,0
+373,336,27,50,Raipur,,Mandhar,1,1,0,0,2,2,0,0,7,7,0,0
+373,336,28,51,Raipur,,Manikchouri,1,0,1,100,1,1,0,0,3,4,-1,-33
+373,336,29,52,Raipur,,Parsada,1,0,1,100,1,0,1,100,4,3,1,25
+373,336,30,53,Raipur,,Silyari,1,1,0,0,2,2,0,0,5,5,0,0
+373,336,31,54,Raipur,,Torla,1,1,0,0,1,1,0,0,5,4,1,20
+374,337,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+374,337,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+374,337,3,55,District,Name of block,Uparwara,1,1,0,0,3,3,0,0,4,4,0,0
+374,337,4,56,Balod,D. Lohara,Arajpuri,1,2,-1,-100,2,2,0,0,2,2,0,0
+374,337,5,57,Balod,D. Lohara,Bhanwarmara,1,0,1,100,1,1,0,0,2,2,0,0
+374,337,6,58,Balod,D. Lohara,Dubchera,1,1,0,0,2,2,0,0,3,1,2,67
+374,337,7,59,Balod,D. Lohara,Mangchuwa,1,1,0,0,3,1,2,67,3,1,2,67
+374,337,8,60,Balod,D. Lohara,Sanjari,1,0,1,100,4,4,0,0,3,3,0,0
+374,337,9,61,Balod,D. Lohara,Nahanda,1,1,0,0,3,3,0,0,3,3,0,0
+374,337,10,62,Balod,D. Lohara,Pinkapar,1,1,0,0,2,2,0,0,2,1,1,50
+374,337,11,63,Balod,D. Lohara,Suregaon,1,1,0,0,4,4,0,0,3,3,0,0
+374,337,12,64,Balod,Gurur,Armaraikala,1,1,0,0,1,1,0,0,2,2,0,0
+374,337,13,65,Balod,Gurur,Bodra,1,0,1,100,1,1,0,0,2,1,1,50
+374,337,14,66,Balod,Gurur,Palari,1,1,0,0,1,1,0,0,3,3,0,0
+374,337,15,67,Balod,Gurur,Purur,1,1,0,0,2,2,0,0,3,2,1,33
+374,337,16,68,Balod,Balod,J. Sankara,1,0,1,100,3,3,0,0,5,1,4,80
+374,337,17,69,Balod,Balod,Latabod,1,0,1,100,3,4,-1,-33,4,3,1,25
+374,337,18,70,Balod,Gunderdehi,Belaudi,1,0,1,100,3,1,2,67,1,0,1,100
+374,337,19,71,Balod,Gunderdehi,Gureda,1,0,1,100,1,0,1,100,5,3,2,40
+374,337,20,72,Balod,Gunderdehi,Kalangpur,1,1,0,0,4,4,0,0,3,3,0,0
+374,337,21,73,Balod,Gunderdehi,Khursuni,0,0,0,0,2,2,0,0,2,1,1,50
+374,337,22,74,Balod,Gunderdehi,Mahud B 1,1,0,1,100,3,2,1,33,3,2,1,33
+374,337,23,75,Balod,Gunderdehi,Ranchirai,1,0,1,100,3,3,0,0,3,2,1,33
+374,337,24,76,Balod,Gunderdehi,Sankari,1,1,0,0,2,2,0,0,1,1,0,0
+374,337,25,77,Balod,Gunderdehi,Sirsida,1,0,1,100,3,1,2,67,4,2,2,50
+374,337,26,78,Balod,Gunderdehi,Amadula,1,1,0,0,2,1,1,50,4,4,0,0
+374,337,27,79,Balod,Gunderdehi,Chikhalkasa,1,2,-1,-100,2,2,0,0,6,4,2,33
+374,337,28,80,Balod,Gunderdehi,Ghotiya,1,0,1,100,2,2,0,0,4,3,1,25
+374,337,29,81,Balod,Gunderdehi,Karhibhadar,1,0,1,100,3,3,0,0,4,0,4,100
+374,337,30,82,Balod,Gunderdehi,Piperchedi,1,1,0,0,4,2,2,50,5,2,3,60
+374,337,31,83,Balod,Gunderdehi,Kurdi,1,0,1,100,3,2,1,33,5,4,1,20
+375,338,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+375,338,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+375,338,3,84,District,Name of block,Bhardakala,1,1,0,0,2,1,1,50,4,2,2,50
+375,338,4,85,District,Name of block,Surdonger,1,1,0,0,1,1,0,0,4,4,0,0
+375,338,5,86,Bilaspur,Bilha,Chakarbhata,1,1,0,0,2,2,0,0,4,6,-2,-50
+375,338,6,87,Bilaspur,Bilha,Kadar,1,2,-1,-100,2,2,0,0,2,4,-2,-100
+375,338,7,88,Bilaspur,Bilha,Lingiyadih,1,1,0,0,2,2,0,0,3,4,-1,-33
+375,338,8,89,Bilaspur,Bilha,Deorikhurd,1,1,0,0,3,3,0,0,3,5,-2,-67
+375,338,9,90,Bilaspur,Bilha,Lekhram,1,0,1,100,3,3,0,0,3,3,0,0
+375,338,10,91,Bilaspur,Bilha,Sirgitti,1,1,0,0,2,3,-1,-50,2,3,-1,-50
+375,338,11,92,Bilaspur,Bilha,Beltara,1,0,1,100,3,3,0,0,3,3,0,0
+375,338,12,93,Bilaspur,Bilha,Dagori,1,1,0,0,3,2,1,33,3,3,0,0
+375,338,13,94,Bilaspur,Bilha,Hardikala,1,1,0,0,2,2,0,0,4,5,-1,-25
+375,338,14,95,Bilaspur,Bilha,Bartori,1,0,1,100,3,3,0,0,2,2,0,0
+375,338,15,96,Bilaspur,Bilha,Bodsara,1,1,0,0,2,1,1,50,3,2,1,33
+375,338,16,97,Bilaspur,Kota,Amagaon,1,0,1,100,3,2,1,33,4,1,3,75
+375,338,17,98,Bilaspur,Kota,Belgahna,1,0,1,100,3,2,1,33,4,3,1,25
+375,338,18,99,Bilaspur,Kota,Chapora,1,0,1,100,3,1,2,67,4,4,0,0
+375,338,19,100,Bilaspur,Kota,Kargikala,1,1,0,0,3,2,1,33,4,4,0,0
+375,338,20,101,Bilaspur,Kota,Kenda,1,1,0,0,3,2,1,33,4,2,2,50
+375,338,21,102,Bilaspur,Kota,Nawgaon Salka,1,0,1,100,3,3,0,0,4,3,1,25
+375,338,22,103,Bilaspur,Kota,Pondi,1,0,1,100,3,2,1,33,4,4,0,0
+375,338,23,104,Bilaspur,Kota,Shivtarai,1,1,0,0,3,1,2,67,4,3,1,25
+375,338,24,105,Bilaspur,Kota,Tenganmada,1,0,1,100,3,3,0,0,3,3,0,0
+375,338,25,106,Bilaspur,Masturi,Sepat,1,1,0,0,3,4,-1,-33,4,3,1,25
+375,338,26,107,Bilaspur,Masturi,Pachpedi,1,1,0,0,3,3,0,0,4,2,2,50
+375,338,27,108,Bilaspur,Masturi,Darrighat,1,3,-2,-200,3,3,0,0,2,3,-1,-50
+375,338,28,109,Bilaspur,Masturi,Jairamnagar,1,1,0,0,2,1,1,50,3,2,1,33
+375,338,29,110,Bilaspur,Masturi,Okhar,1,1,0,0,2,2,0,0,4,4,0,0
+375,338,30,111,Bilaspur,Masturi,Malhar,1,1,0,0,2,1,1,50,3,3,0,0
+375,338,31,112,Bilaspur,Masturi,Luthra,1,1,0,0,3,1,2,67,3,3,0,0
+376,339,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+376,339,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+376,339,3,113,District,Takhatpur,Sagar,1,1,0,0,3,1,2,67,5,3,2,40
+376,339,4,114,District,Takhatpur,Monch,1,0,1,100,3,1,2,67,4,4,0,0
+376,339,5,115,District,Takhatpur,Amsena,1,1,0,0,3,3,0,0,5,3,2,40
+376,339,6,116,District,Takhatpur,Daija (B),1,0,1,100,2,1,1,50,4,4,0,0
+376,339,7,117,District,Takhatpur,Belpan (B),1,1,0,0,2,1,1,50,3,4,-1,-33
+376,339,8,118,District,Takhatpur,Ganiyari (B),1,0,1,100,3,3,0,0,4,4,0,0
+376,339,9,119,District,Takhatpur,Pali (B),1,1,0,0,2,1,1,50,4,3,1,25
+376,339,10,120,District,Takhatpur,Jarondha (B),1,0,1,100,2,2,0,0,4,4,0,0
+376,339,11,121,District,Takhatpur,Junapara (B),1,0,1,100,2,1,1,50,3,2,1,33
+376,339,12,122,District,Takhatpur,Jondhara,1,0,1,100,2,1,1,50,3,2,1,33
+376,339,13,123,District,Takhatpur,Khondhara,1,1,0,0,3,2,1,33,2,1,1,50
+376,339,14,124,District,Takhatpur,Kukurdikala,1,1,0,0,3,1,2,67,4,1,3,75
+376,339,15,125,District,Takhatpur,Loharsi,1,1,0,0,2,1,1,50,4,2,2,50
+376,339,16,126,District,Takhatpur,Nawagaon,1,1,0,0,3,2,1,33,2,2,0,0
+376,339,17,127,Janjgir-Champa,Baloda,Pahariya,1,1,0,0,3,2,1,33,4,2,2,50
+376,339,18,128,Janjgir-Champa,Baloda,Gatwa,1,1,0,0,3,3,0,0,5,3,2,40
+376,339,19,129,Janjgir-Champa,Baloda,Pantora,1,1,0,0,4,2,2,50,6,1,5,83
+376,339,20,130,Janjgir-Champa,Baloda,Jarve B,1,0,1,100,4,2,2,50,6,2,4,67
+376,339,21,131,Janjgir-Champa,Bamhindih,Choriya,1,0,1,100,3,0,3,100,5,1,4,80
+376,339,22,132,Janjgir-Champa,Bamhindih,Birra,1,1,0,0,3,3,0,0,4,1,3,75
+376,339,23,133,Janjgir-Champa,Bamhindih,Darang,1,1,0,0,3,2,1,33,4,0,4,100
+376,339,24,134,Janjgir-Champa,Bamhindih,Saragaon,1,1,0,0,3,2,1,33,4,1,3,75
+376,339,25,135,Janjgir-Champa,Bamhindih,Sonthi,1,1,0,0,3,2,1,33,4,1,3,75
+376,339,26,136,Janjgir-Champa,Sakti,Barpalikala,1,0,1,100,1,1,0,0,5,2,3,60
+376,339,27,137,Janjgir-Champa,Sakti,Devari,1,1,0,0,3,1,2,67,5,3,2,40
+376,339,28,138,Janjgir-Champa,Sakti,Jarve,1,1,0,0,1,0,1,100,5,3,2,40
+376,339,29,139,Janjgir-Champa,Sakti,Kurda,1,0,1,100,2,1,1,50,3,3,0,0
+376,339,30,140,Janjgir-Champa,Sakti,Lavasra,1,1,0,0,3,2,1,33,5,1,4,80
+377,340,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+377,340,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+377,340,3,141,District,Name of block,Masaniyakala,1,1,0,0,3,1,2,67,4,4,0,0
+377,340,4,142,District,Name of block,Portha,2,2,0,0,3,3,0,0,5,2,3,60
+377,340,5,143,District,Dabhra,Kotmi,1,0,1,100,3,1,2,67,5,2,3,60
+377,340,6,144,District,Dabhra,Chandrapur,1,1,0,0,3,1,2,67,4,1,3,75
+377,340,7,145,District,Dabhra,Dewarghata,1,1,0,0,2,2,0,0,3,3,0,0
+377,340,8,146,District,Dabhra,Tundri,1,0,1,100,3,3,0,0,3,3,0,0
+377,340,9,147,District,Dabhra,Saposs,1,1,0,0,3,1,2,67,4,1,3,75
+377,340,10,148,District,Jaijaipur,Bhothiya,1,0,1,100,3,1,2,67,5,2,3,60
+377,340,11,149,District,Jaijaipur,Thathari,1,1,0,0,3,3,0,0,3,1,2,67
+377,340,12,150,District,Jaijaipur,Hasaud,1,1,0,0,3,3,0,0,2,2,0,0
+377,340,13,151,District,Jaijaipur,Raipura,1,0,1,100,3,1,2,67,5,2,3,60
+377,340,14,152,District,Malkharoda,Adbhar,1,1,0,0,3,2,1,33,6,4,2,33
+377,340,15,153,District,Malkharoda,Faguram,1,0,1,100,1,1,0,0,2,1,1,50
+377,340,16,154,District,Malkharoda,Ghoghari,1,0,1,100,3,2,1,33,5,2,3,60
+377,340,17,155,District,Malkharoda,Pirda,1,1,0,0,3,2,1,33,5,1,4,80
+377,340,18,156,District,,Singhara,1,0,1,100,3,1,2,67,5,1,4,80
+377,340,19,157,District,Nawagarh,Amora,1,1,0,0,1,1,0,0,5,3,2,40
+377,340,20,158,District,Nawagarh,Dhurkot,1,0,1,100,1,1,0,0,5,3,2,40
+377,340,21,159,District,Nawagarh,Naila,1,1,0,0,1,2,-1,-100,5,2,3,60
+377,340,22,160,District,Nawagarh,Salkhan,1,1,0,0,2,2,0,0,5,3,2,40
+377,340,23,161,District,Nawagarh,Sarkhon,1,1,0,0,1,1,0,0,5,3,2,40
+377,340,24,162,District,Nawagarh,Seoni,1,0,1,100,1,1,0,0,5,2,3,60
+377,340,25,163,District,Pamgarh,Bargaon,1,0,1,100,0,0,0,0,2,2,0,0
+377,340,26,164,District,Pamgarh,Bhaiso,1,1,0,0,1,3,-2,-200,2,2,0,0
+377,340,27,165,District,Pamgarh,Mulmula,1,1,0,0,3,2,1,33,3,2,1,33
+377,340,28,166,District,Pamgarh,Rahaud,1,1,0,0,3,4,-1,-33,2,2,0,0
+377,340,29,167,District,Akaltara,Pondi dalha,1,1,0,0,3,3,0,0,5,2,3,60
+378,341,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+378,341,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+378,341,3,168,District,Name of block,Kapan,1,1,0,0,3,3,0,0,5,2,3,60
+378,341,4,169,District,Name of block,Nariyara,1,1,0,0,5,5,0,0,5,2,3,60
+378,341,5,170,District,Name of block,Tilai,1,1,0,0,3,3,0,0,5,2,3,60
+378,341,6,171,District,Name of block,Kotmisonar,1,1,0,0,3,3,0,0,5,2,3,60
+378,341,7,172,District,Name of block,Sheorinarayan,1,1,0,0,3,2,1,33,5,1,4,80
+378,341,8,173,District,Name of block,Baradwar,1,0,1,100,0,1,-1,0,1,1,0,0
+378,341,9,174,District,Name of block,Janjgir,2,0,2,100,5,3,2,40,4,3,1,25
+378,341,10,175,Ambikapur,Udaipur,Kedma,1,1,0,0,3,3,0,0,5,5,0,0
+378,341,11,176,Ambikapur,Udaipur,Salka,1,0,1,100,3,3,0,0,5,5,0,0
+378,341,12,177,Ambikapur,Udaipur,Khamhariya,1,0,1,100,3,3,0,0,5,5,0,0
+378,341,13,178,Ambikapur,Batouli.,Bataikela,1,0,1,100,1,2,-1,-100,5,5,0,0
+378,341,14,179,Ambikapur,Batouli.,Ghutrapara,1,0,1,100,1,2,-1,-100,5,5,0,0
+378,341,15,180,Ambikapur,Mainpat,KPUR,1,3,-2,-200,2,11,-9,-450,5,5,0,0
+378,341,16,181,Ambikapur,Mainpat,Bandana,1,1,0,0,2,2,0,0,5,6,-1,-20
+378,341,17,182,Ambikapur,Mainpat,Jagja,1,1,0,0,3,0,3,100,5,0,5,100
+378,341,18,183,Ambikapur,Mainpat,Rajapur,1,1,0,0,4,1,3,75,5,1,4,80
+378,341,19,184,Ambikapur,Lakhanpur,Gumgara,1,1,0,0,3,3,0,0,5,5,0,0
+378,341,20,185,Ambikapur,Lakhanpur,Kunni,1,1,0,0,3,3,0,0,5,5,0,0
+378,341,21,186,Ambikapur,Lakhanpur,Lahpatra,1,1,0,0,3,3,0,0,5,5,0,0
+378,341,22,187,Ambikapur,Sitapur,Dhodhagaon,1,1,0,0,3,6,-3,-100,5,10,-5,-100
+378,341,23,188,Ambikapur,Darima,Barkela,1,1,0,0,3,3,0,0,4,4,0,0
+378,341,24,189,Ambikapur,Darima,Bhafouli,1,1,0,0,3,4,-1,-33,4,4,0,0
+378,341,25,190,Ambikapur,Darima,Fundurdihari,1,1,0,0,3,4,-1,-33,4,6,-2,-50
+378,341,26,191,Ambikapur,Darima,Nawanagar,1,1,0,0,3,3,0,0,4,3,1,25
+378,341,27,192,Ambikapur,Darima,Sukhari,1,1,0,0,3,3,0,0,4,4,0,0
+378,341,28,193,Ambikapur,Lundra,Lundra,1,1,0,0,1,1,0,0,3,1,2,67
+378,341,29,194,Ambikapur,Lundra,Raghunathpur,1,1,0,0,3,3,0,0,3,3,0,0
+378,341,30,195,Ambikapur,Lundra,Bargidih,1,1,0,0,1,2,-1,-100,3,1,2,67
+379,342,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+379,342,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+379,342,3,196,District,Name of block,Udari,1,1,0,0,1,1,0,0,3,3,0,0
+379,342,4,197,District,Name of block,Patora,1,0,1,100,1,1,0,0,3,2,1,33
+379,342,5,198,District,Name of block,Dumardih,1,1,0,0,3,1,2,67,3,1,2,67
+379,342,6,199,District,Name of block,Guturma,1,1,0,0,3,3,0,0,3,3,0,0
+379,342,7,200,District,Name of block,Pratapgarh,1,1,0,0,2,2,0,0,4,4,0,0
+379,342,8,201,Balrampur,Name of block,Maharajganjg,1,1,0,0,1,1,0,0,3,3,0,0
+379,342,9,202,Balrampur,Name of block,Pasta,1,1,0,0,2,2,0,0,3,3,0,0
+379,342,10,203,Balrampur,Name of block,Ranhat,1,1,0,0,2,2,0,0,3,2,1,33
+379,342,11,204,Balrampur,Name of block,Dumarkhola,1,1,0,0,2,2,0,0,3,2,1,33
+379,342,12,205,Balrampur,Kusmi,Jawaharnagar,1,0,1,100,3,0,3,100,5,5,0,0
+379,342,13,206,Balrampur,Kusmi,Samri,1,1,0,0,3,1,2,67,5,3,2,40
+379,342,14,207,Balrampur,Kusmi,Bhulsikala,1,0,1,100,3,2,1,33,5,4,1,20
+379,342,15,208,Balrampur,Kusmi,Chando,1,1,0,0,3,1,2,67,5,4,1,20
+379,342,16,209,Balrampur,Kusmi,Sabag,1,0,1,100,3,2,1,33,5,4,1,20
+379,342,17,210,Balrampur,Rajpur,Aara,1,1,0,0,1,1,0,0,4,4,0,0
+379,342,18,211,Balrampur,Rajpur,Bario,1,1,0,0,2,2,0,0,4,4,0,0
+379,342,19,212,Balrampur,Rajpur,Gopalpur,1,2,-1,-100,2,2,0,0,4,4,0,0
+379,342,20,213,Balrampur,Rajpur,Rewatpur,1,0,1,100,2,2,0,0,4,4,0,0
+379,342,21,214,Balrampur,Ramanujganj,Sanawal,1,1,0,0,3,1,2,67,5,4,1,20
+379,342,22,215,Balrampur,Ramanujganj,Dindol,1,0,1,100,3,3,0,0,5,3,2,40
+379,342,23,216,Balrampur,Ramanujganj,Jamwantpur,1,0,1,100,2,2,0,0,4,4,0,0
+379,342,24,217,Balrampur,Ramanujganj,Ramchandrapur,1,0,1,100,4,2,2,50,5,1,4,80
+379,342,25,218,Balrampur,Shankargarh,Manoharpur,1,0,1,100,4,2,2,50,4,2,2,50
+379,342,26,219,Balrampur,Shankargarh,Bharatpur,1,1,0,0,4,0,4,100,5,3,2,40
+379,342,27,220,Balrampur,Shankargarh,Dipadih,1,0,1,100,3,3,0,0,4,3,1,25
+379,342,28,221,Balrampur,Wadrafnagar,Pandari,1,0,1,100,4,1,3,75,5,4,1,20
+379,342,29,222,Balrampur,Wadrafnagar,Chalgali,1,0,1,100,4,1,3,75,5,2,3,60
+379,342,30,223,Balrampur,Wadrafnagar,Badkagaon,1,0,1,100,1,1,0,0,5,4,1,20
+379,342,31,224,Balrampur,Wadrafnagar,Balangi,1,1,0,0,4,0,4,100,5,3,2,40
+380,343,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+380,343,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+380,343,3,225,District,Name of block,Murkol,1,1,0,0,1,1,0,0,5,5,0,0
+380,343,4,226,District,Name of block,Sulsuli,1,0,1,100,4,1,3,75,5,3,2,40
+380,343,5,227,District,Name of block,Bartikala,1,0,1,100,4,1,3,75,5,3,2,40
+380,343,6,228,District,Name of block,Bagra,0,0,0,0,0,0,0,0,0,0,0,0
+380,343,7,229,District,Name of block,Madguri,0,0,0,0,0,0,0,0,0,0,0,0
+380,343,8,230,Raigarh,Baramkela,Bonda,1,0,1,100,3,2,1,33,5,2,3,60
+380,343,9,231,Raigarh,Baramkela,Dongaripali,1,0,1,100,3,0,3,100,5,4,1,20
+380,343,10,232,Raigarh,Baramkela,Lendhra,1,1,0,0,3,3,0,0,5,5,0,0
+380,343,11,233,Raigarh,Baramkela,Saria,1,0,1,100,3,2,1,33,5,3,2,40
+380,343,12,234,Raigarh,Dharamjaigarh,Baysi,1,1,0,0,2,2,0,0,4,2,2,50
+380,343,13,235,Raigarh,Dharamjaigarh,Chalha,1,1,0,0,2,2,0,0,5,2,3,60
+380,343,14,236,Raigarh,Dharamjaigarh,Chhal,1,1,0,0,2,2,0,0,4,3,1,25
+380,343,15,237,Raigarh,Dharamjaigarh,Hati,1,1,0,0,2,1,1,50,4,4,0,0
+380,343,16,238,Raigarh,Dharamjaigarh,Kumarta,1,1,0,0,2,2,0,0,4,3,1,25
+380,343,17,239,Raigarh,Dharamjaigarh,Sisringa,1,0,1,100,2,2,0,0,4,3,1,25
+380,343,18,240,Raigarh,Dharamjaigarh,Ganpatpur,1,1,0,0,1,1,0,0,3,2,1,33
+380,343,19,241,Raigarh,Dharamjaigarh,Khamhar,1,1,0,0,2,1,1,50,4,3,1,25
+380,343,20,242,Raigarh,Gharghoda,Kaya,1,1,0,0,3,2,1,33,5,1,4,80
+380,343,21,243,Raigarh,Gharghoda,Kudumkela,1,0,1,100,3,1,2,67,5,1,4,80
+380,343,22,244,Raigarh,Gharghoda,Bahirkela,1,1,0,0,1,1,0,0,3,2,1,33
+380,343,23,245,Raigarh,Gharghoda,Nawapara Tenda,1,1,0,0,2,1,1,50,5,4,1,20
+380,343,24,246,Raigarh,Kharsia,Barra,1,1,0,0,1,2,-1,-100,5,4,1,20
+380,343,25,247,Raigarh,Kharsia,Jobi,1,1,0,0,4,2,2,50,5,2,3,60
+380,343,26,248,Raigarh,Kharsia,Gorpar,1,1,0,0,3,1,2,67,5,3,2,40
+380,343,27,249,Raigarh,Kharsia,Sarwani,1,0,1,100,2,2,0,0,5,1,4,80
+380,343,28,250,Raigarh,Kharsia,Turekala,1,0,1,100,1,1,0,0,3,2,1,33
+380,343,29,251,Raigarh,Kharsia,Sondka,1,1,0,0,3,3,0,0,4,2,2,50
+380,343,30,252,Raigarh,Kharsia,Binjkot,0,0,0,0,1,1,0,0,1,1,0,0
+381,344,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+381,344,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+381,344,3,253,District,Lailunga,Lamdand,1,0,1,100,1,1,0,0,3,1,2,67
+381,344,4,254,District,Lailunga,Mukdega,1,0,1,100,1,2,-1,-100,3,2,1,33
+381,344,5,255,District,Lailunga,Rajpur,1,0,1,100,1,0,1,100,3,4,-1,-33
+381,344,6,256,District,Lailunga,Laripani,1,0,1,100,1,0,1,100,4,1,3,75
+381,344,7,257,District,Loing,Banora,1,1,0,0,3,2,1,33,5,3,2,40
+381,344,8,258,District,Loing,Bhagora,1,1,0,0,3,1,2,67,5,6,-1,-20
+381,344,9,259,District,Loing,Jamgaon,1,0,1,100,3,1,2,67,5,3,2,40
+381,344,10,260,District,Loing,Sambalpuri,1,1,0,0,3,1,2,67,5,5,0,0
+381,344,11,261,District,Loing,Bangursia,1,0,1,100,3,2,1,33,5,5,0,0
+381,344,12,262,District,Loing,Kondtarai,1,1,0,0,3,1,2,67,5,3,2,40
+381,344,13,263,District,Loing,Kirodimalnagar,1,1,0,0,3,2,1,33,5,5,0,0
+381,344,14,264,District,Loing,Dumarpali,1,1,0,0,3,2,1,33,5,5,0,0
+381,344,15,265,District,Loing,Nandeli,1,0,1,100,3,3,0,0,5,5,0,0
+381,344,16,266,District,Loing,Naurangpur,1,1,0,0,3,2,1,33,5,2,3,60
+381,344,17,267,District,Pussore,Binjkot,1,0,1,100,3,1,2,67,5,4,1,20
+381,344,18,268,District,Pussore,Jatari,1,1,0,0,4,2,2,50,5,2,3,60
+381,344,19,269,District,Pussore,Putkapuri,0,0,0,0,3,3,0,0,4,4,0,0
+381,344,20,270,District,Pussore,Kondatarai,1,1,0,0,3,3,0,0,5,2,3,60
+381,344,21,271,District,Pussore,Chhapora,1,0,1,100,3,2,1,33,5,4,1,20
+381,344,22,272,District,Pussore,Midmida,1,0,1,100,2,2,0,0,6,4,2,33
+381,344,23,273,District,Pussore,Badebhandar,2,0,2,100,3,2,1,33,5,5,0,0
+381,344,24,274,District,Sarangarh,Godam,1,1,0,0,3,2,1,33,5,3,2,40
+381,344,25,275,District,Sarangarh,Bhedwan,1,0,1,100,3,1,2,67,5,4,1,20
+381,344,26,276,District,Sarangarh,Kanakbira,1,0,1,100,2,2,0,0,5,3,2,40
+381,344,27,277,District,Sarangarh,Kosir,1,1,0,0,3,2,1,33,5,4,1,20
+381,344,28,278,District,Sarangarh,Hirri,1,0,1,100,2,2,0,0,4,1,3,75
+381,344,29,279,District,Tamnar,Libra,1,0,1,100,3,2,1,33,5,3,2,40
+381,344,30,280,District,Tamnar,Saraipali,1,0,1,100,3,2,1,33,5,2,3,60
+382,345,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+382,345,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+382,345,3,281,District,Name of block,Urba,1,0,1,100,3,0,3,100,5,1,4,80
+382,345,4,282,Mungeli,Lormi,Ramhepur,1,2,-1,-100,3,1,2,67,5,1,4,80
+382,345,5,283,Mungeli,Lormi,Dewarhat,1,1,0,0,3,1,2,67,5,1,4,80
+382,345,6,284,Mungeli,Lormi,Chandeli,1,1,0,0,3,2,1,33,5,2,3,60
+382,345,7,285,Mungeli,Lormi,Khudiya,1,0,1,100,3,1,2,67,5,1,4,80
+382,345,8,286,Mungeli,Lormi,Salheghori,1,0,1,100,3,2,1,33,5,2,3,60
+382,345,9,287,Mungeli,Lormi,Semarsal,1,1,0,0,3,1,2,67,5,2,3,60
+382,345,10,288,Mungeli,Lormi,Lalpur,1,1,0,0,3,0,3,100,5,1,4,80
+382,345,11,289,Mungeli,Lormi,Khaprikala,1,0,1,100,3,1,2,67,5,1,4,80
+382,345,12,290,Mungeli,Lormi,Khairwarkhurd,1,1,0,0,3,1,2,67,5,1,4,80
+382,345,13,291,Mungeli,Lormi,Barampur,1,1,0,0,3,2,1,33,5,0,5,100
+382,345,14,292,Mungeli,Mungeli,Jarhagaon,1,0,1,100,2,2,0,0,3,3,0,0
+382,345,15,293,Mungeli,Mungeli,Dashrangpur,0,1,-1,0,2,2,0,0,3,3,0,0
+382,345,16,294,Mungeli,Mungeli,Barela,1,1,0,0,2,1,1,50,3,3,0,0
+382,345,17,295,Mungeli,Mungeli,Padampur,1,1,0,0,1,1,0,0,3,2,1,33
+382,345,18,296,Mungeli,Mungeli,Khamhariya,1,1,0,0,2,1,1,50,3,3,0,0
+382,345,19,297,Mungeli,Mungeli,Palchua,1,1,0,0,2,2,0,0,3,2,1,33
+382,345,20,298,Mungeli,Mungeli,Nawagaon Chinu,1,1,0,0,1,1,0,0,3,1,2,67
+382,345,21,299,Mungeli,Mungeli,Ghorpura,1,1,0,0,3,3,0,0,2,1,1,50
+382,345,22,300,Mungeli,Mungeli,Pandarbhata,1,1,0,0,2,2,0,0,3,1,2,67
+382,345,23,301,Mungeli,Mungeli,Setganga,1,1,0,0,2,2,0,0,3,3,0,0
+382,345,24,302,Mungeli,Mungeli,Kanteli,1,1,0,0,1,1,0,0,1,1,0,0
+382,345,25,303,Mungeli,Mungeli,Bhathlikala,1,1,0,0,3,2,1,33,2,1,1,50
+382,345,26,304,Mungeli,Pathariya,Amora,1,0,1,100,3,0,3,100,3,3,0,0
+382,345,27,305,Mungeli,Pathariya,Bhatgaon,1,0,1,100,3,1,2,67,2,2,0,0
+382,345,28,306,Mungeli,Pathariya,Belkhuri,1,0,1,100,1,1,0,0,3,2,1,33
+382,345,29,307,Mungeli,Pathariya,Jagtakapa,1,0,1,100,1,3,-2,-200,3,2,1,33
+382,345,30,308,Mungeli,Pathariya,Sildaha,1,0,1,100,2,0,2,100,3,3,0,0
+382,345,31,309,Mungeli,Pathariya,Rambode,1,0,1,100,2,1,1,50,2,2,0,0
+383,346,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+383,346,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+383,346,3,310,Bemetara,Berla,Sadra,1,1,0,0,3,0,3,100,4,3,1,25
+383,346,4,311,Bemetara,Berla,Anandgaon,1,1,0,0,3,1,2,67,4,2,2,50
+383,346,5,312,Bemetara,Berla,Deorbija,1,0,1,100,3,1,2,67,5,2,3,60
+383,346,6,313,Bemetara,Khandsara,Batar,1,0,1,100,3,1,2,67,2,1,1,50
+383,346,7,314,Bemetara,Khandsara,Chandanu,1,0,1,100,3,0,3,100,5,2,3,60
+383,346,8,315,Bemetara,Khandsara,Chhirha,1,0,1,100,3,1,2,67,5,0,5,100
+383,346,9,316,Bemetara,Khandsara,Dadhi,1,1,0,0,3,0,3,100,5,2,3,60
+383,346,10,317,Bemetara,Khandsara,Jewara,1,0,1,100,3,1,2,67,5,4,1,20
+383,346,11,318,Bemetara,Khandsara,Kathotiya,1,1,0,0,3,0,3,100,3,2,1,33
+383,346,12,319,Bemetara,Khandsara,Kusmi,1,1,0,0,3,1,2,67,5,1,4,80
+383,346,13,320,Bemetara,Khandsara,Marka,1,0,1,100,3,0,3,100,3,1,2,67
+383,346,14,321,Bemetara,Nawagarh,Sambalpur,1,0,1,100,2,1,1,50,3,2,1,33
+383,346,15,322,Bemetara,Nawagarh,Maro,1,1,0,0,2,1,1,50,3,1,2,67
+383,346,16,323,Bemetara,Nawagarh,Temri,1,1,0,0,2,0,2,100,3,2,1,33
+383,346,17,324,Bemetara,Nawagarh,Nandghat,1,0,1,100,2,1,1,50,4,2,2,50
+383,346,18,325,Bemetara,Nawagarh,Katai,1,1,0,0,3,1,2,67,1,0,1,100
+383,346,19,326,Bemetara,Saja,Karesara,1,1,0,0,2,0,2,100,4,1,3,75
+383,346,20,327,Bemetara,Saja,Devkar,1,0,1,100,2,1,1,50,5,2,3,60
+383,346,21,328,Bemetara,Saja,Parpodi,1,1,0,0,2,1,1,50,5,2,3,60
+383,346,22,329,Bemetara,Saja,Gudheli,1,1,0,0,3,2,1,33,5,3,2,40
+383,346,23,330,Bemetara,Saja,Baijalpur,1,0,1,100,3,2,1,33,5,3,2,40
+383,346,24,331,Kawardha,Bodla,Chilphi,1,0,1,100,3,2,1,33,4,1,3,75
+383,346,25,332,Kawardha,Bodla,Daldali,1,0,1,100,3,1,2,67,4,0,4,100
+383,346,26,333,Kawardha,Bodla,Pondi,0,0,0,0,3,3,0,0,4,4,0,0
+383,346,27,334,Kawardha,Bodla,Rengakhar,1,0,1,100,3,1,2,67,2,3,-1,-50
+383,346,28,335,Kawardha,Bodla,Taregaon Jangal,1,1,0,0,4,2,2,50,5,3,2,40
+383,346,29,336,Kawardha,Kabirdham,Bamhani,1,1,0,0,3,1,2,67,4,3,1,25
+383,346,30,337,Kawardha,Kabirdham,Indori,1,1,0,0,3,2,1,33,4,2,2,50
+383,346,31,338,Kawardha,Kabirdham,Manikchauri,1,1,0,0,3,0,3,100,2,2,0,0
+384,347,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+384,347,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+384,347,3,339,District,Name of block,Marka,1,1,0,0,3,0,3,100,2,2,0,0
+384,347,4,340,District,Name of block,Raveli,1,1,0,0,3,1,2,67,5,1,4,80
+384,347,5,341,District,Pandariya,Pandatarai,1,1,0,0,1,1,0,0,7,3,4,57
+384,347,6,342,District,Pandariya,Mohgaon,1,1,0,0,1,0,1,100,7,2,5,71
+384,347,7,343,District,Pandariya,Ruse,1,0,1,100,0,0,0,0,7,0,7,100
+384,347,8,344,District,Pandariya,Kunda,1,0,1,100,1,0,1,100,7,3,4,57
+384,347,9,345,District,Pandariya,Damapur,1,0,1,100,1,0,1,100,7,4,3,43
+384,347,10,346,District,Pandariya,Dullapur,1,1,0,0,1,0,1,100,7,1,6,86
+384,347,11,347,District,Pandariya,Kishungarh,1,0,1,100,1,0,1,100,7,2,5,71
+384,347,12,348,District,Pandariya,Chhirpani,1,1,0,0,1,0,1,100,7,2,5,71
+384,347,13,349,District,S. Lohara,Bhimbhauri,1,0,1,100,3,1,2,67,4,3,1,25
+384,347,14,350,District,S. Lohara,Rakse,1,0,1,100,3,0,3,100,4,1,3,75
+384,347,15,351,District,S. Lohara,Rampur,1,0,1,100,3,0,3,100,4,0,4,100
+384,347,16,352,District,S. Lohara,Ranveerpur,1,0,1,100,3,0,3,100,4,3,1,25
+384,347,17,353,District,S. Lohara,Udiyakala,1,0,1,100,3,1,2,67,2,0,2,100
+384,347,18,354,District,S. Lohara,UPHC Kawardha,1,0,1,100,3,0,3,100,5,0,5,100
+384,347,19,355,Korba,Kartala,Chiknipali,1,0,1,100,3,2,1,33,6,4,2,33
+384,347,20,356,Korba,Kartala,Faraswani,1,1,0,0,3,1,2,67,5,3,2,40
+384,347,21,357,Korba,Kartala,Saragbundiya,1,1,0,0,3,2,1,33,5,4,1,20
+384,347,22,358,Korba,Kartala,Kharwani,0,0,0,0,2,2,0,0,3,3,0,0
+384,347,23,359,Korba,Kartala,Kerakachhar,2,2,0,0,2,2,0,0,5,2,3,60
+384,347,24,360,Korba,Kartala,Kothari,1,1,0,0,3,3,0,0,4,4,0,0
+384,347,25,361,Korba,Kartala,Rampur,1,1,0,0,3,2,1,33,5,4,1,20
+384,347,26,362,Korba,Katghora,Bhilaibajar,1,1,0,0,3,3,0,0,3,3,0,0
+384,347,27,363,Korba,Katghora,Chakabuda,1,0,1,100,3,2,1,33,2,2,0,0
+384,347,28,364,Korba,Katghora,Chhuri,1,1,0,0,2,2,0,0,3,1,2,67
+384,347,29,365,Korba,Katghora,Ranjana,1,2,-1,-100,2,2,0,0,3,1,2,67
+384,347,30,366,Korba,Korba,Ajgarbahar,1,1,0,0,2,1,1,50,4,1,3,75
+384,347,31,367,Korba,Korba,Bhaisma,1,0,1,100,3,3,0,0,3,2,1,33
+385,348,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+385,348,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+385,348,3,368,District,Name of block,Korkoma,1,1,0,0,3,2,1,33,4,3,1,25
+385,348,4,369,District,Name of block,Kudmura,1,0,1,100,2,1,1,50,5,2,3,60
+385,348,5,370,District,Name of block,Lemru,1,1,0,0,2,0,2,100,4,2,2,50
+385,348,6,371,District,Name of block,Shyang,1,1,0,0,3,0,3,100,5,1,4,80
+385,348,7,372,District,Name of block,Tilkeja,1,1,0,0,3,3,0,0,5,3,2,40
+385,348,8,373,District,Pali,Chaitma,1,1,0,0,3,2,1,33,4,1,3,75
+385,348,9,374,District,Pali,Hardibajar,1,0,1,100,3,2,1,33,5,3,2,40
+385,348,10,375,District,Pali,Korbipali,1,1,0,0,3,2,1,33,5,1,4,80
+385,348,11,376,District,Pali,Lafa Pali,1,1,0,0,3,1,2,67,5,2,3,60
+385,348,12,377,District,Pali,Sapalwa,1,0,1,100,3,0,3,100,5,0,5,100
+385,348,13,378,District,Pali,Utarda,1,1,0,0,2,2,0,0,1,1,0,0
+385,348,14,379,District,Podi,Katori Nagoi,1,1,0,0,4,1,3,75,5,0,5,100
+385,348,15,380,District,Podi,Jatga,1,0,1,100,4,2,2,50,5,1,4,80
+385,348,16,381,District,Podi,Pasan,1,1,0,0,4,2,2,50,5,2,3,60
+385,348,17,382,District,Podi,Korbi,1,1,0,0,4,0,4,100,5,1,4,80
+385,348,18,383,District,Podi,Mahora,1,1,0,0,4,1,3,75,5,2,3,60
+385,348,19,384,District,Podi,Sirmina,1,1,0,0,4,1,3,75,5,1,4,80
+385,348,20,385,District,Podi,Tuman,1,1,0,0,4,2,2,50,5,1,4,80
+385,348,21,386,District,Podi,Machadoli,1,0,1,100,4,2,2,50,5,0,5,100
+385,348,22,387,District,Podi,Morga,1,1,0,0,4,2,2,50,5,2,3,60
+385,348,23,388,District,Podi,Pipariya,1,1,0,0,4,1,3,75,2,1,1,50
+385,348,24,389,District,Podi,Lalpur,1,1,0,0,3,2,1,33,5,0,5,100
+385,348,25,390,Dhamtari,Kurud,Nari,1,1,0,0,3,3,0,0,3,2,1,33
+385,348,26,391,Dhamtari,Kurud,Parkhada,1,0,1,100,3,2,1,33,3,3,0,0
+385,348,27,392,Dhamtari,Kurud,Chataud,1,2,-1,-100,3,2,1,33,3,3,0,0
+385,348,28,393,Dhamtari,Kurud,Jamgaon,1,2,-1,-100,3,2,1,33,4,3,1,25
+385,348,29,394,Dhamtari,Kurud,Sirri,1,1,0,0,3,3,0,0,4,4,0,0
+385,348,30,395,Dhamtari,Kurud,Kachna,1,1,0,0,3,1,2,67,3,3,0,0
+385,348,31,396,Dhamtari,Kurud,Korra,1,0,1,100,3,2,1,33,4,5,-1,-25
+386,349,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+386,349,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+386,349,3,397,District,Dhamtari,Akladongri,1,0,1,100,3,2,1,33,3,3,0,0
+386,349,4,398,District,Dhamtari,Bhatgaon,1,1,0,0,1,1,0,0,4,3,1,25
+386,349,5,399,District,Dhamtari,Kharanga,1,1,0,0,1,1,0,0,3,3,0,0
+386,349,6,400,District,Dhamtari,Kandel,1,1,0,0,3,3,0,0,4,3,1,25
+386,349,7,401,District,Dhamtari,Aamdi,1,1,0,0,3,3,0,0,4,4,0,0
+386,349,8,402,District,Magarlod,Singpur,1,0,1,100,3,1,2,67,4,3,1,25
+386,349,9,403,District,Magarlod,Megha,1,1,0,0,3,2,1,33,3,3,0,0
+386,349,10,404,District,Magarlod,Karelibadi,1,1,0,0,3,3,0,0,4,4,0,0
+386,349,11,405,District,Magarlod,Hasda,1,1,0,0,3,1,2,67,3,3,0,0
+386,349,12,406,District,Magarlod,Bhendri,1,1,0,0,3,0,3,100,4,3,1,25
+386,349,13,407,District,Nagri,Sankara,1,1,0,0,2,2,0,0,4,3,1,25
+386,349,14,408,District,Nagri,Sihawa,1,1,0,0,1,0,1,100,5,5,0,0
+386,349,15,409,District,Nagri,Belar,1,1,0,0,2,2,0,0,4,4,0,0
+386,349,16,410,District,Nagri,Dugli,1,1,0,0,1,1,0,0,4,4,0,0
+386,349,17,411,District,Nagri,Gattasili,1,1,0,0,2,1,1,50,4,2,2,50
+386,349,18,412,District,Nagri,Kukrel,1,1,0,0,2,2,0,0,3,3,0,0
+386,349,19,413,District,Nagri,Keregoan,1,1,0,0,2,2,0,0,4,3,1,25
+386,349,20,414,Kanker,Koilibeda,PV 63,1,1,0,0,3,1,2,67,2,2,0,0
+386,349,21,415,Kanker,Koilibeda,Badgaon,1,1,0,0,3,1,2,67,3,2,1,33
+386,349,22,416,Kanker,Koilibeda,Partapur,1,0,1,100,3,1,2,67,3,2,1,33
+386,349,23,417,Kanker,Koilibeda,Kurenar,1,1,0,0,3,1,2,67,3,2,1,33
+386,349,24,418,Kanker,Koilibeda,Bande,1,1,0,0,3,2,1,33,3,3,0,0
+386,349,25,419,Kanker,Koilibeda,Kapsi,1,0,1,100,3,1,2,67,3,3,0,0
+386,349,26,420,Kanker,Durgkondal,Konde,1,1,0,0,3,2,1,33,2,1,1,50
+386,349,27,421,Kanker,Durgkondal,Kodekurse,1,1,0,0,3,3,0,0,3,3,0,0
+386,349,28,422,Kanker,Durgkondal,Lohattar,1,0,1,100,3,2,1,33,3,3,0,0
+386,349,29,423,Kanker,Durgkondal,Damkasha,1,1,0,0,3,3,0,0,3,3,0,0
+386,349,30,424,Kanker,Bhanupratappur,Hatkarra,1,1,0,0,3,2,1,33,3,3,0,0
+386,349,31,425,Kanker,Bhanupratappur,Korrar,1,1,0,0,3,3,0,0,3,3,0,0
+387,350,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+387,350,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+387,350,3,426,District,Antagarh,Keonti,1,1,0,0,3,2,1,33,2,2,0,0
+387,350,4,427,District,Antagarh,Bhanbeda,1,1,0,0,3,2,1,33,3,3,0,0
+387,350,5,428,District,Antagarh,Kiskodo,1,0,1,100,1,1,0,0,2,1,1,50
+387,350,6,429,District,Antagarh,Amabeda,1,1,0,0,3,2,1,33,3,3,0,0
+387,350,7,430,District,Antagarh,Tadoki,1,1,0,0,3,2,1,33,3,3,0,0
+387,350,8,431,District,Charama,Puri,1,1,0,0,3,1,2,67,2,2,0,0
+387,350,9,432,District,Charama,Kurutola,1,1,0,0,3,3,0,0,2,1,1,50
+387,350,10,433,District,Charama,Kottara,1,0,1,100,3,3,0,0,3,3,0,0
+387,350,11,434,District,Charama,Sahawada,1,1,0,0,3,3,0,0,3,3,0,0
+387,350,12,435,District,Charama,Lakhanpuri,1,1,0,0,3,3,0,0,2,2,0,0
+387,350,13,436,District,Charama,Hardula,1,1,0,0,3,3,0,0,3,3,0,0
+387,350,14,437,District,Charama,Halba,1,0,1,100,3,3,0,0,3,3,0,0
+387,350,15,438,District,Charama,Devri,1,1,0,0,3,1,2,67,2,2,0,0
+387,350,16,439,District,Narharpur,Dabena,1,1,0,0,3,2,1,33,2,2,0,0
+387,350,17,440,District,Narharpur,Basanwahi,1,1,0,0,3,2,1,33,3,2,1,33
+387,350,18,441,District,Narharpur,Sarwandi,1,1,0,0,3,2,1,33,3,2,1,33
+387,350,19,442,District,Narharpur,Sarona,1,1,0,0,3,3,0,0,3,3,0,0
+387,350,20,443,District,Kanker,Mardapoti,1,1,0,0,3,3,0,0,2,2,0,0
+387,350,21,444,District,Kanker,Sureli,1,1,0,0,3,2,1,33,3,3,0,0
+387,350,22,445,District,Kanker,Pidapal,1,1,0,0,3,3,0,0,2,2,0,0
+387,350,23,446,District,Kanker,Bagodar,1,1,0,0,3,3,0,0,2,2,0,0
+387,350,24,447,District,Kanker,Gondahur,1,0,1,100,3,1,2,67,2,1,1,50
+387,350,25,448,Narayanpur,,Chhotedongar,1,1,0,0,3,3,0,0,4,4,0,0
+387,350,26,449,Narayanpur,,Garpa,1,1,0,0,3,2,1,33,3,0,3,100
+387,350,27,450,Narayanpur,,Handwada,1,1,0,0,3,2,1,33,4,2,2,50
+387,350,28,451,Narayanpur,,Kohka,1,0,1,100,3,3,0,0,4,4,0,0
+387,350,29,452,Narayanpur,,Kutul,1,0,1,100,3,3,0,0,4,1,3,75
+387,350,30,453,Narayanpur,,Benoor,1,2,-1,-100,3,3,0,0,3,3,0,0
+387,350,31,454,Narayanpur,,Dhoudai,1,1,0,0,3,3,0,0,1,2,-1,-100
+388,351,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+388,351,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+388,351,3,455,District,Name of block,Dhanora,1,0,1,100,3,3,0,0,3,1,2,67
+388,351,4,456,Rajnandgaon,Ambagarh chowki,Bandhabazar,1,0,1,100,1,0,1,100,4,1,3,75
+388,351,5,457,Rajnandgaon,Ambagarh chowki,Chilhati,1,0,1,100,1,1,0,0,4,2,2,50
+388,351,6,458,Rajnandgaon,Ambagarh chowki,Jadutola,1,0,1,100,3,1,2,67,5,2,3,60
+388,351,7,459,Rajnandgaon,Ambagarh chowki,Kaudikasa,1,0,1,100,1,1,0,0,5,3,2,40
+388,351,8,460,Rajnandgaon,Ambagarh chowki,Mahud,1,0,1,100,1,0,1,100,4,2,2,50
+388,351,9,461,Rajnandgaon,Chhuikhadan,Bakarkatta,0,0,0,0,1,1,0,0,4,1,3,75
+388,351,10,462,Rajnandgaon,Chhuikhadan,Pendarwani,1,0,1,100,2,2,0,0,4,1,3,75
+388,351,11,463,Rajnandgaon,Chhuikhadan,Udaipur,1,1,0,0,1,0,1,100,5,4,1,20
+388,351,12,464,Rajnandgaon,Chhuikhadan,Bundeli,1,1,0,0,1,0,1,100,5,1,4,80
+388,351,13,465,Rajnandgaon,Chhuikhadan,Gatapar,1,1,0,0,1,0,1,100,5,2,3,60
+388,351,14,466,Rajnandgaon,Chhuikhadan,Ghirgholi,1,0,1,100,4,0,4,100,4,1,3,75
+388,351,15,467,Rajnandgaon,Chhuikhadan,Pailimeta,1,1,0,0,2,2,0,0,5,1,4,80
+388,351,16,468,Rajnandgaon,Chhuikhadan,Salhewara,1,1,0,0,1,1,0,0,5,5,0,0
+388,351,17,469,Rajnandgaon,Chhuria,Gaindatola,1,1,0,0,3,2,1,33,5,2,3,60
+388,351,18,470,Rajnandgaon,Chhuria,Khobha,1,0,1,100,2,2,0,0,2,1,1,50
+388,351,19,471,Rajnandgaon,Chhuria,Kumarda,1,1,0,0,1,0,1,100,2,2,0,0
+388,351,20,472,Rajnandgaon,Chhuria,Buchatola,1,1,0,0,1,0,1,100,4,3,1,25
+388,351,21,473,Rajnandgaon,Chhuria,Chhichola,1,0,1,100,1,1,0,0,4,3,1,25
+388,351,22,474,Rajnandgaon,Chhuria,Umarwahi,1,1,0,0,3,1,2,67,5,3,2,40
+388,351,23,475,Rajnandgaon,Dongargaon,Asara,1,1,0,0,3,1,2,67,4,2,2,50
+388,351,24,476,Rajnandgaon,Dongargaon,Arjuni,1,1,0,0,3,4,-1,-33,3,3,0,0
+388,351,25,477,Rajnandgaon,Dongargaon,Khujji,1,1,0,0,1,2,-1,-100,3,1,2,67
+388,351,26,478,Rajnandgaon,Dongargaon,Tappa,1,1,0,0,3,2,1,33,3,2,1,33
+388,351,27,479,Rajnandgaon,Dongargaon,Karamtara,1,1,0,0,3,3,0,0,2,2,0,0
+388,351,28,480,Rajnandgaon,Dongargaon,Tumdibod,1,1,0,0,1,1,0,0,3,4,-1,-33
+388,351,29,481,Rajnandgaon,Dongargaon,Charbhata,1,1,0,0,3,2,1,33,4,4,0,0
+388,351,30,482,Rajnandgaon,Dongargarh,Charbhatha,1,1,0,0,2,1,1,50,5,2,3,60
+388,351,31,483,Rajnandgaon,Dongargarh,Mohara,1,1,0,0,2,1,1,50,6,5,1,17
+389,352,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+389,352,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+389,352,3,484,District,Name of block,Musrakala,1,1,0,0,3,3,0,0,2,1,1,50
+389,352,4,485,District,Name of block,Ramatola,1,0,1,100,2,2,0,0,4,4,0,0
+389,352,5,486,District,Name of block,Kusmi,1,1,0,0,3,1,2,67,5,3,2,40
+389,352,6,487,District,Name of block,Lal bahadur nagar,1,1,0,0,2,2,0,0,4,4,0,0
+389,352,7,488,District,Name of block,Murmunda,1,1,0,0,3,2,1,33,5,2,3,60
+389,352,8,489,District,Ghumka,Dumardihkala,1,2,-1,-100,3,1,2,67,2,1,1,50
+389,352,9,490,District,Ghumka,Mangata,1,0,1,100,3,3,0,0,3,1,2,67
+389,352,10,491,District,Ghumka,Sukuldaihan,1,1,0,0,3,3,0,0,2,2,0,0
+389,352,11,492,District,Ghumka,Surgi,1,1,0,0,3,3,0,0,3,2,1,33
+389,352,12,493,District,Khairagarh,Atariya,1,1,0,0,3,1,2,67,5,4,1,20
+389,352,13,494,District,Khairagarh,Jalbandha,1,2,-1,-100,3,2,1,33,5,3,2,40
+389,352,14,495,District,Khairagarh,Markamtola,1,1,0,0,3,1,2,67,5,1,4,80
+389,352,15,496,District,Khairagarh,Mudhipar,1,0,1,100,3,1,2,67,5,3,2,40
+389,352,16,497,District,Khairagarh,Pandadah,1,1,0,0,3,1,2,67,5,2,3,60
+389,352,17,498,District,Manpur,Aaundhi,1,1,0,0,1,1,0,0,3,3,0,0
+389,352,18,499,District,Manpur,Bharritola,1,1,0,0,1,1,0,0,3,1,2,67
+389,352,19,500,District,Manpur,Khadgaon,1,1,0,0,1,2,-1,-100,3,2,1,33
+389,352,20,501,District,Mohla,Dangarh,1,0,1,100,1,1,0,0,3,2,1,33
+389,352,21,502,District,Mohla,Gotatola,1,0,1,100,1,1,0,0,3,2,1,33
+389,352,22,503,District,Mohla,Vasdi,1,0,1,100,1,1,0,0,3,1,2,67
+389,352,23,504,Durg,Dhamdha,Dargaon,1,1,0,0,3,2,1,33,3,2,1,33
+389,352,24,505,Durg,Dhamdha,Medesara,1,1,0,0,3,2,1,33,3,1,2,67
+389,352,25,506,Durg,Dhamdha,Murmuda,1,1,0,0,4,4,0,0,5,5,0,0
+389,352,26,507,Durg,Dhamdha,Pendrawan,1,1,0,0,3,2,1,33,5,2,3,60
+389,352,27,508,Durg,Dhamdha,Surdurg,1,1,0,0,3,3,0,0,3,3,0,0
+389,352,28,509,Durg,Nikum,Kohka,1,1,0,0,3,3,0,0,2,1,1,50
+389,352,29,510,Durg,Nikum,Hanoda,1,1,0,0,3,3,0,0,5,4,1,20
+389,352,30,511,Durg,Nikum,Jewra,1,1,0,0,4,3,1,25,4,3,1,25
+389,352,31,512,Durg,Nikum,Junwani,1,1,0,0,3,4,-1,-33,2,2,0,0
+390,353,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+390,353,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+390,353,3,513,District,Name of block,Khursipar,1,1,0,0,4,4,0,0,4,5,-1,-25
+390,353,4,514,District,Name of block,Khursul,1,1,0,0,3,2,1,33,3,2,1,33
+390,353,5,515,District,Name of block,Machandur,1,1,0,0,3,3,0,0,3,3,0,0
+390,353,6,516,District,Name of block,Nagpura,1,1,0,0,3,3,0,0,3,3,0,0
+390,353,7,517,District,Name of block,Nankathi,1,1,0,0,3,2,1,33,3,1,2,67
+390,353,8,518,District,Name of block,Rasmada,1,1,0,0,3,2,1,33,5,2,3,60
+390,353,9,519,District,Name of block,Vaishalinagar,1,1,0,0,3,4,-1,-33,5,4,1,20
+390,353,10,520,District,Patan,Batrel,1,1,0,0,3,4,-1,-33,3,3,0,0
+390,353,11,521,District,Patan,Bhilai 3,1,1,0,0,3,5,-2,-67,4,9,-5,-125
+390,353,12,522,District,Patan,Gadadih,1,2,-1,-100,3,3,0,0,4,5,-1,-25
+390,353,13,523,District,Patan,Ranitari,1,1,0,0,3,4,-1,-33,4,3,1,25
+390,353,14,524,District,Patan,Purena,1,1,0,0,3,2,1,33,3,3,0,0
+390,353,15,525,Baloda Bazar,Bhilaigarh,Bhatgaon,1,1,0,0,1,1,0,0,5,5,0,0
+390,353,16,526,Baloda Bazar,Bhilaigarh,Pawani,1,0,1,100,4,2,2,50,3,4,-1,-33
+390,353,17,527,Baloda Bazar,Bhilaigarh,Gatadih,1,1,0,0,3,2,1,33,4,2,2,50
+390,353,18,528,Baloda Bazar,Bhilaigarh,Gopalpur,1,0,1,100,4,3,1,25,3,4,-1,-33
+390,353,19,529,Baloda Bazar,Bhilaigarh,Sarsiwa,1,0,1,100,2,2,0,0,3,5,-2,-67
+390,353,20,530,Baloda Bazar,Bhilaigarh,Nagarda,1,0,1,100,2,2,0,0,3,2,1,33
+390,353,21,531,Baloda Bazar,Bhilaigarh,Dhansir,1,0,1,100,4,2,2,50,3,4,-1,-33
+390,353,22,532,Baloda Bazar,Kasdol,Arjuni,1,0,1,100,1,0,1,100,5,1,4,80
+390,353,23,533,Baloda Bazar,Kasdol,Barpali,1,0,1,100,1,1,0,0,5,3,2,40
+390,353,24,534,Baloda Bazar,Kasdol,Katgi,1,0,1,100,3,3,0,0,4,3,1,25
+390,353,25,535,Baloda Bazar,Kasdol,Barnayapara,1,0,1,100,2,0,2,100,4,1,3,75
+390,353,26,536,Baloda Bazar,Kasdol,Sonakhan,1,0,1,100,3,1,2,67,5,3,2,40
+390,353,27,537,Baloda Bazar,Kasdol,Rajadevri,1,1,0,0,3,1,2,67,5,2,3,60
+390,353,28,538,Baloda Bazar,Palari,Lachchanpur,1,0,1,100,3,1,2,67,5,3,2,40
+390,353,29,539,Baloda Bazar,Palari,Rohasi,1,1,0,0,3,0,3,100,3,1,2,67
+390,353,30,540,Baloda Bazar,Palari,Odan,1,0,1,100,1,1,0,0,5,5,0,0
+390,353,31,541,Baloda Bazar,Palari,Gidhpuri,1,1,0,0,3,0,3,100,5,3,2,40
+391,354,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+391,354,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+391,354,3,542,District,Name of block,Jarve,1,1,0,0,1,0,1,100,5,3,2,40
+391,354,4,543,District,Name of block,Datan,1,1,0,0,1,0,1,100,5,3,2,40
+391,354,5,544,District,Name of block,Kosmandi,1,1,0,0,1,0,1,100,5,4,1,20
+391,354,6,545,District,Simga,Rohra,1,0,1,100,3,3,0,0,3,3,0,0
+391,354,7,546,District,Simga,Damakheda,1,0,1,100,3,3,0,0,3,3,0,0
+391,354,8,547,District,Simga,Hathband,1,0,1,100,3,3,0,0,3,3,0,0
+391,354,9,548,District,Simga,Arjuni (B),1,0,1,100,1,0,1,100,5,1,4,80
+391,354,10,549,District,Simga,Bitkuli,1,0,1,100,3,0,3,100,5,5,0,0
+391,354,11,550,District,Simga,Lahod,0,0,0,0,3,3,0,0,3,3,0,0
+391,354,12,551,District,Simga,Mopar,1,1,0,0,3,2,1,33,5,4,1,20
+391,354,13,552,District,Simga,Mopka,1,1,0,0,1,0,1,100,4,1,3,75
+391,354,14,553,District,Simga,Nipaniya,1,1,0,0,3,2,1,33,5,4,1,20
+391,354,15,554,District,Simga,Risda,1,1,0,0,1,1,0,0,3,2,1,33
+391,354,16,555,GPM,,Keonchi,1,1,0,0,3,3,0,0,5,1,4,80
+391,354,17,556,GPM,,Basti,1,1,0,0,3,2,1,33,5,2,3,60
+391,354,18,557,GPM,,Sadhwani,1,1,0,0,3,2,1,33,5,2,3,60
+391,354,19,558,GPM,,Khodri,1,1,0,0,3,1,2,67,5,1,4,80
+391,354,20,559,GPM,,Sanatorium,5,3,2,40,5,3,2,40,7,0,7,100
+391,354,21,560,GPM,,Bharidand,1,1,0,0,2,2,0,0,3,1,2,67
+391,354,22,561,GPM,,Danikundi,1,1,0,0,2,1,1,50,2,1,1,50
+391,354,23,562,GPM,,Dhobhar,1,1,0,0,2,2,0,0,3,2,1,33
+391,354,24,563,GPM,,Semarda,1,1,0,0,2,1,1,50,3,0,3,100
+391,354,25,564,GPM,,Seoni,1,1,0,0,2,2,0,0,3,2,1,33
+391,354,26,565,GPM,,Amadand,1,2,-1,-100,3,1,2,67,5,2,3,60
+391,354,27,566,GPM,,Amadikhurd,1,0,1,100,4,1,3,75,5,3,2,40
+391,354,28,567,GPM,,Kotmi,1,1,0,0,4,2,2,50,5,3,2,40
+392,355,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+392,355,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+392,355,3,568,District,Name of block,Navagaon,1,1,0,0,4,1,3,75,5,3,2,40
+392,355,4,569,District,Name of block,Kodgar,1,1,0,0,4,1,3,75,5,1,4,80
+392,355,5,570,Korea,,Tengni,1,0,1,100,3,2,1,33,4,3,1,25
+392,355,6,571,Korea,,Mansukh,1,0,1,100,2,2,0,0,4,3,1,25
+392,355,7,572,Korea,,Barpara,1,0,1,100,2,2,0,0,3,4,-1,-33
+392,355,8,573,Korea,,Budar,1,0,1,100,2,2,0,0,4,4,0,0
+392,355,9,574,Korea,,Nagar,1,0,1,100,3,2,1,33,4,3,1,25
+392,355,10,575,Korea,,Khadgawan,1,1,0,0,3,1,2,67,4,4,0,0
+392,355,11,576,Korea,,Bachrapodi,1,0,1,100,3,3,0,0,4,4,0,0
+392,355,12,577,Korea,,Haldibadi,1,1,0,0,3,1,2,67,3,2,1,33
+392,355,13,578,Korea,,Salka,1,0,1,100,2,0,2,100,4,2,2,50
+392,355,14,579,Korea,,Chirmiri,1,0,1,100,3,1,2,67,4,4,0,0
+392,355,15,580,Korea,,Badesalhi,1,0,1,100,3,1,2,67,4,4,0,0
+392,355,16,581,Korea,,Banjaridand,1,0,1,100,3,2,1,33,3,3,0,0
+392,355,17,582,Korea,,Udhnapur,1,0,1,100,2,2,0,0,3,2,1,33
+392,355,18,583,Korea,,Ratanpur,1,0,1,100,3,1,2,67,3,3,0,0
+392,355,19,584,Korea,,Biharpur,1,1,0,0,3,2,1,33,4,2,2,50
+392,355,20,585,Korea,,Banji,1,0,1,100,3,1,2,67,3,2,1,33
+392,355,21,586,Korea,,Khongapani,1,1,0,0,3,2,1,33,3,3,0,0
+392,355,22,587,Korea,,Belbehra,1,1,0,0,3,3,0,0,4,3,1,25
+392,355,23,588,Korea,,Nagpur,1,1,0,0,2,3,-1,-50,4,3,1,25
+392,355,24,589,Korea,,Ledri,1,0,1,100,3,3,0,0,2,2,0,0
+392,355,25,590,Korea,,Bharatpur,1,0,1,100,3,1,2,67,4,2,2,50
+392,355,26,591,Korea,,Kunwarpur,1,1,0,0,3,1,2,67,4,0,4,100
+392,355,27,592,Korea,,Madisarai,1,0,1,100,2,0,2,100,4,0,4,100
+392,355,28,593,Korea,,Kotadal,1,0,1,100,2,0,2,100,4,1,3,75
+392,355,29,594,Korea,,Behrasi,1,0,1,100,3,0,3,100,4,3,1,25
+392,355,30,595,Korea,,Ramgarh,1,0,1,100,2,2,0,0,4,2,2,50
+393,356,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+393,356,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+393,356,3,596,District,Name of block,Katgodi,1,0,1,100,3,4,-1,-33,4,2,2,50
+393,356,4,597,District,Name of block,Bhainswar,1,0,1,100,3,0,3,100,3,1,2,67
+393,356,5,598,District,Name of block,Bodar,1,0,1,100,2,0,2,100,3,2,1,33
+393,356,6,599,Surajpur,,Chendra,1,1,0,0,3,1,2,67,5,2,3,60
+393,356,7,600,Surajpur,,Bhandi,1,1,0,0,2,2,0,0,3,3,0,0
+393,356,8,601,Surajpur,,Dharsedi,1,1,0,0,1,1,0,0,3,3,0,0
+393,356,9,602,Surajpur,,Khodh,1,1,0,0,3,0,3,100,5,2,3,60
+393,356,10,603,Surajpur,,Lanjit,1,1,0,0,3,0,3,100,5,2,3,60
+393,356,11,604,Surajpur,,Moharsop,1,1,0,0,3,0,3,100,5,0,5,100
+393,356,12,605,Surajpur,,Dharampur,1,1,0,0,3,3,0,0,5,2,3,60
+393,356,13,606,Surajpur,,Silota,1,1,0,0,3,0,3,100,5,2,3,60
+393,356,14,607,Surajpur,,Pendari,1,1,0,0,3,0,3,100,5,1,4,80
+393,356,15,608,Surajpur,,Karsi,1,1,0,0,3,1,2,67,5,2,3,60
+393,356,16,609,Surajpur,,Pampapur,1,1,0,0,3,0,3,100,5,4,1,20
+393,356,17,610,Surajpur,,Songara,1,1,0,0,3,1,2,67,5,3,2,40
+393,356,18,611,Surajpur,,Rewati,1,1,0,0,3,1,2,67,5,1,4,80
+393,356,19,612,Surajpur,,Ramkola,1,0,1,100,3,0,3,100,5,1,4,80
+393,356,20,613,Surajpur,,Umeshwarpur,1,1,0,0,1,0,1,100,3,3,0,0
+393,356,21,614,Surajpur,,Mahangai,1,0,1,100,1,1,0,0,3,2,1,33
+393,356,22,615,Surajpur,,Tara,1,1,0,0,1,0,1,100,3,4,-1,-33
+393,356,23,616,Surajpur,,Umapur,1,1,0,0,1,2,-1,-100,3,2,1,33
+393,356,24,617,Surajpur,,Devnagar,1,1,0,0,4,2,2,50,3,3,0,0
+393,356,25,618,Surajpur,,Chanderpur,1,1,0,0,1,1,0,0,3,3,0,0
+393,356,26,619,Surajpur,,Parsurampur,1,1,0,0,1,1,0,0,5,5,0,0
+393,356,27,620,Surajpur,,Ganeshpur,1,1,0,0,1,1,0,0,5,5,0,0
+393,356,28,621,Surajpur,,Ajabnagar,1,1,0,0,3,3,0,0,4,4,0,0
+393,356,29,622,Surajpur,,Kalyanpur,1,0,1,100,3,3,0,0,2,2,0,0
+393,356,30,623,Surajpur,,Kamlpur,1,0,1,100,3,3,0,0,3,3,0,0
+393,356,31,624,Surajpur,,Ketka,1,1,0,0,3,1,2,67,3,2,1,33
+394,357,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+394,357,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+394,357,3,625,District,Name of block,Basdei,1,0,1,100,3,2,1,33,3,3,0,0
+394,357,4,626,District,Name of block,Kandrai,1,0,1,100,3,3,0,0,3,3,0,0
+394,357,5,627,District,Name of block,Karanji,1,0,1,100,3,2,1,33,2,1,1,50
+394,357,6,628,District,Name of block,Banja,1,1,0,0,1,0,1,100,4,4,0,0
+394,357,7,629,District,Name of block,Batra,1,1,0,0,1,0,1,100,4,4,0,0
+394,357,8,630,District,Name of block,Chandramedha,1,1,0,0,1,0,1,100,4,4,0,0
+394,357,9,631,District,Name of block,Chungadi,1,1,0,0,1,0,1,100,3,3,0,0
+394,357,10,632,District,Name of block,Gorpani,1,1,0,0,1,0,1,100,4,4,0,0
+394,357,11,633,District,Name of block,Salka,1,1,0,0,1,0,1,100,4,4,0,0
+394,357,12,634,District,Name of block,Sonpur,1,1,0,0,1,0,1,100,4,4,0,0
+394,357,13,635,Mahasamund,Basna,Chanat,1,0,1,100,1,1,0,0,5,2,3,60
+394,357,14,636,Mahasamund,Basna,Bhanwarpur,1,0,1,100,1,1,0,0,5,2,3,60
+394,357,15,637,Mahasamund,Basna,Lambar,1,1,0,0,1,1,0,0,5,3,2,40
+394,357,16,638,Mahasamund,Basna,Baroli,1,1,0,0,1,1,0,0,5,3,2,40
+394,357,17,639,Mahasamund,Basna,Badesajapali,1,1,0,0,1,1,0,0,5,1,4,80
+394,357,18,640,Mahasamund,Bagbahra,Hathibahra,1,0,1,100,1,2,-1,-100,5,0,5,100
+394,357,19,641,Mahasamund,Bagbahra,Junwani,1,1,0,0,1,2,-1,-100,3,3,0,0
+394,357,20,642,Mahasamund,Bagbahra,Khallari,1,1,0,0,1,1,0,0,3,3,0,0
+394,357,21,643,Mahasamund,Bagbahra,Khamhariya,1,1,0,0,1,2,-1,-100,3,3,0,0
+394,357,22,644,Mahasamund,Bagbahra,Komakhan,1,2,-1,-100,3,1,2,67,5,3,2,40
+394,357,23,645,Mahasamund,Bagbahra,Tendukona,1,1,0,0,1,1,0,0,3,3,0,0
+394,357,24,646,Mahasamund,Bagbahra,Mungaser,0,0,0,0,0,0,0,0,0,0,0,0
+394,357,25,647,Mahasamund,Pithora,Bamhani,1,0,1,100,3,0,3,100,3,3,0,0
+394,357,26,648,Mahasamund,Pithora,Bhithidih,1,1,0,0,3,0,3,100,4,3,1,25
+394,357,27,649,Mahasamund,Pithora,Bhurkoni,1,0,1,100,3,1,2,67,4,1,3,75
+394,357,28,650,Mahasamund,Pithora,Pirda,1,0,1,100,3,1,2,67,4,3,1,25
+394,357,29,651,Mahasamund,Pithora,Saldih,1,0,1,100,3,0,3,100,3,3,0,0
+394,357,30,652,Mahasamund,Pithora,Sankara,1,1,0,0,3,3,0,0,4,2,2,50
+394,357,31,653,Mahasamund,Saraipali,Toshgaon,2,1,1,50,3,1,2,67,3,2,1,33
+395,358,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+395,358,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+395,358,3,654,District,Name of block,Patsendri,2,1,1,50,3,1,2,67,3,3,0,0
+395,358,4,655,District,Name of block,Singhoda,2,1,1,50,3,0,3,100,3,1,2,67
+395,358,5,656,District,Name of block,Baloda,2,1,1,50,3,1,2,67,3,3,0,0
+395,358,6,657,District,Tumgaon,Jhara,1,1,0,0,1,1,0,0,3,3,0,0
+395,358,7,658,District,Tumgaon,Khatti,1,1,0,0,2,2,0,0,3,3,0,0
+395,358,8,659,District,Tumgaon,Sinodha,1,1,0,0,3,3,0,0,5,5,0,0
+395,358,9,660,District,Tumgaon,Birkoni,1,1,0,0,3,3,0,0,5,5,0,0
+395,358,10,661,District,Tumgaon,Gadseoni,0,0,0,0,0,0,0,0,4,4,0,0
+395,358,11,662,District,Tumgaon,Jhalap,1,1,0,0,2,2,0,0,2,1,1,50
+395,358,12,663,District,Tumgaon,Sirpur,1,1,0,0,3,1,2,67,5,1,4,80
+395,358,13,664,District,Tumgaon,Patewa,0,0,0,0,0,0,0,0,0,0,0,0
+395,358,14,665,Gariyaband,Chhurra,Khadma,1,1,0,0,3,1,2,67,5,1,4,80
+395,358,15,666,Gariyaband,Chhurra,Madeli,1,1,0,0,3,1,2,67,5,1,4,80
+395,358,16,667,Gariyaband,Chhurra,Paduka,1,0,1,100,3,1,2,67,5,2,3,60
+395,358,17,668,Gariyaband,Chhurra,Patsiwani,1,0,1,100,3,2,1,33,5,2,3,60
+395,358,18,669,Gariyaband,Chhurra,Rasela,1,0,1,100,3,1,2,67,5,1,4,80
+395,358,19,670,Gariyaband,Deobhog,Diwanmuda,1,1,0,0,3,0,3,100,5,1,4,80
+395,358,20,671,Gariyaband,Deobhog,Jhakharpara,1,1,0,0,3,0,3,100,5,1,4,80
+395,358,21,672,Gariyaband,Deobhog,Supebeda,1,0,1,100,3,0,3,100,5,0,5,100
+395,358,22,673,Gariyaband,Fingeshwar,Jamgaon,1,1,0,0,3,1,2,67,5,1,4,80
+395,358,23,674,Gariyaband,Fingeshwar,Kaundkera,1,1,0,0,3,0,3,100,4,4,0,0
+395,358,24,675,Gariyaband,Fingeshwar,Kopra,1,1,0,0,3,3,0,0,4,3,1,25
+395,358,25,676,Gariyaband,Gariyaband,Kochbay,1,1,0,0,2,2,0,0,3,3,0,0
+395,358,26,677,Gariyaband,Gariyaband,Kosmi,1,1,0,0,0,1,-1,0,1,1,0,0
+395,358,27,678,Gariyaband,Gariyaband,Piparchhedi,1,1,0,0,3,3,0,0,5,3,2,40
+395,358,28,679,Gariyaband,Mainpur,Jhargaon,1,0,1,100,3,0,3,100,5,0,5,100
+395,358,29,680,Gariyaband,Mainpur,Shobha,1,1,0,0,3,0,3,100,5,0,5,100
+395,358,30,681,Gariyaband,Mainpur,Urmal,1,0,1,100,3,0,3,100,5,2,3,60
+396,359,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+396,359,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+396,359,3,682,Jashpur,Bagicha,Champa,1,0,1,100,3,2,1,33,5,1,4,80
+396,359,4,683,Jashpur,Bagicha,Chhichli,1,1,0,0,3,3,0,0,5,2,3,60
+396,359,5,684,Jashpur,Bagicha,Jhikki,1,1,0,0,3,2,1,33,5,2,3,60
+396,359,6,685,Jashpur,Bagicha,Kaliya,1,1,0,0,3,2,1,33,5,0,5,100
+396,359,7,686,Jashpur,Bagicha,Kurrog,1,1,0,0,3,3,0,0,5,3,2,40
+396,359,8,687,Jashpur,Bagicha,Maini,1,1,0,0,3,2,1,33,5,3,2,40
+396,359,9,688,Jashpur,Bagicha,Pandrapath,1,1,0,0,3,3,0,0,5,1,4,80
+396,359,10,689,Jashpur,Bagicha,Sanna,1,1,0,0,3,3,0,0,5,3,2,40
+396,359,11,690,Jashpur,Bagicha,Sulesa,1,1,0,0,3,3,0,0,5,2,3,60
+396,359,12,691,Jashpur,Duldula,Kastura,1,1,0,0,3,3,0,0,5,3,2,40
+396,359,13,692,Jashpur,Kansabel,Bagiya,1,1,0,0,3,3,0,0,5,2,3,60
+396,359,14,693,Jashpur,Kansabel,Bataikela,1,1,0,0,3,3,0,0,5,2,3,60
+396,359,15,694,Jashpur,Kansabel,Dokda,1,1,0,0,3,3,0,0,5,3,2,40
+396,359,16,695,Jashpur,Kunkuri,Ranpur,1,1,0,0,2,3,-1,-50,3,3,0,0
+396,359,17,696,Jashpur,Kunkuri,Naranpur,1,1,0,0,2,3,-1,-50,2,3,-1,-50
+396,359,18,697,Jashpur,Kunkuri,Kunjara,1,1,0,0,2,1,1,50,3,1,2,67
+396,359,19,698,Jashpur,Lodam,Paiku,1,0,1,100,3,0,3,100,4,3,1,25
+396,359,20,699,Jashpur,Lodam,Aara,1,0,1,100,3,2,1,33,4,2,2,50
+396,359,21,700,Jashpur,Lodam,Gholeng,1,0,1,100,3,3,0,0,3,3,0,0
+396,359,22,701,Jashpur,Manora,Asta,1,1,0,0,2,1,1,50,3,3,0,0
+396,359,23,702,Jashpur,Manora,Ghaghra,1,1,0,0,2,1,1,50,3,3,0,0
+396,359,24,703,Jashpur,Manora,Sonkyari,1,1,0,0,3,3,0,0,3,3,0,0
+396,359,25,704,Jashpur,Pathalgaon,Bagbahar,1,1,0,0,5,4,1,20,2,2,0,0
+396,359,26,705,Jashpur,Pathalgaon,Kilkila,1,1,0,0,3,5,-2,-67,5,4,1,20
+396,359,27,706,Jashpur,Pathalgaon,Kotba,1,2,-1,-100,3,5,-2,-67,5,5,0,0
+396,359,28,707,Jashpur,Pathalgaon,Kukagaon,1,1,0,0,3,1,2,67,5,3,2,40
+396,359,29,708,Jashpur,Pathalgaon,Ludeg,1,1,0,0,3,3,0,0,5,2,3,60
+396,359,30,709,Jashpur,Pathalgaon,Surangpani,1,1,0,0,3,4,-1,-33,5,3,2,40
+396,359,31,710,Jashpur,Pathalgaon,Tamta,1,1,0,0,3,3,0,0,5,4,1,20
+397,360,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+397,360,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+397,360,3,711,District,Name of block,Shekharpur,1,0,1,100,5,5,0,0,5,3,2,40
+397,360,4,712,District,Pharsabahar,Bhagora,1,1,0,0,3,0,3,100,3,2,1,33
+397,360,5,713,District,Pharsabahar,Bhelwa,1,1,0,0,3,1,2,67,4,1,3,75
+397,360,6,714,District,Pharsabahar,Kersai,1,0,1,100,3,2,1,33,3,2,1,33
+397,360,7,715,District,Pharsabahar,Kolhenjharya,1,1,0,0,3,2,1,33,3,2,1,33
+397,360,8,716,District,Pharsabahar,Tapkara,1,1,0,0,3,2,1,33,3,1,2,67
+397,360,9,717,Bastar,Lohandiguda,Belar,1,1,0,0,3,2,1,33,3,3,0,0
+397,360,10,718,Bastar,Lohandiguda,Alnaar,1,0,1,100,2,2,0,0,3,2,1,33
+397,360,11,719,Bastar,Lohandiguda,Mardoom,1,0,1,100,3,3,0,0,2,2,0,0
+397,360,12,720,Bastar,Lohandiguda,Hitameta,1,0,1,100,3,2,1,33,3,1,2,67
+397,360,13,721,Bastar,Lohandiguda,Binta,1,0,1,100,3,2,1,33,3,1,2,67
+397,360,14,722,Bastar,Darbha,Neganar,1,1,0,0,3,3,0,0,5,3,2,40
+397,360,15,723,Bastar,Darbha,Koleng,1,1,0,0,3,2,1,33,5,3,2,40
+397,360,16,724,Bastar,Darbha,Pakhanar,1,1,0,0,3,3,0,0,5,3,2,40
+397,360,17,725,Bastar,Nangoor,Adawal,1,1,0,0,3,2,1,33,4,4,0,0
+397,360,18,726,Bastar,Nangoor,Kurandi,1,1,0,0,2,2,0,0,3,3,0,0
+397,360,19,727,Bastar,Nangoor,Tiriya,1,1,0,0,3,3,0,0,3,2,1,33
+397,360,20,728,Bastar,Nangoor,Nagarnar,1,1,0,0,3,3,0,0,4,3,1,25
+397,360,21,729,Bastar,Nangoor,Kumharwand,1,1,0,0,2,2,0,0,4,4,0,0
+397,360,22,730,Bastar,Nangoor,Aasna,1,1,0,0,3,2,1,33,3,3,0,0
+397,360,23,731,Bastar,Nangoor,Titirgaon,1,1,0,0,2,2,0,0,3,3,0,0
+397,360,24,732,Bastar,Badekilepal,Mutanpal,1,1,0,0,3,3,0,0,3,2,1,33
+397,360,25,733,Bastar,Badekilepal,Badekaklur,1,1,0,0,2,2,0,0,3,1,2,67
+397,360,26,734,Bastar,Badekilepal,Kapanar,1,0,1,100,3,2,1,33,3,2,1,33
+397,360,27,735,Bastar,Badekilepal,Chhaparbanpuri,1,0,1,100,3,3,0,0,5,3,2,40
+397,360,28,736,Bastar,Badekilepal,Ghotiya,1,0,1,100,2,0,2,100,4,2,2,50
+397,360,29,737,Bastar,Badekilepal,Jaibel,1,1,0,0,4,2,2,50,5,2,3,60
+397,360,30,738,Bastar,Badekilepal,Kachnar,1,0,1,100,3,3,0,0,6,4,2,33
+397,360,31,739,Bastar,Badekilepal,Kalepal,1,1,0,0,2,2,0,0,5,5,0,0
+398,361,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+398,361,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+398,361,3,740,District,Name of block,Karpawand,1,1,0,0,4,1,3,75,5,4,1,20
+398,361,4,741,District,Name of block,Kesharpal,0,1,-1,0,2,0,2,100,5,0,5,100
+398,361,5,742,District,Name of block,Kolawal,1,1,0,0,4,2,2,50,5,3,2,40
+398,361,6,743,District,Name of block,Kolchur,1,0,1,100,3,0,3,100,4,1,3,75
+398,361,7,744,District,Name of block,Malgaon,1,1,0,0,4,2,2,50,5,4,1,20
+398,361,8,745,District,Name of block,Mangnar,1,1,0,0,4,2,2,50,5,4,1,20
+398,361,9,746,District,Name of block,Mawlibhata,1,1,0,0,2,2,0,0,4,3,1,25
+398,361,10,747,District,Name of block,Mundagaon,1,0,1,100,1,1,0,0,6,0,6,100
+398,361,11,748,District,Name of block,Pakhnakongera,1,0,1,100,2,0,2,100,6,1,5,83
+398,361,12,749,District,Name of block,Ransargipal,1,1,0,0,3,3,0,0,4,3,1,25
+398,361,13,750,District,Name of block,Rotma,1,0,1,100,2,0,2,100,4,1,3,75
+398,361,14,751,District,Name of block,Sighanpur,1,0,1,100,3,3,0,0,3,3,0,0
+398,361,15,752,District,Name of block,Tahkapal,1,1,0,0,3,1,2,67,3,3,0,0
+398,361,16,753,District,Name of block,Tirtha,1,0,1,100,3,0,3,100,4,3,1,25
+398,361,17,754,Bijapur,,Awapalli,1,1,0,0,8,8,0,0,6,4,2,33
+398,361,18,755,Bijapur,,Elmidi,1,1,0,0,4,4,0,0,5,3,2,40
+398,361,19,756,Bijapur,,Basaguda,1,1,0,0,6,6,0,0,5,1,4,80
+398,361,20,757,Bijapur,,Pamed,1,1,0,0,6,4,2,33,5,1,4,80
+398,361,21,758,Bijapur,,Cherpal,1,1,0,0,3,4,-1,-33,4,4,0,0
+398,361,22,759,Bijapur,,Koshalnar,1,0,1,100,3,3,0,0,5,1,4,80
+398,361,23,760,Bijapur,,Kutru,1,0,1,100,8,3,5,63,2,1,1,50
+398,361,24,761,Bijapur,,Madded,1,0,1,100,3,3,0,0,5,3,2,40
+398,361,25,762,Bijapur,,Mirtur,1,0,1,100,3,2,1,33,5,4,1,20
+398,361,26,763,Bijapur,,Tarlaguda,1,1,0,0,3,2,1,33,5,3,2,40
+398,361,27,764,Dantewada,Geedam,Barsur,1,1,0,0,3,3,0,0,3,3,0,0
+398,361,28,765,Dantewada,Geedam,Chindnar,1,1,0,0,3,3,0,0,3,1,2,67
+398,361,29,766,Dantewada,Geedam,Jawanga,1,1,0,0,3,3,0,0,3,4,-1,-33
+398,361,30,767,Dantewada,Geedam,Pharsapal,1,1,0,0,3,3,0,0,2,2,0,0
+398,361,31,768,Dantewada,Geedam,Bade Tumnar,1,1,0,0,3,2,1,33,3,2,1,33
+399,362,1,Sl. No.,District,Name of block,Name of PHC,Medical officer,Staff Nurse,Paramedical staff
+399,362,2,Sl. No.,District,Name of block,Name of PHC,SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent),SS,MIP,vacancy,vacancy ( per cent)
+399,362,3,769,District,Kate Kalyan,Surnar,1,1,0,0,3,2,1,33,3,2,1,33
+399,362,4,770,District,Kate Kalyan,Bade Gudra,1,0,1,100,3,2,1,33,3,2,1,33
+399,362,5,771,District,Kate Kalyan,Bhusaras,1,1,0,0,3,1,2,67,3,1,2,67
+399,362,6,772,District,Kuakonda,Potali,1,1,0,0,3,3,0,0,3,3,0,0
+399,362,7,773,District,Kuakonda,Palnar,1,0,1,100,3,3,0,0,5,5,0,0
+399,362,8,774,District,Kuakonda,Pondum,0,0,0,0,3,3,0,0,5,5,0,0
+399,362,9,775,District,Kuakonda,Metapal,0,0,0,0,3,3,0,0,3,3,0,0
+399,362,10,776,District,Kuakonda,Bacheli,1,2,-1,-100,3,4,-1,-33,2,2,0,0
+399,362,11,,,Total,,768,520,248,32.29,2004,1353,651,32,3032,1930,1102,36

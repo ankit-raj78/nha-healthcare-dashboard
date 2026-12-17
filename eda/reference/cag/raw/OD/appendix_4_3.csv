@@ -1,0 +1,13 @@
+pdf_page,printed_page,row,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11
+276,236,1,Sl. No,Item,Date of procurement,Quantity,Unit cost (contract price of OSMCL) (in ₹),GST per cent,Procured price per unit (in ₹),Excess per unit (in ₹),Total excess on unit cost (in ₹),Extra GST (in ₹),Total excess including GST (in ₹)
+276,236,2,1,Emergency and Recovery Trolley,05.03.2018,1,"29,475",18,"54,000","24,525","24,525","4,415","28,940"
+276,236,3,2,Infantometer,22.08.2018,2,"1,800",12,"2,900","1,100","2,200",264,"2,464"
+276,236,4,3,Patient examination table,30.07.2018,1,"3,200",18,"16,500","13,300","13,300","2,394","15,694"
+276,236,5,4,Direct Ophthalmscope,27.03.2019,1,"12,950",12,"30,576","17,626","17,626","2,115.10","19,741"
+276,236,6,6,Instrument Trolley,17.12.2019,20,"5,740",18,"67,10",970,"19,400","3,492","22,892"
+276,236,7,7,Examination table,17.12.2019,1,"3,200",18,"7,260","4,060","4,060",731,"4,791"
+276,236,8,8,Infantometer Standard Brand- INCO,30.08.2021,4,"1,800",12,"7,800","6,000","24,000","2,880","26,880"
+276,236,9,10,Autoclave Brand-Equitron,15.06.2019,2,"2,02,000",28,"3,90,000","1,88,000","3,76,000","1,05,280","4,81,280"
+276,236,10,11,Hot Air Oven Brand-Equitron,15.06.2019,2,"30,500",28,"1,16,900","86,400","1,72,800","48,384","2,21,184"
+276,236,11,12,Incubator Brand-Equitron,15.06.2019,2,"28,500",18,"99,700","71,200","1,42,400","25,632","1,68,032"
+276,236,12,,Total,,36,,,,,"7,96,311","1,95,587","9,91,898"

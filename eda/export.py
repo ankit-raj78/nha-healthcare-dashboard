@@ -6,20 +6,35 @@ The database is the deliverable; these are convenience copies for tools that
 cannot read DuckDB. They are regenerated, never edited — edit the pipeline and
 re-export.
 
-    exports/facilities_merged.csv       323,359 rows, one per facility
-    exports/facilities_merged.parquet   same, typed and ~10x smaller
+    exports/facilities_merged.csv       317,625 rows, one per facility
+    exports/facilities_merged.parquet   same, typed and ~5x smaller
     exports/source_record_map.csv       341,720 rows, record_uid -> facility_uid
     exports/dim_*.csv                   the vocabulary mappings, for review
+    exports/uid_crosswalk_v1_to_v2.csv  every v1 facility_uid -> its v2 id
+    exports/facility_specialty.csv      one row per facility and specialty
+    exports/dim_specialty.csv           the specialty codebook, with evidence
 
-Run:  .venv/bin/python eda/export.py
+Run:  .venv/bin/python eda/export.py        v2 -> exports/
+      .venv/bin/python eda/export.py v1     v1 -> exports/v1/
+
+exports/facilities_merged.csv is the facility list IndoHealMap is built from. It
+has been the v2 build since 2026-12-16. The v1 list it replaced is kept in
+exports/v1/ so that anything still keyed on a v1 facility_uid can be read
+against uid_crosswalk_v1_to_v2.csv, and so the switch can be undone by copying
+those files back.
 """
 import os
+import sys
 
 import duckdb
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DB = os.path.join(ROOT, "db", "facilities_v1.duckdb")
-OUT = os.path.join(ROOT, "exports")
+CURRENT = "v2"          # the build the map and the agent read
+VERSION = sys.argv[1] if len(sys.argv) > 1 else CURRENT
+if VERSION not in ("v1", "v2"):
+    sys.exit(f"unknown version {VERSION!r}: use v1 or v2")
+DB = os.path.join(ROOT, "db", f"facilities_{VERSION}.duckdb")
+OUT = os.path.join(ROOT, "exports") if VERSION == CURRENT else os.path.join(ROOT, "exports", VERSION)
 
 os.makedirs(OUT, exist_ok=True)
 con = duckdb.connect(DB, read_only=True)
@@ -39,9 +54,14 @@ dump("SELECT * FROM v_facility ORDER BY state, district, name", "facilities_merg
 dump("""SELECT record_uid, facility_uid, source_dataset, source_facility_id,
                name AS source_name, facility_type, district, latitude, longitude
         FROM v_source_record ORDER BY facility_uid""", "source_record_map")
-dump("SELECT * FROM dim_district ORDER BY state_norm, district_canon, n_records DESC",
-     "dim_district")
+dump("SELECT * FROM dim_district ORDER BY state_norm, "
+     + ("district_canon" if VERSION == "v1" else "district") + ", n_records DESC", "dim_district")
 dump("SELECT * FROM dim_facility_type ORDER BY n_records DESC", "dim_facility_type")
 dump("SELECT * FROM dim_ownership ORDER BY n_records DESC", "dim_ownership")
 dump("""SELECT * FROM match_pair ORDER BY match_rule, facility_uid""", "match_pairs_audit")
+if VERSION == "v2":
+    dump("SELECT * FROM uid_crosswalk ORDER BY prev_facility_uid, n_records DESC",
+         "uid_crosswalk_v1_to_v2")
+    dump("SELECT * FROM facility_specialty ORDER BY facility_uid", "facility_specialty")
+    dump("SELECT * FROM dim_specialty", "dim_specialty")
 con.close()
