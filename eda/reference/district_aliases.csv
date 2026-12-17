@@ -1,0 +1,179 @@
+state_norm,spelling,kind,targets
+ANDHRA PRADESH,ANANTAPUR,split,Ananthapuramu|Sri Sathya Sai
+ANDHRA PRADESH,ANANTHPUR,split,Ananthapuramu|Sri Sathya Sai
+ANDHRA PRADESH,ANANTAPUR DISTRICT,split,Ananthapuramu|Sri Sathya Sai
+ANDHRA PRADESH,NELLOR,rename,Sri Potti Sriramulu Nellore
+ANDHRA PRADESH,NELLORE,rename,Sri Potti Sriramulu Nellore
+ANDHRA PRADESH,CUDDAPAH,split,Y.S.R.|Annamayya
+ANDHRA PRADESH,KADAPA DISTRICT,split,Y.S.R.|Annamayya
+ANDHRA PRADESH,Y S R KADAPA,split,Y.S.R.|Annamayya
+ANDHRA PRADESH,KONASEEMA,rename,Dr. B.R. Ambedkar Konaseema
+ARUNACHAL PRADESH,LOWER LOWER DIBANG VALLEY,rename,Lower Dibang Valley
+ASSAM,SIBSAGAR,split,Sivasagar|Charaideo
+ASSAM,NOWGAON,split,Nagaon|Hojai
+ASSAM,KAMRUP RURAL,rename,Kamrup
+ASSAM,KAMRUP METROPOLITAN,rename,Kamrup Metro
+ASSAM,MORIGAON,rename,Marigaon
+ASSAM,N C HILLS,rename,Dima Hasao
+ASSAM,NORTH CACHAR HILL,rename,Dima Hasao
+BIHAR,PURBA CHAMPARAN,rename,Purbi Champaran
+BIHAR,EAST CHAMPARAN,rename,Purbi Champaran
+BIHAR,WEST CHAMPARAN,rename,Pashchim Champaran
+BIHAR,CHAPRA SARAN,rename,Saran
+CHHATTISGARH,KORIYA,rename,Korea
+CHHATTISGARH,KORIA,rename,Korea
+CHHATTISGARH,BALRAMPUR,rename,Balrampur-Ramanujganj
+CHHATTISGARH,BALODA BAZAR,rename,Balodabazar-Bhatapara
+CHHATTISGARH,BALODABAZAR,rename,Balodabazar-Bhatapara
+CHHATTISGARH,BALODA BAJAR,rename,Balodabazar-Bhatapara
+CHHATTISGARH,BALODA BAZAAR,rename,Balodabazar-Bhatapara
+CHHATTISGARH,KANKER,rename,Uttar Bastar Kanker
+CHHATTISGARH,KABIRDHAM,rename,Kabeerdham
+CHHATTISGARH,KAWARDHA,rename,Kabeerdham
+CHHATTISGARH,BAMETARA,rename,Bemetara
+CHHATTISGARH,DANTEWADA,rename,Dakshin Bastar Dantewada
+CHHATTISGARH,BIJAPUR CGH,rename,Bijapur
+GUJARAT,DOHAD,rename,Dahod
+GUJARAT,CHOTA UDAIPUR,rename,Chhotaudepur
+GUJARAT,KUTCH,rename,Kachchh
+GUJARAT,MEHSANA,rename,Mahesana
+GUJARAT,THE DANGS,rename,Dangs
+HARYANA,GURGAON,rename,Gurugram
+HARYANA,SONEPAT,rename,Sonipat
+HARYANA,MOHINDERGARH,rename,Mahendragarh
+HARYANA,MEWAT,rename,Nuh
+HIMACHAL PRADESH,LAHUL SPITI,rename,Lahaul And Spiti
+JAMMU AND KASHMIR,BADGAM,rename,Budgam
+JAMMU AND KASHMIR,PUNCH,rename,Poonch
+JAMMU AND KASHMIR,SHUPIYAN,rename,Shopian
+JAMMU AND KASHMIR,RAJAURI,rename,Rajouri
+JAMMU AND KASHMIR,BANDIPUR,rename,Bandipora
+JHARKHAND,PASHCHIMI SINGHBHUM,rename,West Singhbhum
+JHARKHAND,PURBI SINGHBHUM,rename,East Singhbum
+JHARKHAND,KODARMA,rename,Koderma
+KARNATAKA,BANGALORE,split,Bengaluru Urban|Bengaluru Rural
+KARNATAKA,BANGALORE URBAN,rename,Bengaluru Urban
+KARNATAKA,BANGALORE U,rename,Bengaluru Urban
+KARNATAKA,BANGALORE RURAL,rename,Bengaluru Rural
+KARNATAKA,BANGALORE R,rename,Bengaluru Rural
+KARNATAKA,BIJAPUR,rename,Vijayapura
+KARNATAKA,MYSORE,rename,Mysuru
+KARNATAKA,BELGAUM,rename,Belagavi
+KARNATAKA,TUMKUR,rename,Tumakuru
+KARNATAKA,SHIMOGA,rename,Shivamogga
+KARNATAKA,BELLARY,split,Ballari|Vijayanagara
+KARNATAKA,BALLARY,split,Ballari|Vijayanagara
+KARNATAKA,GULBARGA,rename,Kalaburagi
+KARNATAKA,CHICKBALLAPUR,rename,Chikkaballapura
+KARNATAKA,CHICKMAGALUR,rename,Chikkamagaluru
+LADAKH,LEH,rename,Leh Ladakh
+MADHYA PRADESH,HOSHANGABAD,rename,Narmadapuram
+MADHYA PRADESH,WEST NIMAR,rename,Khargone (West Nimar)
+MADHYA PRADESH,KHARGONE,rename,Khargone (West Nimar)
+MADHYA PRADESH,WEST NIMAR KHARGONE,rename,Khargone (West Nimar)
+MADHYA PRADESH,EAST NIMAR,rename,Khandwa (East Nimar)
+MADHYA PRADESH,EAST NIMAR KHANDWA,rename,Khandwa (East Nimar)
+MADHYA PRADESH,KHANDWA,rename,Khandwa (East Nimar)
+MADHYA PRADESH,NARSINGHPUR,rename,Narsimhapur
+MADHYA PRADESH,MANDSOUR,rename,Mandsaur
+MADHYA PRADESH,AGAR,rename,Agar-Malwa
+MAHARASHTRA,AHMADNAGAR,rename,Ahilyanagar
+MAHARASHTRA,AHMEDNAGAR,rename,Ahilyanagar
+MAHARASHTRA,AHMED NAGAR,rename,Ahilyanagar
+MAHARASHTRA,AURANGABAD,rename,Chhatrapati Sambhajinagar
+MAHARASHTRA,OSMANABAD,rename,Dharashiv
+MAHARASHTRA,BID,rename,Beed
+MAHARASHTRA,RAIGARH,rename,Raigad
+MAHARASHTRA,RAIGARH MH,rename,Raigad
+MAHARASHTRA,AMRAWATI,rename,Amravati
+MEGHALAYA,JAINTIA,split,West Jaintia Hills|East Jaintia Hills
+MIZORAM,SAIHA,rename,Siaha
+NCT OF DELHI,NORTH WEST DELHI,rename,North West
+NCT OF DELHI,EAST DELHI,rename,East
+NCT OF DELHI,SOUTH WEST DELHI,rename,South West
+NCT OF DELHI,SOUTH DELHI,rename,South
+NCT OF DELHI,WEST DELHI,rename,West
+NCT OF DELHI,CENTRAL DELHI,rename,Central
+NCT OF DELHI,SOUTH EAST DELHI,rename,South East
+NCT OF DELHI,NORTH DELHI,rename,North
+NCT OF DELHI,NORTH EAST DELHI,rename,North East
+ODISHA,BALASORE,rename,Baleshwar
+ODISHA,BAUDH,rename,Boudh
+ODISHA,SUBARNAPUR,rename,Sonepur
+ODISHA,SONAPUR,rename,Sonepur
+ODISHA,KEONJHAR,rename,Kendujhar
+ODISHA,DEBAGARH,rename,Deogarh
+ODISHA,KHURDA,rename,Khordha
+ODISHA,NUAPARA,rename,Nuapada
+PUDUCHERRY,PONDICHERRY,rename,Puducherry
+PUNJAB,FIROZPUR,rename,Ferozepur
+PUNJAB,MUKTSAR,rename,Sri Muktsar Sahib
+PUNJAB,MUKATSAR,rename,Sri Muktsar Sahib
+PUNJAB,NAWASHAHAR,rename,Shahid Bhagat Singh Nagar
+PUNJAB,SHAHID BHAGAT SINGH NAGAR NAWANSHAHR,rename,Shahid Bhagat Singh Nagar
+PUNJAB,SAHIBZADA AJIT SINGH NAGAR,rename,S.A.S Nagar
+PUNJAB,MOHALI,rename,S.A.S Nagar
+PUNJAB,ROPAR,rename,Rupnagar
+RAJASTHAN,ANUPGARH,parent,Ganganagar
+RAJASTHAN,NEEM KA THANA,parent,Sikar
+RAJASTHAN,GANGAPURCITY,parent,Sawai Madhopur
+RAJASTHAN,KEKRI,parent,Ajmer
+RAJASTHAN,SHAHPURA,parent,Bhilwara
+RAJASTHAN,DUDU,parent,Jaipur
+RAJASTHAN,CHITTAURGARH,rename,Chittorgarh
+RAJASTHAN,DHAULPUR,rename,Dholpur
+RAJASTHAN,SRI GANGANAGAR,rename,Ganganagar
+SIKKIM,EAST,split,Gangtok|Pakyong
+SIKKIM,EAST SIKKIM,split,Gangtok|Pakyong
+SIKKIM,EAST DISTRICT,split,Gangtok|Pakyong
+SIKKIM,SOUTH,rename,Namchi
+SIKKIM,SOUTH SIKKIM,rename,Namchi
+SIKKIM,SOUTH DISTRICT,rename,Namchi
+SIKKIM,WEST,split,Gyalshing|Soreng
+SIKKIM,WEST SIKKIM,split,Gyalshing|Soreng
+SIKKIM,WEST DISTRICT,split,Gyalshing|Soreng
+SIKKIM,NORTH,rename,Mangan
+SIKKIM,NORTH SIKKIM,rename,Mangan
+TAMIL NADU,KANCHIPURAM,split,Kancheepuram|Chengalpattu|Chennai
+TAMIL NADU,TUTICORIN,rename,Thoothukkudi
+TAMIL NADU,NILGIRIS,rename,The Nilgiris
+TELANGANA,JAYASHANKAR,rename,Jayashankar Bhupalapally
+TELANGANA,WARANGAL URBAN,rename,Hanumakonda
+TELANGANA,WARANGAL RURAL,rename,Warangal
+TELANGANA,YADADRI BHONGIRI,rename,Yadadri Bhuvanagiri
+TELANGANA,JANGAON,rename,Jangoan
+TRIPURA,UNOKOTI,rename,Unakoti
+TRIPURA,SOUTH DISTRICT,split,South Tripura|Gomati
+TRIPURA,NORTH DISTRICT,split,North Tripura|Unakoti
+TRIPURA,WEST DISTRICT,split,West Tripura|Sepahijala|Khowai
+UTTAR PRADESH,ALLAHABAD,rename,Prayagraj
+UTTAR PRADESH,LAKHIMPUR KHERII,rename,Kheri
+UTTAR PRADESH,LAKHIMPUR KHERI,rename,Kheri
+UTTAR PRADESH,FAIZABAD,rename,Ayodhya
+UTTAR PRADESH,G B NAGAR,rename,Gautam Buddha Nagar
+UTTAR PRADESH,J B F NAGAR,rename,Amroha
+UTTAR PRADESH,JYOTIBA PHULE NAGAR,rename,Amroha
+UTTAR PRADESH,S K NAGAR,rename,Sant Kabir Nagar
+UTTAR PRADESH,BADAUN,rename,Budaun
+UTTAR PRADESH,S R NAGAR BHADOHI,rename,Bhadohi
+UTTAR PRADESH,SANT RAVIDAS NAGAR BHADOHI,rename,Bhadohi
+UTTAR PRADESH,MAHAMAYA NAGAR,rename,Hathras
+UTTAR PRADESH,KANSHIRAM NAGAR,rename,Kasganj
+UTTARAKHAND,GARHWAL,rename,Pauri Garhwal
+UTTARAKHAND,PAURI,rename,Pauri Garhwal
+UTTARAKHAND,TEHRI,rename,Tehri Garhwal
+WEST BENGAL,SOUTH TWENTY FOUR PARGAN,rename,South 24 Parganas
+WEST BENGAL,SOUTH TWENTY FOUR PARGANAS,rename,South 24 Parganas
+WEST BENGAL,24 PARAGANAS SOUTH,rename,South 24 Parganas
+WEST BENGAL,NORTH TWENTY FOUR PARGAN,rename,North 24 Parganas
+WEST BENGAL,NORTH TWENTY FOUR PARGANAS,rename,North 24 Parganas
+WEST BENGAL,BARDHAMAN,split,Purba Bardhaman|Paschim Bardhaman
+WEST BENGAL,DARJILING,rename,Darjeeling
+WEST BENGAL,SILIGURI M P,rename,Darjeeling
+WEST BENGAL,MEDINIPUR WEST,split,Paschim Medinipur|Jhargram
+WEST BENGAL,WEST MIDNAPUR,split,Paschim Medinipur|Jhargram
+WEST BENGAL,EAST MIDNAPUR,rename,Purba Medinipur
+WEST BENGAL,PASCHIM BURDWAN,rename,Paschim Bardhaman
+WEST BENGAL,PURBA BURDWAN,rename,Purba Bardhaman
+WEST BENGAL,DAKHSHIN DINAJPUR,rename,Dakshin Dinajpur
+WEST BENGAL,NORTH DINAJPUR,rename,Uttar Dinajpur

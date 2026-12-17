@@ -1,0 +1,391 @@
+uid_a,uid_b,model_label,model_note
+PMJAY:10687,CGHS:1570,match,"same name, same city, 90 m apart"
+NHA:46686,PMJAY:9167,match,"same Saadat district hospital, same Patel Circle address"
+NHA:161954,PHC:14344,match,"unnamed PHC 144 m from PHC Naryaoli, same type"
+NHA:147505,NHA:152648,no,HWC main centre is sub-centre unit housed in CHC
+NHA:63088,CHC:3430,match,"same CHC name, 60 m apart"
+NHA:12910,NHA:91904,match,"same PUHC name, 36 m apart, same colony"
+NHA:8349,PMJAY:7222,match,same PHC name and locality
+PMGSY:7128,PHC:17992,match,identical generic PHC rows at identical coordinates
+NHA:225463,CDAC_BB:5144,no,diagnostic lab vs unrelated blood centre
+PMJAY:10588,PMGSY:3167,match,community hospital at Barjani Talab in both
+NHA:1192,NHA:67663,match,same name and identical address
+NHA:12818,NIN:9829,no,maternity home vs government dispensary
+NHA:187577,PHC:22778,unsure,"CHC vs PHC, same village, 54 m; possibly an upgraded PHC"
+NHA:1415,PMGSY:342,match,"PHC at Kolamasanapalli in both, 19 m apart"
+PMGSY:13648,PHC:31617,match,identical name and coordinates
+NHA:77412,NHA:77413,no,different sub-centre numbers (VNR Peta vs VNR Peta2)
+CGHS:1730,CDAC_BB:5145,no,hospital vs its own blood bank
+NHA:60096,CDAC_BB:4887,no,different hospital's blood centre
+NHA:95094,NHA:99981,match,"same village HWC, same address near panchayat"
+NHA:39236,NHP:315,match,"Govt Medical College Gondia in both, 43 m"
+NHA:45271,NHA:180158,match,same name and identical address
+NHA:63071,PMGSY:12763,match,"same distinctive name, same district"
+NHA:261396,NIN:6707,match,SDH Jagdishpur in both
+NHA:1584,PHC:313,match,"unnamed PHC 41 m from PHC Rajanagaram, same type"
+NHA:27115,NIN:5585,no,pharmacy in hospital premises vs the hospital
+PMJAY:3049,CDAC_BB:564,no,"blood storage unit of the CHC, separate by rule"
+NHA:63323,NHP:380,match,"same medical college name, 74 m"
+NHA:20121,PMJAY:5727,no,different nursing home names
+NHA:29197,NHA:29203,no,hospital vs its attached pharmacy
+NHP:246,CDAC_BB:5564,no,row B is the college blood bank (transfusion dept address)
+NHA:203797,NIN:287,match,Govt Hospital Avudaiyarkoil in both
+NHA:46436,CHC:3122,no,private hospital vs government CHC
+NHA:57995,NHA:57996,match,same name and identical address
+NIN:4982,PMGSY:1013,match,"Lala CHC in both, 91 m"
+NHA:214900,CDAC_BB:5069,no,diagnostic centre vs medical college blood centre
+PMJAY:2860,NIN:7236,match,Civil Hospital is the District Hospital Ratnagiri
+NHA:17338,PMJAY:9654,match,SDH Nilokheri in both
+NHA:39001,NHP:306,match,same medical college name
+PMGSY:1949,PHC:5193,match,identical generic PHC rows at identical coordinates
+NHA:1889,NHA:1890,match,same name and address
+NIN:7018,PMGSY:9361,unsure,"CHC vs ""Government Hospital"" Budalur, 53 m; tier unclear"
+PMJAY:134,CDAC_BB:1279,no,row B is the college blood bank per its address
+NHA:54579,PMJAY:1330,match,"same hospital name, same town"
+NHA:27338,NHA:135734,match,same PHC name and road
+NHA:30064,NHA:30070,match,same name and identical address
+PMJAY:10483,CDAC_BB:3115,unsure,blood-bank registry row named as the college hospital itself
+NHA:59303,NHA:59304,match,same name and address
+NHA:239248,PMGSY:12604,no,"sub-centre Raholi vs ""csc"" at Baniyakhera; name and tier differ"
+NHA:213784,NIN:3084,match,"Govt TB Hospital Prayagraj, 45 m"
+PMJAY:5833,CGHS:1203,match,"same hospital name, same city"
+NHA:181121,NIN:6835,no,"HWC vs CHC, 570 m apart"
+NHA:93526,PMJAY:8138,unsure,several Deshalpar villages in Kachchh; no distance or address
+NHA:217306,NIN:5054,match,"CHC Machhra spelling variant, 69 m"
+NHA:196697,NHA:196698,match,same pharmacy name and address
+NHA:64121,NHA:64122,match,same sub-centre name and address
+NIN:3840,CHC:1414,match,unnamed CHC 30 m from CHC Rampura
+NHA:29833,PMJAY:6016,no,different hospital names
+NHA:97211,PHC:5443,match,HWC and PHC Kodki 5 m apart
+PMJAY:9144,CGHS:1171,match,"same distinctive name, nearby localities in Bhopal"
+NHA:54827,NHA:218748,match,"CHC Musafirkhana spelling variant, 5 m apart"
+NHA:191002,NIN:3875,match,same jail dispensary name
+NHA:26969,NHA:26970,match,same name and identical address
+NHA:47055,NHA:195762,match,same name and identical address
+NHA:103034,PMJAY:10010,match,same dialysis centre name and address
+NHA:46046,NHA:183573,match,same name and identical address
+NHA:156634,PMGSY:5791,match,"unnamed CHC at Amayan, 35 m from CHC Amayan"
+NHA:94744,PHC:5682,match,HWC and PHC Hatharva 51 m apart
+NHA:23054,NHP:185,match,"same institute name, 144 m"
+NHA:79416,NHA:79417,no,PHC vs sub-centre; addresses in different districts
+PMJAY:2461,NIN:7996,match,CHC Sitto Gunno spelling variant
+PMJAY:2801,CDAC_BB:933,no,row B is the hospital blood bank per its address
+NHA:102618,PHC:5466,no,sub-centre vs PHC at one village
+NHA:21781,NIN:9821,match,FRU Karatagi is the CHC Karatagi per address
+NHA:152179,NHA:152180,match,same HWC name and address
+CGHS:719,CDAC_BB:1107,no,different institutions; B is VS Hospital blood bank
+NHA:150038,NHA:150040,match,same name and identical address
+NHA:113509,NHA:113510,match,same PHC name and address
+PMGSY:10424,PMGSY:12573,match,"same hospital name, 16 m apart"
+NHA:7359,NHA:86569,match,same name and identical address
+NHA:173568,NHA:173569,match,same PHC name and taluka
+NHA:57269,NHA:57270,match,same name and address
+NHA:61943,CGHS:1566,match,"same distinctive name, Civil Lines Prayagraj"
+NHA:39476,NHA:169680,match,same name and identical address
+NHA:173890,NHA:176732,no,PHC vs sub-centre at one village
+NHA:63109,PMGSY:12966,match,CHC Sitarganj in both
+PMJAY:3248,CGHS:544,match,"same eye centre name, adjoining localities"
+NHA:172672,CGHS:782,no,different hospital names
+PMJAY:5298,CGHS:496,match,"same eye hospital, Purulia Road in both"
+NHA:213879,NHA:231818,no,CHC vs sub-centre at one town
+NHA:149016,NHA:153939,no,ayurveda dispensary vs homoeo dispensary
+NHA:48209,PMJAY:5198,match,same name and address
+NHA:56656,PMGSY:10755,no,different hospital names
+NHA:16626,PMJAY:687,match,same name core and address 330 Vinay Nagar
+NHA:99409,NHA:99410,match,same sub-centre name and address
+NHA:47818,NHP:427,match,"same medical college name, 70 m"
+NHA:77230,CDAC_BB:128,no,sub-centre vs blood storage unit
+NIN:6637,PMGSY:7398,match,district headquarters hospital Kendrapara in both
+NHA:211072,CDAC_BB:4813,no,women hospital vs district hospital blood centre
+NHA:3626,NHA:3627,match,same sub-centre name and address
+PMJAY:3608,NIN:9514,match,District Women Hospital Muzaffarnagar in both
+NHA:4127,NIN:1402,match,"same model hospital name, same coordinates"
+NIN:5809,CHC:2501,match,CHC Bhandaripokhari in both
+PMJAY:3684,CGHS:618,match,"same eye hospital name, same area"
+NHA:229709,NIN:8404,no,sub-centre vs CHC
+NHA:209899,NHA:241072,no,CHC vs sub-centre at one town
+NHA:224278,PMJAY:2337,match,"CHC Rasra in both, 79 m"
+PMGSY:4270,CHC:1461,match,identical name and coordinates
+NHA:6025,PMJAY:8077,match,PHC Benipatti in both
+NHA:62619,NHA:62620,match,same name and identical address
+NHA:54613,NHA:54614,match,"same name, 23 m, same locality"
+PMGSY:4713,CHC:1654,match,identical generic CHC rows at identical coordinates
+NHA:98773,PMGSY:2184,match,"same CHC name, 89 m"
+NHA:134882,PHC:11387,match,PHC Siddaganga Mutt in both
+NIN:9545,PMGSY:13465,match,"RH is Rural Hospital Rajnagar, 61 m"
+NHA:684,PMJAY:10528,no,government hospital vs private hospital
+NHA:156580,PMJAY:1327,match,"same hospital name, same town"
+PMGSY:8452,CHC:2848,match,identical CHC name
+NHA:46332,PMJAY:3650,match,Divisional Railway Hospital Ajmer in both
+NHA:121822,NHA:121823,match,same name and identical address
+NHA:257603,PHC:3498,no,sub-centre vs unnamed PHC
+NHA:54848,NHA:220150,match,"CHC Pachperwa spelling variant, 19 m"
+NHA:54737,NIN:6496,match,"CHC Hathgam in both, 81 m"
+NIN:9841,CHC:4232,match,Rural Hospital is the CHC Brindabanpur
+NHA:260999,NIN:789,no,PHC vs Sadar (district) hospital
+PMJAY:5481,CGHS:1915,match,"same name, 2 m apart"
+NHA:47147,CGHS:1430,match,"same distinctive hospital name, same city"
+PMGSY:1326,CHC:429,match,identical name and coordinates
+NHA:31308,NHA:31309,match,same name and identical address
+NHA:40339,NHA:171190,match,same name and identical address
+NHA:47235,NHA:197812,match,same name and identical address
+NHA:56679,PMJAY:5867,no,path lab vs hospital
+NHA:120795,PMJAY:2892,match,same name and address
+NHA:173514,PMGSY:6593,no,government PHC vs private doctor's hospital
+NHA:167560,NHA:167561,match,same name and identical address
+NHA:187772,NIN:5449,match,Choti Sarwan CHC in both
+NHA:125057,CHC:1330,unsure,A's address says wellness centre; B is CHC 400 m away
+PMJAY:722,CGHS:1572,match,"same name, Muir Road in both"
+NHA:42376,NIN:7050,match,"Rural Hospital Jaswali in both, 24 m"
+NHA:224091,PMJAY:8859,no,dental clinic vs differently named hospital
+NHA:53142,NHA:205978,match,same name and identical address
+PMJAY:3890,CGHS:1547,match,"same distinctive name, Vaishali, adjacent sectors from geocoding"
+NHA:91179,NIN:4116,match,same dispensary name and address
+PMJAY:6059,CGHS:521,match,"same hospital name, South City 1"
+NHA:48826,CDAC_BB:4603,no,hospital vs unrelated blood centre
+PMGSY:8912,CHC:3070,match,identical generic CHC rows at identical coordinates
+NHA:217977,NIN:4751,no,CHC vs post-partum centre unit
+NHA:100387,PMJAY:7037,match,PHC Bhathvada in both
+NHA:83472,PHC:2086,match,"Nartap MPHC spelling variant, 22 m"
+NHA:27406,PHC:12003,match,"unnamed PHC 345 m from PHC Kokatanur, same type"
+NHA:17983,NHA:17984,match,same name and identical address
+NHA:64660,PMJAY:3134,match,CHC Prathipadu; Kakinada carved from East Godavari
+NHA:242930,PHC:28686,no,sub-centre vs unnamed PHC
+NHA:19122,PMGSY:3532,match,"CHC Bengabad in both, 62 m"
+NHA:205357,NHA:205358,match,"HWC is the sub-centre relabelled, identical address"
+NHA:81281,PHC:1972,match,same MPHC name
+NHA:156860,NIN:4749,match,"Civil Hospital Sendhwa in both, 4 m"
+NIN:4514,CDAC_BB:2808,no,hospital vs its blood storage unit
+NHA:91242,NIN:3551,match,"same dispensary, Block 19 address in both"
+NIN:4344,PHC:31592,match,unnamed block PHC 39 m from Khandaghosh BPHC
+NHA:5945,NHA:260843,match,same name and identical address
+NHA:92090,NIN:7312,match,same SPUHC name
+NHA:15911,PMJAY:10835,match,same trust hospital name and address
+NHA:68094,PHC:887,match,unnamed PHC 10 m from PHC Mandapakala
+NHA:90732,NIN:4530,no,"mohalla clinic vs polyclinic, different blocks"
+NHA:42148,PHC:18225,match,"PHC Asgaon in both, 33 m"
+NHA:69009,PMJAY:9402,match,same name; Sunkesula Road area of Kurnool in both
+NHA:111515,PMGSY:3294,no,private lab vs sub-district hospital
+PMJAY:9760,CGHS:710,match,"same hospital name, 5 m"
+NHA:52578,NHA:52579,no,Thorrur-1 vs Thorrur-2 sub-centres
+NHA:92099,NIN:3849,match,"same SPUHC name, 13 m"
+PMJAY:2682,NIN:8306,unsure,CHC vs government (sub-district) hospital in Lathi; tier unclear
+NHA:10798,NHA:89358,match,same name and identical address
+NHA:33330,NHP:260,match,"Govt Medical College Idukki in both, 63 m"
+PMJAY:10512,CGHS:1701,match,"same hospital name, same city, 340 m"
+NHA:17380,PMJAY:9897,match,"same hospital name, 91 m, Tehsil Camp area"
+PMJAY:6395,CDAC_BB:1728,unsure,blood-bank registry row named as the hospital itself
+NHA:235915,PMGSY:12325,no,sub-centre main centre vs CHC
+NHA:36195,PMJAY:7684,match,PHC Sultanpur in both
+NIN:5058,PMGSY:9490,unsure,"upgraded PHC vs ""government bedded hospital"" Sembanur, 490 m"
+NHA:4384,NHA:84290,match,same name and identical address
+NHA:19079,PMJAY:916,match,"same hospital name, Booty More area"
+NHA:84599,PMGSY:895,no,sub-centre vs model hospital
+PMGSY:3412,CHC:1274,match,identical name and coordinates
+NHA:105069,NHA:105072,match,same name and identical address
+NIN:9365,PMGSY:7539,match,CHC Rajkanika in both
+PMJAY:2185,CDAC_BB:3162,no,CHC vs its blood storage unit
+NHA:246952,PHC:28117,match,unnamed PHC 35 m from UPHC Karwi
+NHA:841,NHA:66121,match,same name and identical address
+NHA:102304,NHA:103360,unsure,"""Gomta 1"" vs unnumbered Gomta sub-centre, different pincodes"
+NHA:61415,PMJAY:9987,match,same name and address 837 Shalimar Garden
+NHA:222901,NHA:241936,no,PHC vs sub-centre at one village
+NHA:181731,NIN:6649,no,"HWC vs CHC, 760 m apart"
+PMJAY:3971,CDAC_BB:3974,no,"different hospitals, different streets"
+NHA:45911,PMJAY:6570,match,"same distinctive hospital name, same town"
+PMJAY:613,NIN:9865,match,Area Hospital Bapatla in both
+NHA:100430,NHA:100433,match,same PHC name and address
+NHA:218795,NHA:218796,match,same name and address
+NHA:163943,CHC:2419,no,sub-centre vs CHC; different states
+PMJAY:6355,CGHS:744,match,same hospital name near SSG Hospital area
+NHA:14486,PMJAY:5057,match,"same name, Civil Road in both"
+PMJAY:5190,CGHS:345,match,"same hospital, Kirti Nagar, spelling typo only"
+NHA:46621,CDAC_BB:3523,unsure,blood-bank registry row named as the hospital itself
+NHA:34647,NIN:4028,match,"District Hospital Sagar, Tili Road in both"
+NHA:20096,NIN:761,no,"B is a private-facility placeholder, not Sadar Hospital"
+NHA:151689,NHA:151690,match,same name and identical address
+NHA:109060,NHA:109061,match,same name and address
+NHA:1927,PMJAY:9402,match,same name; Sunkesula Road area of Kurnool in both
+NHA:46679,NHA:189967,match,same name and identical address
+NHA:43651,NHA:176485,match,same name and identical address
+NHA:19279,PMGSY:3354,match,"Gopikandar facility in both, 65 m"
+PMJAY:3495,NIN:4505,match,District Hospital Chhatarpur in both
+NHA:209726,CHC:4103,match,unnamed CHC 70 m from CHC Ayana
+NHA:67509,PMJAY:6768,match,"same hospital name, Old Gajuwaka Junction"
+PMJAY:9581,CGHS:735,match,"same distinctive name, same city; geocoded address differs"
+NHA:43368,NHA:175839,match,same name and identical address
+NHA:44000,NHA:176917,match,same name and identical address
+NHA:206085,CGHS:1450,no,ultrasound centre vs dental clinic
+PMJAY:9457,CGHS:1647,match,"same eye hospital name variant, 10 m"
+NHA:32365,PMJAY:4543,no,different hospital names and addresses
+PMJAY:5736,CGHS:1912,match,"same eye centre name, Dalanwala area"
+CGHS:973,CDAC_BB:2614,no,dialysis centre vs unrelated blood centre
+NHA:103003,NHA:103006,match,same name and identical address
+NHA:199860,CDAC_BB:3363,no,different hospital names
+NHA:208906,NHA:208908,match,same name and identical address
+NHA:203747,NIN:305,match,GH Mamallapuram is GH Mahabalipuram
+NHA:196976,NIN:8954,match,CHC Parasrampura in both
+NHA:156681,NIN:5408,match,CHC Katthiwada in both
+NHA:222384,PHC:30109,match,"PHC Pakri Chanda in both, 86 m"
+NHA:244033,NHA:244034,match,same name and address
+NHA:191,PMJAY:628,match,Area Hospital Narsipatnam in both
+NHA:120584,PHC:12336,match,unnamed PHC 14 m from PHC Chiluru
+NHA:4872,PMJAY:970,match,"same distinctive hospital name, Bihar Sharif"
+PMJAY:6098,CGHS:1843,unsure,"multi-branch chain; localities differ, no distance"
+NHA:244512,CHC:3866,match,unnamed CHC 8 m from CHC Sirkoni
+PMJAY:5844,CGHS:117,match,"same distinctive name, Narela in both"
+NIN:2874,CDAC_BB:3867,no,TCA Hospital vs Government Hospital; names differ
+NHA:65473,CGHS:57,match,"HCG Cancer Centre, Arilova area in both"
+NHA:65479,CGHS:57,match,"HCG Cancer Centre, Arilova area in both"
+NHA:23376,NHA:23378,match,"same facility ID as name, 15 m, Kukanoor"
+NHA:440,NIN:532,match,CHC Singanamala in both
+NHA:100789,PMJAY:8337,match,PHC Nagarpipliya in both
+NIN:4564,CDAC_BB:2729,no,rural hospital vs its blood storage unit
+NHA:134926,PHC:12189,match,PHC Toranadinni in both
+NHA:178568,NHA:178569,match,"same sub-centre, spelling transposition, same address"
+NIN:3994,PMGSY:7498,match,CHC Jagannathpur in both
+NHA:18022,NHA:111170,match,same name and identical address
+NHA:22706,NHA:143463,no,general hospital vs sub-centre
+NHA:197581,PMJAY:2344,no,pharmacy vs CHC
+NHA:54510,NHA:54511,match,"same hospital name, 28 m"
+NHA:88107,PMJAY:7301,match,PHC Kaudikasa spelling variant; district was split
+NHA:100860,PMJAY:8376,match,PHC Pipaliyaraj in both
+NHA:85351,PMJAY:2846,match,Civil Hospital Manimajra in both
+NHA:90908,NIN:4871,unsure,"Begumpur dispensary vs seed PUHC, 430 m; may differ"
+PMJAY:11111,NHP:33,match,"same institute name, Naharlagun"
+NHA:54606,PMGSY:11455,match,"Chandra Nursing Home, Rampur Garden in both"
+NHA:65478,NHA:65481,match,same name and address
+NHA:41697,PHC:17213,match,"PHC Dhamangaon Pat in both, 15 m"
+NIN:588,CDAC_BB:105,no,CHC vs its blood storage unit
+PMJAY:8632,CGHS:733,match,"same hospital name, adjacent localities, 115 m"
+CGHS:1278,CDAC_BB:3872,unsure,blood-bank registry row named as the same government hospital
+NHA:245854,PMJAY:3628,no,trauma centre vs district women hospital
+PMGSY:5962,CHC:1764,match,identical generic CHC rows at identical coordinates
+NHA:260588,NHA:260589,unsure,"same name, 4 m, but different blocks and pincodes"
+NHA:4545,NHA:85016,match,same name and identical address
+NHA:161972,PHC:14431,match,"PHC Panthpiplai in both, 133 m"
+NHA:76972,NHA:76973,no,Razole 2 vs Razole 3 sub-centres
+NIN:4305,PMGSY:7001,unsure,"Rural Hospital vs ""ZP Hospital"" Lasalgaon, 1.2 km apart"
+NHA:149707,NHA:149708,match,same name and identical address
+NHA:48215,NHA:203956,match,"same name, Durugam Road in both"
+NHA:187853,NIN:0,match,Chunawadh CHC in both
+NHA:243356,CHC:3713,match,unnamed CHC 11 m from CHC Shamsabad
+NHA:48139,NIN:107,match,government hospital Thirukuvalai in both
+NHA:8856,NHA:88409,match,same name and identical address
+PMGSY:2648,CHC:945,match,identical generic CHC rows at identical coordinates
+NHA:15056,NHA:15821,no,PHC vs sub-centre at one village
+NIN:4363,CDAC_BB:3938,no,government hospital vs its blood storage unit
+NHA:12695,PMJAY:4608,match,Hakim Abdul Hameed Centenary Hospital in both
+NHA:70556,NHA:70557,no,Devagudi1 vs Devagudi2 sub-centres
+NHA:18589,CDAC_BB:1299,no,PHC vs another facility's blood storage unit
+NHA:28244,PMJAY:5999,no,pharmacy inside the hospital vs the hospital
+NHA:56890,PMJAY:4990,match,"same name, Indira Mill Square in both"
+PMJAY:8775,CGHS:1090,match,"same eye centre name, 142 m"
+NHA:42482,NHA:174416,match,same name and identical address
+NHA:231245,PHC:29644,match,"both are sub-centre Gangupura, 8 m"
+NHA:49140,CHC:3316,match,CHC Burgampahad spelling variant
+NHA:89574,PHC:4873,no,sub-centre vs unnamed PHC
+NHA:33924,CDAC_BB:2153,no,hospital vs its own blood centre
+PMGSY:13467,NHP:625,match,"Gouri Devi medical institute and hospital, 53 m"
+PMGSY:7035,PHC:18822,match,"village bedded hospital is the PHC, 10 m"
+NHA:35955,NHA:163095,no,PHC vs sub-centre at one village
+NHA:33062,NHA:33063,match,same name and identical address
+NHA:50703,PHC:27052,match,PHC Dilawarpur in both
+PMGSY:7781,CHC:2591,match,"vague name but typed CHC, 21 m from CHC Bhunga"
+PMJAY:7912,CGHS:1911,match,"same hospital name, 41 m"
+NHA:101840,PMJAY:9229,match,"same name, Shree Alekh Complex in both"
+NHA:42036,NHA:173845,match,same name and identical address
+NHA:180401,NIN:8399,match,B's address says Civil Hospital Malerkotla
+NHA:173897,PHC:17790,match,"unnamed PHC 433 m from PHC Thorgavhan, same type"
+NHA:93416,NHA:93417,match,"same ESIS dispensary D 36, same address"
+PMJAY:10220,PMGSY:932,match,"same civil hospital, Joysagar in both"
+NHA:48605,PMGSY:9679,no,private nursing home vs government area hospital
+NHA:7431,NHA:9315,no,ayurved dispensary vs sub-centre
+NHA:108584,NHA:108585,match,same name and identical address
+NHA:205145,PHC:27315,match,"Jamthum PHC in both, 99 m"
+NIN:7187,PMGSY:13627,match,Dwarigeria Rural Hospital in both
+NHA:154978,PHC:13526,no,homoeo dispensary vs PHC
+NIN:4646,PMGSY:4115,match,"CHC Toranagallu in both, 68 m"
+NHA:63109,NIN:9920,match,CHC Sitarganj in both
+NHA:19926,PMJAY:6111,no,different facility names and addresses
+NHA:122433,PMJAY:4047,match,"medical college hospital registered under college name, same campus"
+NHA:16311,NHA:107627,no,CHC vs sub-centre at one town
+NHA:181008,NHA:181009,match,"identical HWC name, 7 m apart"
+NIN:4764,PHC:23432,unsure,"CHC vs PHC, 137 m; possibly upgraded PHC, name differs slightly"
+NHA:50868,PHC:26682,match,"PHC Talamadugu in both, 27 m"
+NHA:55351,PMJAY:3625,match,District Women Hospital Firozabad in both
+NHA:36962,NHA:164325,match,same name and identical address
+PMJAY:5253,CGHS:547,match,"same eye hospital name, 51 m"
+NHA:55759,PMJAY:3929,match,"Dwivedi Hospital Soraon in both, 10 m"
+NHA:144400,NHA:144401,match,same name and street address
+NHA:102297,NHA:102298,match,same sub-centre name and village
+NHA:162011,NHA:164081,no,PHC vs sub-centre at one village
+NHA:135890,PHC:10751,match,PHC Sajipanadu in both
+NHA:100508,PHC:6491,match,PHC Dungar in both
+NHA:5878,CDAC_BB:390,no,nursing home vs blood bank housed in it
+NHA:127795,NHA:127796,match,same name and identical address
+NHA:62551,NHA:247128,match,same name and identical address
+NHA:220014,NHA:220015,match,same name and identical address
+NHA:8849,NHA:88402,match,same name and address
+PMGSY:1159,CHC:218,match,identical name and coordinates
+NIN:6272,PMGSY:7719,match,"CHC Brahmanpada spelling variant, 121 m"
+PMGSY:2864,CHC:962,match,identical generic CHC rows at identical coordinates
+NHA:101655,PHC:5406,unsure,HWC vs PHC Ranjitnagar 340 m apart; HWC may be sub-centre
+NHA:212920,NIN:7734,no,x-ray centre vs district hospital
+PMJAY:4296,CGHS:1467,match,same distinctive name; 6.6 km gap likely geocoding
+NHA:209849,PMJAY:2131,match,CHC Mohanlalganj in both
+NHA:88082,PMJAY:7294,match,PHC Karhibhadar in both
+NHA:9489,NHA:88715,match,same name and identical address
+NHA:47868,NHP:428,match,"same medical college name, 100 m"
+NHA:20133,PMJAY:9421,match,"same hospital name and spelling, same small town"
+NHA:4147,CHC:228,match,"Mohanpur CHC in both, 68 m"
+NHA:49268,PMGSY:9815,no,different hospital names
+NHA:94042,CDAC_BB:956,match,same hospital name; both addresses give its blood bank
+NHA:104180,PMJAY:11173,match,"same UPHC, Suryadeep Residency 1st floor in both"
+NHA:100363,PMJAY:8069,match,PHC Bandharpada in both
+NHA:21994,NIN:6449,match,CHC Yaragatti in both
+NHA:170905,NIN:9895,no,sub-centre in Maharashtra vs CHC in Rajasthan
+NHA:147506,PMGSY:5502,match,"unnamed CHC at Porunnannoor, 31 m"
+NHA:227221,PHC:28827,no,sub-centre vs unnamed PHC
+NHA:118265,NHA:118288,no,"same chain, different shop addresses in different towns"
+NIN:4655,CHC:4235,match,Rural Hospital is the CHC Karandighi
+NHA:148553,PMJAY:4218,match,General Hospital Ernakulam in both
+NIN:7484,PHC:26306,match,A's address says Block PHC Parthibanur
+NHA:96918,NHA:96919,match,"identical HWC name, 14 m apart"
+NHA:203961,NHP:461,match,same Karpagam medical faculty and hospital
+PMGSY:9086,CHC:2692,match,identical name and coordinates
+NHA:12268,NHA:90366,no,hospital vs dental clinic at one address
+NHA:2513,NHA:74246,match,same name and identical address
+PMGSY:11264,CHC:3880,match,identical name and coordinates
+NHA:99738,PHC:5474,match,"PHC Moti Bhadai in both, 30 m"
+NHA:1269,NHA:69633,no,PHC vs numbered sub-centre
+NHA:13554,PMJAY:2496,match,"CHC Talod in both, 87 m"
+NHA:186978,NIN:4896,match,CHC Bichiwara in both
+NHA:35935,PHC:14804,match,unnamed PHC 42 m from PHC Amiliha
+NHA:222055,PHC:28115,match,"PHC Mahadeiya spelling variant, 156 m"
+PMJAY:4131,CGHS:1465,match,"same hospital name, same city"
+NHA:82932,PMJAY:5902,match,"same hospital name, Bazaricherra in both"
+NHA:55989,NHA:213320,match,"same Ganpati Hospital near Dev Par Colony, 14 m"
+NIN:5032,CHC:1324,match,"CHC Hampasagara in both, 34 m"
+NHA:33328,PMJAY:4515,match,Govt Medical College Hospital Ernakulam in both
+PMGSY:1696,CHC:350,match,identical CHC name
+NHA:153046,PHC:13359,unsure,HWC vs PHC Rakkad 195 m apart; HWC may be sub-centre
+NHA:224245,PMJAY:2334,match,CHC Rankhandi in both
+NHA:258405,NHA:258414,unsure,"same name and coordinates, but different blocks and pincodes"
+PMJAY:5559,PHC:19672,match,PHC Laitkynsew in both
+NHA:203827,NIN:2039,no,Government Hospital vs K.S. Hospital; names differ
+NHA:48435,NIN:6012,match,"same name, 51 m, door number 18"
+NHA:130343,NHA:130344,match,same name and identical address
+NHA:48404,PMJAY:9354,match,"same name, Nachiappa Street in both"
+NHA:7076,NIN:5502,match,"CHC Akaltara in both, 36 m"
+NHA:45823,PMGSY:8204,match,"near-identical name, Pangoli Chowk in both"
+NHA:243352,CDAC_BB:4752,no,railway health unit vs charitable blood centre
+NHA:257089,PHC:4044,no,sub-centre vs unnamed PHC
+PMJAY:6847,CGHS:1304,match,Parvathy Hospital Chromepet is the ortho hospital company
+NHA:120422,CHC:1344,match,unnamed CHC 38 m from CHC Wadagera
+NHA:218065,NIN:8341,no,MCH wing vs district male hospital
+NHA:34636,NHA:157125,match,same district hospital and address
+NIN:7261,PMGSY:2959,unsure,"CHC vs Civil Hospital Kotkhai, 20 m; likely upgraded CHC"
+NHA:79343,CHC:312,unsure,A may be a new sub-centre attached to the CHC
+NHA:135631,PHC:24839,no,Kagathur vs Kadathur; different districts and states
+NHA:15008,PHC:6082,match,"PHC Kanjeta in both, 131 m"

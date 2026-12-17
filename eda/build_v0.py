@@ -9,6 +9,7 @@ several sources; `facility` counts are therefore UPPER BOUNDS until Phase 3.
 Every ingest rule here traces to a finding in eda/<KEY>/ — see eda/02_PHASE1_FINDINGS.md.
 """
 import json
+import os
 import re
 import warnings
 
@@ -17,7 +18,9 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 ROOT = "/Users/ankitraj2/asar master data/datasets"
-DB = "/Users/ankitraj2/asar master data/db/facilities_v0.duckdb"
+# FACILITIES_V0_DB lets a rebuild land beside the current file, so the two can be
+# compared before the old one is replaced.
+DB = os.environ.get("FACILITIES_V0_DB", "/Users/ankitraj2/asar master data/db/facilities_v0.duckdb")
 
 # --------------------------------------------------------------------------- utils
 WS = re.compile(r"\s+")
@@ -98,6 +101,9 @@ CANON = [
     "specialty_raw", "specialty_code_system",
     "bed_count", "is_24x7", "abdm_enabled",
     "source_snapshot_date",
+    # What the source itself says about its geography, kept verbatim for v2's
+    # district resolution (eda/lgd.py). Only NHA has these today.
+    "src_lgd_state_code", "src_lgd_district_code", "state_orig_raw", "district_orig_raw",
 ]
 
 
@@ -155,6 +161,11 @@ add("NHA", frame(
     specialty_raw=d["merged_specialties"], specialty_code_system="PMJAY_MS",
     is_24x7=d["24/7"], abdm_enabled=d["ABDM Enabled"],
     source_snapshot_date="2025-03-01",
+    # new_* above are a previous harmonization pass; these are its inputs and its
+    # LGD codes. Where NHA filed a row under the wrong state, new_district_name was
+    # forced to a district of that wrong state and only District_name is still right.
+    src_lgd_state_code=d["state_code"], src_lgd_district_code=d["district_code"],
+    state_orig_raw=d["State_name"], district_orig_raw=d["District_name"],
 ), raw, "collapsed 24/7 fan-out")
 
 # -------------------------------------------------------------------------- PMJAY

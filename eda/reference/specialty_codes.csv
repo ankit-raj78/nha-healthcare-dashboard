@@ -1,0 +1,51 @@
+code_system,code,specialty,nha_label,evidence
+PMJAY_MS,M1,General Medicine,General Medicine,NHA flag M1_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M2,Paediatric medical management,Paediatric medical management,NHA flag M2_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M3,Neo-natal care,Neo-natal,NHA flag M3_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M4,Paediatric cancer,Paediatric cancer,NHA flag M4_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M5,Medical Oncology,Medical Oncology,NHA flag M5_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M6,Radiation Oncology,Radiation Oncology,NHA flag M6_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M7,Emergency Room Packages,Emergency Room Packages (Care requiring less than 12 hrs stay),NHA flag M7_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M8,Mental Disorders Packages,Mental Disorders Packages,NHA flag M8_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,M10,OPD Diagnostic,OPD Diagnostic,NHA flag M10_emp is set on exactly the rows whose text lists this term (4 rows)
+PMJAY_MS,S1,General Surgery,General Surgery,NHA flag S1_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S2,Otorhinolaryngology,Otorhinolaryngology,NHA flag S2_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S3,Ophthalmology,Opthalmology,NHA flag S3_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S4,Obstetrics & Gynaecology,Obstetrics & Gynaecology,NHA flag S4_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S5,Orthopaedics,Orthopaedics,NHA flag S5_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S6,Polytrauma,Polytrauma,NHA flag S6_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S7,Urology,Urology,NHA flag S7_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S8,Neurosurgery,S8,External: Gujarat SHA AB-PMJAY package rate list heads this section "Neurosurgery (S8)". NHA text carries the bare code
+PMJAY_MS,S9,Interventional Neuroradiology,S9,External: Gujarat SHA AB-PMJAY package rate list heads this section "Interventional Neuroradiology (S9)". NHA text carries the bare code
+PMJAY_MS,S10,Plastic & reconstructive surgery,Plastic & reconstructive,NHA flag S10_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S11,Burns management,,External: ASAR speciality data dictionary; HBP procedure code S1100001 is Burns Management. NHA flag S11_emp is a copy of S10_emp so NHA text never names it
+PMJAY_MS,S12,Cardiology,Cardiology,NHA flag S12_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S13,Cardio-thoracic & Vascular surgery,Cardio-thoracic & Vascular surgery,NHA flag S13_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S14,Paediatric surgery,Paediatric surgery,NHA flag S14_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S15,Surgical Oncology,Surgical Oncology,NHA flag S15_emp is set on exactly the rows whose text lists this term
+PMJAY_MS,S16,Oral and Maxillofacial Surgery,Oral and Maxillofacial Surgery,NHA flag S16_emp is set on exactly the rows whose text lists this term
+CGHS_2L,BM,Burns management,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,ER,Emergency Room Packages,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,ID,Infectious Diseases,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,IN,Interventional Neuroradiology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MC,Cardiology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MG,General Medicine,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MM,Mental Disorders Packages,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MN,Neo-natal care,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MO,Medical Oncology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MP,Paediatric medical management,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,MR,Radiation Oncology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SB,Orthopaedics,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SC,Surgical Oncology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SE,Ophthalmology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SG,General Surgery,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SL,Otorhinolaryngology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SM,Oral and Maxillofacial Surgery,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SN,Neurosurgery,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SO,Obstetrics & Gynaecology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SP,Plastic & reconstructive surgery,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SS,Paediatric surgery,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,ST,Polytrauma,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SU,Urology,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,SV,Cardio-thoracic & Vascular surgery,,External: HBP 2.0 User Guidelines specialty code table
+CGHS_2L,US,Unspecified Surgical Package,,External: HBP 2.0 User Guidelines specialty code table
