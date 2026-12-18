@@ -25,12 +25,16 @@ for i in list(df.index[na_ != nb])[:12]:
     print(f"  row {i}: HN={a[i]!r}\n          MHN={b[i]!r}")
 print("\nlength: Hospital Name p50=%d, Manual p50=%d" % (a.str.len().median(), b.str.len().median()))
 # which is cleaner? count of ALLCAPS, digits, trailing junk
+# Named outside the f-string: a backslash inside an f-string expression is a
+# syntax error before Python 3.12. The patterns are unchanged.
+digit_pat = r'\\d'
+non_ascii_pat = r'[^\x00-\x7F]'
 for lab, s in [("Hospital Name", a), ("Manual Hospital Name", b)]:
     v = s.dropna()
     print(f"  {lab}: all-upper={int(v.str.isupper().sum())} "
-          f"contains digit={int(v.str.contains(r'\\d').sum())} "
+          f"contains digit={int(v.str.contains(digit_pat).sum())} "
           f"leading/trailing ws={int((v != v.str.strip()).sum())} "
-          f"non-ascii={int(v.str.contains(r'[^\x00-\x7F]').sum())} "
+          f"non-ascii={int(v.str.contains(non_ascii_pat).sum())} "
           f"len>100={int((v.str.len()>100).sum())}")
 
 # ================= ADDRESS FAMILY =================
