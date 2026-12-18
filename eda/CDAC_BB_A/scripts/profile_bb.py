@@ -6,6 +6,7 @@ Usage:  .venv/bin/python eda/CDAC_BB_A/scripts/profile_bb.py CDAC_BB_A
 
 Read-only with respect to the source CSVs.
 """
+
 import json
 import os
 import re
@@ -84,29 +85,52 @@ def col_profile(df, name, role, flags, notes, max_vc=50):
     if s.dtype == object and dist >= max_vc:
         L = s.dropna().astype(str).str.len()
         out["length_dist"] = {
-            "min": int(L.min()), "p25": int(L.quantile(0.25)), "median": int(L.median()),
-            "p75": int(L.quantile(0.75)), "max": int(L.max()),
+            "min": int(L.min()),
+            "p25": int(L.quantile(0.25)),
+            "median": int(L.median()),
+            "p75": int(L.quantile(0.75)),
+            "max": int(L.max()),
         }
     return out
 
 
 ROLES = {
     "State": ("state_raw", [], ""),
-    "Name": ("facility_name_raw", ["pii_possible"], "facility name; some contain a person's name"),
+    "Name": (
+        "facility_name_raw",
+        ["pii_possible"],
+        "facility name; some contain a person's name",
+    ),
     "Address": ("address_raw", [], "always ends '<place>, Dist. <district>'"),
     "Latitude": ("latitude", [], "primary point geo"),
     "Longitude": ("longitude", [], "primary point geo"),
     "Phone": ("phone", ["pii"], "heavily corrupted by Excel scientific notation"),
     "Email": ("email", ["pii"], ""),
-    "Category": ("facility_ownership_raw", ["coded_vocabulary"], "4-value ownership code"),
-    "new_longitude": ("longitude", ["derived", "redundant_with:Longitude"],
-                      "prior geocoding pass; axis-swapped for rows >=5469; 344 rows invalid in both orientations"),
-    "new_latitude": ("latitude", ["derived", "redundant_with:Latitude"],
-                     "prior geocoding pass; axis-swapped for rows >=5469; 344 rows invalid in both orientations"),
-    "District": ("district_raw", ["redundant_with:Address"],
-                 "current (post-2022) district; 100% reproducible by parsing 'Dist. X' from Address"),
-    "dist_name": ("district_raw", ["redundant_with:District"],
-                  "legacy/LGD district spelling; truncated to 24 chars + '*' for 43 rows"),
+    "Category": (
+        "facility_ownership_raw",
+        ["coded_vocabulary"],
+        "4-value ownership code",
+    ),
+    "new_longitude": (
+        "longitude",
+        ["derived", "redundant_with:Longitude"],
+        "prior geocoding pass; axis-swapped for rows >=5469; 344 rows invalid in both orientations",
+    ),
+    "new_latitude": (
+        "latitude",
+        ["derived", "redundant_with:Latitude"],
+        "prior geocoding pass; axis-swapped for rows >=5469; 344 rows invalid in both orientations",
+    ),
+    "District": (
+        "district_raw",
+        ["redundant_with:Address"],
+        "current (post-2022) district; 100% reproducible by parsing 'Dist. X' from Address",
+    ),
+    "dist_name": (
+        "district_raw",
+        ["redundant_with:District"],
+        "legacy/LGD district spelling; truncated to 24 chars + '*' for 43 rows",
+    ),
 }
 
 
@@ -119,7 +143,9 @@ def main(key):
 
     nname = df.Name.map(norm)
     naddr = df.Address.map(norm)
-    adist = df.Address.str.extract(r"Dist\.\s*([^,]*)$")[0].map(norm).replace("", np.nan)
+    adist = (
+        df.Address.str.extract(r"Dist\.\s*([^,]*)$")[0].map(norm).replace("", np.nan)
+    )
 
     lat = pd.to_numeric(df.Latitude, errors="coerce")
     lon = pd.to_numeric(df.Longitude, errors="coerce")
@@ -142,8 +168,13 @@ def main(key):
     prof = {
         "dataset_key": key,
         "source_file": src,
-        "read_kwargs": {"encoding": "utf-8", "dtype": "str", "keep_default_na": False,
-                        "na_values": [""], "sep": ","},
+        "read_kwargs": {
+            "encoding": "utf-8",
+            "dtype": "str",
+            "keep_default_na": False,
+            "na_values": [""],
+            "sep": ",",
+        },
         "n_rows": int(len(df)),
         "n_cols": int(df.shape[1]),
         "raw_line_count": raw_line_count(path),
@@ -161,10 +192,12 @@ def main(key):
             "near_dupe_name_geo": near,
             "dup_on_name_address": int(df.duplicated(subset=["Name", "Address"]).sum()),
             "dup_on_normalized_name": int(nname.duplicated().sum()),
-            "method": ("exact = duplicated() over all source columns; "
-                       "near_dupe_name_geo = duplicated() over "
-                       "(lowercased alnum-normalized Name, Latitude rounded to 3dp, Longitude rounded to 3dp) "
-                       "~= same name within ~110 m"),
+            "method": (
+                "exact = duplicated() over all source columns; "
+                "near_dupe_name_geo = duplicated() over "
+                "(lowercased alnum-normalized Name, Latitude rounded to 3dp, Longitude rounded to 3dp) "
+                "~= same name within ~110 m"
+            ),
         },
         "geo_quality": {
             "column_pair": "Latitude/Longitude",
@@ -177,7 +210,9 @@ def main(key):
             "new_lat_lon_pair": {
                 "valid_as_labelled": int(new_ok_asis.sum()),
                 "valid_only_if_axes_swapped": int((new_ok_swap & ~new_ok_asis).sum()),
-                "invalid_in_both_orientations": int((~new_ok_asis & ~new_ok_swap).sum()),
+                "invalid_in_both_orientations": int(
+                    (~new_ok_asis & ~new_ok_swap).sum()
+                ),
                 "swap_block_starts_at_row_index": SWAP_BLOCK_START,
             },
         },
@@ -189,18 +224,42 @@ def main(key):
                 "and duplicated %d times. The tightest composite tried, "
                 "(Name, Address, Latitude, Longitude), still has %d duplicate rows -> "
                 "this dataset has NO usable source primary key; one must be synthesised."
-                % (int(df.Name.duplicated().sum()), int(df.Email.isna().sum()),
-                   int(df.Email.duplicated().sum()),
-                   int(df.duplicated(subset=["Name", "Address", "Latitude", "Longitude"]).sum()))
+                % (
+                    int(df.Name.duplicated().sum()),
+                    int(df.Email.isna().sum()),
+                    int(df.Email.duplicated().sum()),
+                    int(
+                        df.duplicated(
+                            subset=["Name", "Address", "Latitude", "Longitude"]
+                        ).sum()
+                    ),
+                )
             ),
         },
         "coded_vocabularies": {
             "Category": sorted(df.Category.dropna().unique().tolist()),
             "State": sorted(df.State.dropna().unique().tolist()),
             "Name_facility_type_tokens": {
-                t: int(df.Name.str.contains(r"\b" + t + r"\b", case=False, na=False, regex=True).sum())
-                for t in ["BSU", "BSC", "SGH", "DHH", "SDH", "CHC", "PHC", "RH", "GH",
-                          "MCH", "ESI", "AIIMS", "IRCS"]
+                t: int(
+                    df.Name.str.contains(
+                        r"\b" + t + r"\b", case=False, na=False, regex=True
+                    ).sum()
+                )
+                for t in [
+                    "BSU",
+                    "BSC",
+                    "SGH",
+                    "DHH",
+                    "SDH",
+                    "CHC",
+                    "PHC",
+                    "RH",
+                    "GH",
+                    "MCH",
+                    "ESI",
+                    "AIIMS",
+                    "IRCS",
+                ]
             },
         },
         "er_readiness": {
@@ -209,17 +268,25 @@ def main(key):
             "has_geo_pct": round(100.0 * (~null_geo).mean(), 3),
             "has_valid_india_geo_pct": round(100.0 * ok.mean(), 3),
             "has_district": bool("District" in df.columns),
-            "district_parseable_from_address_pct": round(100.0 * adist.notna().mean(), 3),
+            "district_parseable_from_address_pct": round(
+                100.0 * adist.notna().mean(), 3
+            ),
             "has_state_pct": round(100.0 * df.State.notna().mean(), 3),
             "has_pincode": False,
-            "unmatchable_row_pct": round(100.0 * (df.Name.isna() | (null_geo & adist.isna())).mean(), 3),
+            "unmatchable_row_pct": round(
+                100.0 * (df.Name.isna() | (null_geo & adist.isna())).mean(), 3
+            ),
             "blocking_key_viable": True,
         },
     }
     with open(os.path.join(outdir, "profile.json"), "w") as fh:
         json.dump(prof, fh, indent=2, ensure_ascii=False)
     print("wrote", os.path.join(outdir, "profile.json"))
-    print(json.dumps({k: v for k, v in prof.items() if k not in ("columns",)}, indent=2)[:4000])
+    print(
+        json.dumps({k: v for k, v in prof.items() if k not in ("columns",)}, indent=2)[
+            :4000
+        ]
+    )
 
 
 if __name__ == "__main__":

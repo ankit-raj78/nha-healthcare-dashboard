@@ -4,16 +4,32 @@ Every case here is a shape seen in the CAG reports: borders drawn as thin filled
 rectangles, shaded header cells that are not borders, a district label written
 once in a cell merged down several rows, and that label rotated a quarter turn.
 """
+
 from cag import lattice as L
 
 
 def rect(x0, top, x1, bottom, stroke=False):
-    return {"x0": x0, "x1": x1, "top": top, "bottom": bottom,
-            "width": x1 - x0, "height": bottom - top, "stroke": stroke, "fill": not stroke}
+    return {
+        "x0": x0,
+        "x1": x1,
+        "top": top,
+        "bottom": bottom,
+        "width": x1 - x0,
+        "height": bottom - top,
+        "stroke": stroke,
+        "fill": not stroke,
+    }
 
 
 def ch(text, x0, top, w=4.0, h=8.0, matrix=(1, 0, 0, 1, 0, 0)):
-    return {"text": text, "x0": x0, "x1": x0 + w, "top": top, "bottom": top + h, "matrix": matrix}
+    return {
+        "text": text,
+        "x0": x0,
+        "x1": x0 + w,
+        "top": top,
+        "bottom": top + h,
+        "matrix": matrix,
+    }
 
 
 def word(text, x0, top):
@@ -21,6 +37,7 @@ def word(text, x0, top):
 
 
 # ---------------------------------------------------------------- borders
+
 
 def test_a_thin_filled_rectangle_is_a_border():
     h, v = L.border_segments([rect(10, 20, 110, 20.5), rect(10, 20, 10.5, 80)], [])
@@ -58,6 +75,7 @@ def test_pieces_on_one_line_with_a_real_gap_stay_apart():
 
 # ------------------------------------------------------------------- grid
 
+
 def merged_district_grid():
     """Three columns, two data rows; the first column is one cell merged down both.
 
@@ -86,7 +104,13 @@ def test_a_point_outside_every_border_has_no_cell():
 
 def test_rows_follow_the_finest_column_and_repeat_the_merged_cell():
     g = merged_district_grid()
-    chars = word("Dist", 10, 16) + word("a", 58, 6) + word("1", 98, 6) + word("b", 58, 26) + word("2", 98, 26)
+    chars = (
+        word("Dist", 10, 16)
+        + word("a", 58, 6)
+        + word("1", 98, 6)
+        + word("b", 58, 26)
+        + word("2", 98, 26)
+    )
     rows = L.grid_rows(g, chars)
     assert [r.cells for r in rows] == [["Dist", "a", "1"], ["Dist", "b", "2"]]
 
@@ -99,6 +123,7 @@ def test_a_gap_between_two_tables_is_not_a_row():
 
 
 # ------------------------------------------------------------------- text
+
 
 def test_cell_text_reads_left_to_right_then_down():
     chars = word("Baloda", 10, 10) + word("Bazar", 10, 20)
@@ -124,12 +149,18 @@ def test_text_rotated_to_read_upwards_is_read_bottom_to_top():
 
 def test_two_rotated_lines_are_read_left_to_right():
     up = (0, 1, -1, 0, 0, 0)
-    first = [ch(c, 60, 290 - 4 * i, w=8, h=4, matrix=up) for i, c in enumerate("Baloda")]
-    second = [ch(c, 72, 290 - 4 * i, w=8, h=4, matrix=up) for i, c in enumerate("Bazar")]
+    first = [
+        ch(c, 60, 290 - 4 * i, w=8, h=4, matrix=up) for i, c in enumerate("Baloda")
+    ]
+    second = [
+        ch(c, 72, 290 - 4 * i, w=8, h=4, matrix=up) for i, c in enumerate("Bazar")
+    ]
     assert L.cell_text(second + first, (54, 217, 94, 310)) == "Baloda Bazar"
 
 
 def test_text_rotated_to_read_downwards_is_read_top_to_bottom():
     down = (0, -1, 1, 0, 0, 0)
-    chars = [ch(c, 70, 220 + 4 * i, w=8, h=4, matrix=down) for i, c in enumerate("Sukma")]
+    chars = [
+        ch(c, 70, 220 + 4 * i, w=8, h=4, matrix=down) for i, c in enumerate("Sukma")
+    ]
     assert L.cell_text(chars, (54, 217, 94, 310)) == "Sukma"

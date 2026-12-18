@@ -8,14 +8,21 @@ naive cell-by-cell read shifts columns on any row with a blank.
 
     .venv/bin/python eda/reference/make_lgd_csv.py <download.xls>
 """
+
 import csv
 import os
 import sys
 import xml.etree.ElementTree as ET
 
 SS = "urn:schemas-microsoft-com:office:spreadsheet"
-COLS = ["state_code", "state_name", "district_code", "district_name",
-        "census2001_code", "census2011_code"]
+COLS = [
+    "state_code",
+    "state_name",
+    "district_code",
+    "district_name",
+    "census2001_code",
+    "census2011_code",
+]
 
 
 def read_rows(path):

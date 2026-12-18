@@ -16,6 +16,7 @@ Every mapping produced is written to a dim_* table so it is auditable and
 correctable by hand — the enum is a decision, not a fact, and it should be
 reviewable as one.
 """
+
 import re
 
 import pandas as pd
@@ -26,25 +27,53 @@ WS = re.compile(r"\s+")
 # --------------------------------------------------------------- facility_type
 # The enum. Ordered coarse -> specific; `classify_type` returns exactly one.
 TYPES = [
-    "SUB_CENTRE", "PHC", "CHC", "SUB_DISTRICT_HOSPITAL", "DISTRICT_HOSPITAL",
-    "MEDICAL_COLLEGE", "HOSPITAL", "WELLNESS_CENTRE", "DISPENSARY", "CLINIC",
-    "DENTAL", "AYUSH", "PHARMACY", "DIAGNOSTIC_LAB", "IMAGING_CENTRE",
-    "DIALYSIS_CENTRE", "PHYSIOTHERAPY", "MATERNITY_HOME", "BLOOD_BANK",
-    "BLOOD_STORAGE_UNIT", "OTHER", "UNKNOWN",
+    "SUB_CENTRE",
+    "PHC",
+    "CHC",
+    "SUB_DISTRICT_HOSPITAL",
+    "DISTRICT_HOSPITAL",
+    "MEDICAL_COLLEGE",
+    "HOSPITAL",
+    "WELLNESS_CENTRE",
+    "DISPENSARY",
+    "CLINIC",
+    "DENTAL",
+    "AYUSH",
+    "PHARMACY",
+    "DIAGNOSTIC_LAB",
+    "IMAGING_CENTRE",
+    "DIALYSIS_CENTRE",
+    "PHYSIOTHERAPY",
+    "MATERNITY_HOME",
+    "BLOOD_BANK",
+    "BLOOD_STORAGE_UNIT",
+    "OTHER",
+    "UNKNOWN",
 ]
 
 # Hard classes. Two records whose types fall in *different* classes are never the
 # same real-world entity, however close their coordinates. A blood bank sited
 # inside a hospital campus is still a different facility from the hospital.
 TYPE_CLASS = {
-    "BLOOD_BANK": "BLOOD", "BLOOD_STORAGE_UNIT": "BLOOD",
+    "BLOOD_BANK": "BLOOD",
+    "BLOOD_STORAGE_UNIT": "BLOOD",
     "PHARMACY": "RETAIL",
-    "DIAGNOSTIC_LAB": "DIAG", "IMAGING_CENTRE": "DIAG",
-    "SUB_CENTRE": "CARE", "PHC": "CARE", "CHC": "CARE",
-    "SUB_DISTRICT_HOSPITAL": "CARE", "DISTRICT_HOSPITAL": "CARE",
-    "MEDICAL_COLLEGE": "CARE", "HOSPITAL": "CARE", "WELLNESS_CENTRE": "CARE",
-    "DISPENSARY": "CARE", "CLINIC": "CARE", "MATERNITY_HOME": "CARE",
-    "DENTAL": "CARE", "AYUSH": "CARE", "DIALYSIS_CENTRE": "CARE",
+    "DIAGNOSTIC_LAB": "DIAG",
+    "IMAGING_CENTRE": "DIAG",
+    "SUB_CENTRE": "CARE",
+    "PHC": "CARE",
+    "CHC": "CARE",
+    "SUB_DISTRICT_HOSPITAL": "CARE",
+    "DISTRICT_HOSPITAL": "CARE",
+    "MEDICAL_COLLEGE": "CARE",
+    "HOSPITAL": "CARE",
+    "WELLNESS_CENTRE": "CARE",
+    "DISPENSARY": "CARE",
+    "CLINIC": "CARE",
+    "MATERNITY_HOME": "CARE",
+    "DENTAL": "CARE",
+    "AYUSH": "CARE",
+    "DIALYSIS_CENTRE": "CARE",
     "PHYSIOTHERAPY": "CARE",
 }
 
@@ -55,60 +84,145 @@ TYPE_CLASS = {
 # and sub-centres were relabelled HWCs, so HWC/PHC pairs are frequently the same
 # building under two names and must stay mergeable.
 PUBLIC_TIER = {
-    "SUB_CENTRE": 1, "PHC": 2, "CHC": 3,
-    "SUB_DISTRICT_HOSPITAL": 4, "DISTRICT_HOSPITAL": 5, "MEDICAL_COLLEGE": 6,
+    "SUB_CENTRE": 1,
+    "PHC": 2,
+    "CHC": 3,
+    "SUB_DISTRICT_HOSPITAL": 4,
+    "DISTRICT_HOSPITAL": 5,
+    "MEDICAL_COLLEGE": 6,
 }
 
 # Tier rank, used when a cluster's members disagree: the more specific label wins.
-TYPE_RANK = {t: i for i, t in enumerate([
-    "UNKNOWN", "OTHER", "CLINIC", "DISPENSARY", "WELLNESS_CENTRE", "SUB_CENTRE",
-    "PHYSIOTHERAPY", "DENTAL", "AYUSH", "MATERNITY_HOME", "PHARMACY",
-    "DIAGNOSTIC_LAB", "IMAGING_CENTRE", "DIALYSIS_CENTRE", "BLOOD_STORAGE_UNIT",
-    "BLOOD_BANK", "PHC", "CHC", "HOSPITAL", "SUB_DISTRICT_HOSPITAL",
-    "DISTRICT_HOSPITAL", "MEDICAL_COLLEGE",
-])}
+TYPE_RANK = {
+    t: i
+    for i, t in enumerate(
+        [
+            "UNKNOWN",
+            "OTHER",
+            "CLINIC",
+            "DISPENSARY",
+            "WELLNESS_CENTRE",
+            "SUB_CENTRE",
+            "PHYSIOTHERAPY",
+            "DENTAL",
+            "AYUSH",
+            "MATERNITY_HOME",
+            "PHARMACY",
+            "DIAGNOSTIC_LAB",
+            "IMAGING_CENTRE",
+            "DIALYSIS_CENTRE",
+            "BLOOD_STORAGE_UNIT",
+            "BLOOD_BANK",
+            "PHC",
+            "CHC",
+            "HOSPITAL",
+            "SUB_DISTRICT_HOSPITAL",
+            "DISTRICT_HOSPITAL",
+            "MEDICAL_COLLEGE",
+        ]
+    )
+}
 
 # Ordered rules over the concatenated (type_raw + ' ' + name) text. First hit wins,
 # so the specific patterns must precede the generic ones.
 _TYPE_RULES = [
     ("BLOOD_STORAGE_UNIT", r"\bBSU\b|BLOOD\s*STORAGE"),
-    ("BLOOD_BANK",         r"BLOOD\s*(BANK|CENTRE|CENTER)|\bBB\b"),
-    ("MEDICAL_COLLEGE",    r"MEDICAL\s+COLLEGE|\bAIIMS\b|INSTITUTE OF MEDICAL|"
-                           r"(AYURVEDA|HOMEOPATHY|UNANI|SIDDHA|DENTAL) COLLEGE|\bCOLLEGE\b"),
-    ("DISTRICT_HOSPITAL",  r"DISTRICT\s+HOSPITAL|\bDH\b|CIVIL HOSPITAL|GENERAL HOSPITAL"),
-    ("SUB_DISTRICT_HOSPITAL", r"SUB[\s-]*DISTRICT\s+HOSPITAL|\bSDH\b|"
-                              r"SUB[\s-]*DIVISIONAL HOSPITAL|TALUKA HOSPITAL|REFERRAL HOSPITAL"),
-    ("CHC",                r"COMMUNITY\s+HEALTH\s+(CENTRE|CENTER)|\bCHC\b|"
-                           r"URBAN COMMUNITY HEALTH"),
-    ("PHC",                r"PRIMARY\s+HEALTH\s+(CENTRE|CENTER|UNIT)|\bPHC\b|\bUPHC\b|"
-                           r"MINI PHC|ADDITIONAL PHC"),
-    ("SUB_CENTRE",         r"SUB[\s-]*(CENTRE|CENTER)|\bSC\b|\bHSC\b|HEALTH SUB"),
-    ("WELLNESS_CENTRE",    r"WELLNESS|\bHWC\b|AAM AADMI (MOHALLA )?CLINIC|MOHALLA CLINIC"),
-    ("DIALYSIS_CENTRE",    r"DIALYSIS"),
-    ("PHYSIOTHERAPY",      r"PHYSIOTHERAP"),
-    ("IMAGING_CENTRE",     r"IMAGING|RADIOLOG|\bMRI\b|\bCT SCAN\b|SONOGRAPH|CATH\s*LAB"),
-    ("DIAGNOSTIC_LAB",     r"DIAGNOSTIC|PATHOLOG|\bLAB(ORATORY)?\b|COLLECTION CENTRE"),
-    ("PHARMACY",           r"PHARMAC|\bCHEMIST\b|MEDICAL STORE|JAN AUSHADHI|DRUG STORE"),
-    ("DENTAL",             r"DENTAL|DENTIST"),
-    ("MATERNITY_HOME",     r"MATERNITY|POST\s*PARTUM|NURSING HOME"),
-    ("AYUSH",              r"AYURVED|HOMEOPATH|HOMOEOPATH|UNANI|SIDDHA|\bYOGA\b|\bAYUSH\b"),
-    ("HOSPITAL",           r"HOSPITAL|\bNURSING\b|BEDDED"),
-    ("DISPENSARY",         r"DISPENSAR"),
-    ("CLINIC",             r"CLINIC|POLYCLINIC|DAY CARE|DOCTOR|\bOPD\b"),
-    ("OTHER",              r"OTHERS?"),
+    ("BLOOD_BANK", r"BLOOD\s*(BANK|CENTRE|CENTER)|\bBB\b"),
+    (
+        "MEDICAL_COLLEGE",
+        r"MEDICAL\s+COLLEGE|\bAIIMS\b|INSTITUTE OF MEDICAL|"
+        r"(AYURVEDA|HOMEOPATHY|UNANI|SIDDHA|DENTAL) COLLEGE|\bCOLLEGE\b",
+    ),
+    (
+        "DISTRICT_HOSPITAL",
+        r"DISTRICT\s+HOSPITAL|\bDH\b|CIVIL HOSPITAL|GENERAL HOSPITAL",
+    ),
+    (
+        "SUB_DISTRICT_HOSPITAL",
+        r"SUB[\s-]*DISTRICT\s+HOSPITAL|\bSDH\b|"
+        r"SUB[\s-]*DIVISIONAL HOSPITAL|TALUKA HOSPITAL|REFERRAL HOSPITAL",
+    ),
+    ("CHC", r"COMMUNITY\s+HEALTH\s+(CENTRE|CENTER)|\bCHC\b|" r"URBAN COMMUNITY HEALTH"),
+    (
+        "PHC",
+        r"PRIMARY\s+HEALTH\s+(CENTRE|CENTER|UNIT)|\bPHC\b|\bUPHC\b|"
+        r"MINI PHC|ADDITIONAL PHC",
+    ),
+    ("SUB_CENTRE", r"SUB[\s-]*(CENTRE|CENTER)|\bSC\b|\bHSC\b|HEALTH SUB"),
+    ("WELLNESS_CENTRE", r"WELLNESS|\bHWC\b|AAM AADMI (MOHALLA )?CLINIC|MOHALLA CLINIC"),
+    ("DIALYSIS_CENTRE", r"DIALYSIS"),
+    ("PHYSIOTHERAPY", r"PHYSIOTHERAP"),
+    ("IMAGING_CENTRE", r"IMAGING|RADIOLOG|\bMRI\b|\bCT SCAN\b|SONOGRAPH|CATH\s*LAB"),
+    ("DIAGNOSTIC_LAB", r"DIAGNOSTIC|PATHOLOG|\bLAB(ORATORY)?\b|COLLECTION CENTRE"),
+    ("PHARMACY", r"PHARMAC|\bCHEMIST\b|MEDICAL STORE|JAN AUSHADHI|DRUG STORE"),
+    ("DENTAL", r"DENTAL|DENTIST"),
+    ("MATERNITY_HOME", r"MATERNITY|POST\s*PARTUM|NURSING HOME"),
+    ("AYUSH", r"AYURVED|HOMEOPATH|HOMOEOPATH|UNANI|SIDDHA|\bYOGA\b|\bAYUSH\b"),
+    ("HOSPITAL", r"HOSPITAL|\bNURSING\b|BEDDED"),
+    ("DISPENSARY", r"DISPENSAR"),
+    ("CLINIC", r"CLINIC|POLYCLINIC|DAY CARE|DOCTOR|\bOPD\b"),
+    ("OTHER", r"OTHERS?"),
 ]
 _TYPE_RULES = [(t, re.compile(p)) for t, p in _TYPE_RULES]
 
 # Words that carry no identity — a name that is *only* these is not a name.
 # Used both for type derivation and for the name-informativeness test in resolve.py.
 GENERIC_NAME_WORDS = {
-    "PRIMARY", "HEALTH", "CENTRE", "CENTER", "COMMUNITY", "SUB", "SUBCENTRE",
-    "PHC", "CHC", "SC", "HSC", "UPHC", "PHU", "HWC", "WELLNESS", "AND",
-    "HOSPITAL", "GOVT", "GOVERNMENT", "GENERAL", "CIVIL", "DISTRICT", "STATE",
-    "CLINIC", "DISPENSARY", "MEDICAL", "UNIT", "NEW", "OLD", "MAIN", "THE",
-    "OF", "DR", "SMT", "SHRI", "ADDITIONAL", "MINI", "URBAN", "RURAL", "BEDDED",
-    "NURSING", "HOME", "CARE", "TRUST", "PVT", "LTD", "PRIVATE", "PUBLIC",
-    "BLOOD", "BANK", "BSU", "STORAGE", "SERVICES", "SERVICE", "INDIA",
+    "PRIMARY",
+    "HEALTH",
+    "CENTRE",
+    "CENTER",
+    "COMMUNITY",
+    "SUB",
+    "SUBCENTRE",
+    "PHC",
+    "CHC",
+    "SC",
+    "HSC",
+    "UPHC",
+    "PHU",
+    "HWC",
+    "WELLNESS",
+    "AND",
+    "HOSPITAL",
+    "GOVT",
+    "GOVERNMENT",
+    "GENERAL",
+    "CIVIL",
+    "DISTRICT",
+    "STATE",
+    "CLINIC",
+    "DISPENSARY",
+    "MEDICAL",
+    "UNIT",
+    "NEW",
+    "OLD",
+    "MAIN",
+    "THE",
+    "OF",
+    "DR",
+    "SMT",
+    "SHRI",
+    "ADDITIONAL",
+    "MINI",
+    "URBAN",
+    "RURAL",
+    "BEDDED",
+    "NURSING",
+    "HOME",
+    "CARE",
+    "TRUST",
+    "PVT",
+    "LTD",
+    "PRIVATE",
+    "PUBLIC",
+    "BLOOD",
+    "BANK",
+    "BSU",
+    "STORAGE",
+    "SERVICES",
+    "SERVICE",
+    "INDIA",
 }
 
 
@@ -142,15 +256,26 @@ def _up(v):
 
 # ------------------------------------------------------------------ ownership
 _OWN_RULES = [
-    ("PPP",                     r"PARTNERSHIP|\bPPP\b"),
-    ("PRIVATE_NOT_FOR_PROFIT",  r"NOT\s*FOR\s*PROFIT|CHARITABLE|TRUST|SOCIETY|"
-                                r"RED CROSS|\bNGO\b|VOL"),
-    ("PRIVATE_FOR_PROFIT",      r"PRIVATE|\bPVT\b|FOR\s*PROFIT|CORPORATE"),
-    ("GOVERNMENT",              r"GOV|PUBLIC|STATE|CENTRAL|MUNICIPAL|\bESI\b|RAILWAY|"
-                                r"DEFENCE|ARMY|AUTONOMOUS"),
+    ("PPP", r"PARTNERSHIP|\bPPP\b"),
+    (
+        "PRIVATE_NOT_FOR_PROFIT",
+        r"NOT\s*FOR\s*PROFIT|CHARITABLE|TRUST|SOCIETY|" r"RED CROSS|\bNGO\b|VOL",
+    ),
+    ("PRIVATE_FOR_PROFIT", r"PRIVATE|\bPVT\b|FOR\s*PROFIT|CORPORATE"),
+    (
+        "GOVERNMENT",
+        r"GOV|PUBLIC|STATE|CENTRAL|MUNICIPAL|\bESI\b|RAILWAY|"
+        r"DEFENCE|ARMY|AUTONOMOUS",
+    ),
 ]
 _OWN_RULES = [(t, re.compile(p)) for t, p in _OWN_RULES]
-OWNERSHIPS = ["GOVERNMENT", "PRIVATE_FOR_PROFIT", "PRIVATE_NOT_FOR_PROFIT", "PPP", "UNKNOWN"]
+OWNERSHIPS = [
+    "GOVERNMENT",
+    "PRIVATE_FOR_PROFIT",
+    "PRIVATE_NOT_FOR_PROFIT",
+    "PPP",
+    "UNKNOWN",
+]
 
 
 def classify_ownership(raw):
@@ -168,10 +293,34 @@ def classify_ownership(raw):
 # Without this guard NORTH GOA / SOUTH GOA merge at ratio 89, and
 # PURBA BARDHAMAN / PASCHIM BARDHAMAN at 82.
 DIRECTIONAL = {
-    "NORTH", "SOUTH", "EAST", "WEST", "CENTRAL", "UPPER", "LOWER", "NEW", "OLD",
-    "PURBA", "PASCHIM", "PURBI", "PASCHIMI", "DAKSHIN", "DAKSHINA", "UTTAR",
-    "UTTARA", "PURVI", "MADHYA", "INNER", "OUTER", "GREATER", "NORTHERN",
-    "SOUTHERN", "EASTERN", "WESTERN", "RURAL", "URBAN",
+    "NORTH",
+    "SOUTH",
+    "EAST",
+    "WEST",
+    "CENTRAL",
+    "UPPER",
+    "LOWER",
+    "NEW",
+    "OLD",
+    "PURBA",
+    "PASCHIM",
+    "PURBI",
+    "PASCHIMI",
+    "DAKSHIN",
+    "DAKSHINA",
+    "UTTAR",
+    "UTTARA",
+    "PURVI",
+    "MADHYA",
+    "INNER",
+    "OUTER",
+    "GREATER",
+    "NORTHERN",
+    "SOUTHERN",
+    "EASTERN",
+    "WESTERN",
+    "RURAL",
+    "URBAN",
 }
 _DISTRICT_NOISE = re.compile(r"\b(DISTRICT|DISTT|DIST|ZILLA|ZILA|JILA)\b")
 _NUM = re.compile(r"\d+")
@@ -237,14 +386,24 @@ def build_district_map(df, threshold=DISTRICT_SIM_THRESHOLD):
             else:
                 leaders.append((stem, variant))
                 rows.append((state, variant, variant, r["n"], True, 100.0))
-    return pd.DataFrame(rows, columns=[
-        "state_norm", "district_norm", "district_canon", "n_records",
-        "is_canonical", "similarity"])
+    return pd.DataFrame(
+        rows,
+        columns=[
+            "state_norm",
+            "district_norm",
+            "district_canon",
+            "n_records",
+            "is_canonical",
+            "similarity",
+        ],
+    )
 
 
 def apply_district_map(df, dmap):
     key = df["state_norm"].fillna("") + "|" + df["district_norm"].fillna("")
-    lut = dict(zip(dmap["state_norm"] + "|" + dmap["district_norm"], dmap["district_canon"]))
+    lut = dict(
+        zip(dmap["state_norm"] + "|" + dmap["district_norm"], dmap["district_canon"])
+    )
     return key.map(lut).where(df["district_norm"].notna())
 
 
@@ -261,6 +420,7 @@ CORPUS_TOKEN_MAX = 500
 def corpus_generic_tokens(names, max_df=CORPUS_TOKEN_MAX):
     """Tokens appearing in more than `max_df` records — non-identifying by frequency."""
     from collections import Counter
+
     cnt = Counter()
     for n in names:
         if n:
@@ -278,8 +438,11 @@ def name_core(name_norm, extra_generic=frozenset()):
     """
     if not name_norm:
         return ""
-    toks = [t for t in _NAME_NOISE.sub(" ", str(name_norm)).split()
-            if len(t) > 2 and t not in GENERIC_NAME_WORDS and t not in extra_generic]
+    toks = [
+        t
+        for t in _NAME_NOISE.sub(" ", str(name_norm)).split()
+        if len(t) > 2 and t not in GENERIC_NAME_WORDS and t not in extra_generic
+    ]
     return " ".join(toks)
 
 

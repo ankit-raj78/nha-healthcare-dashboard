@@ -17,6 +17,7 @@ Adds to the database
 
 and writes exports/cag/ for tools that cannot read DuckDB.
 """
+
 import os
 import sys
 
@@ -36,17 +37,33 @@ OUT = os.path.join(ROOT, "exports", "cag")
 # facility row may still sit under the parent, and an audit table may too, so
 # either is accepted as the other when matching names.
 CARVED_OUT = {
-    "CHHATTISGARH": [("Bilaspur", "Gaurela-Pendra-Marwahi"), ("Korea", "Manendragarh-Chirmiri-Bharatpur(M C B)"),
-                     ("Janjgir-Champa", "Sakti"), ("Raigarh", "Sarangarh-Bilaigarh"),
-                     ("Balodabazar-Bhatapara", "Sarangarh-Bilaigarh"),
-                     ("Rajnandgaon", "Khairagarh-Chhuikhadan-Gandai"),
-                     ("Rajnandgaon", "Mohla-Manpur-Ambagarh Chouki")],
-    "TAMIL NADU": [("Tirunelveli", "Tenkasi"), ("Viluppuram", "Kallakurichi"),
-                   ("Kancheepuram", "Chengalpattu"), ("Vellore", "Ranipet"), ("Vellore", "Tirupathur"),
-                   ("Nagapattinam", "Mayiladuthurai")],
-    "ASSAM": [("Sonitpur", "Biswanath"), ("Sivasagar", "Charaideo"), ("Nagaon", "Hojai"),
-              ("Jorhat", "Majuli"), ("Dhubri", "South Salmara Mancachar"),
-              ("Karbi Anglong", "West Karbi Anglong"), ("Barpeta", "Bajali"), ("Baksa", "Tamulpur")],
+    "CHHATTISGARH": [
+        ("Bilaspur", "Gaurela-Pendra-Marwahi"),
+        ("Korea", "Manendragarh-Chirmiri-Bharatpur(M C B)"),
+        ("Janjgir-Champa", "Sakti"),
+        ("Raigarh", "Sarangarh-Bilaigarh"),
+        ("Balodabazar-Bhatapara", "Sarangarh-Bilaigarh"),
+        ("Rajnandgaon", "Khairagarh-Chhuikhadan-Gandai"),
+        ("Rajnandgaon", "Mohla-Manpur-Ambagarh Chouki"),
+    ],
+    "TAMIL NADU": [
+        ("Tirunelveli", "Tenkasi"),
+        ("Viluppuram", "Kallakurichi"),
+        ("Kancheepuram", "Chengalpattu"),
+        ("Vellore", "Ranipet"),
+        ("Vellore", "Tirupathur"),
+        ("Nagapattinam", "Mayiladuthurai"),
+    ],
+    "ASSAM": [
+        ("Sonitpur", "Biswanath"),
+        ("Sivasagar", "Charaideo"),
+        ("Nagaon", "Hojai"),
+        ("Jorhat", "Majuli"),
+        ("Dhubri", "South Salmara Mancachar"),
+        ("Karbi Anglong", "West Karbi Anglong"),
+        ("Barpeta", "Bajali"),
+        ("Baksa", "Tamulpur"),
+    ],
     "ODISHA": [],
 }
 
@@ -57,8 +74,11 @@ CARVED_OUT = {
 # under Balod, 34 of Kanker's and 16 of Dantewada's under Bastar. Assam's is the
 # Guwahati case already noted in the merge report.
 FILED_UNDER = {
-    "CHHATTISGARH": [("Balod", "Balodabazar-Bhatapara"), ("Bastar", "Uttar Bastar Kanker"),
-                     ("Bastar", "Dakshin Bastar Dantewada")],
+    "CHHATTISGARH": [
+        ("Balod", "Balodabazar-Bhatapara"),
+        ("Bastar", "Uttar Bastar Kanker"),
+        ("Bastar", "Dakshin Bastar Dantewada"),
+    ],
     "ASSAM": [("Kamrup", "Kamrup Metro")],
 }
 
@@ -72,7 +92,9 @@ def families(places):
             p = places.code_of.get((state, entities.L._squash(parent)))
             c = places.code_of.get((state, entities.L._squash(child)))
             if p is None or c is None:
-                raise ValueError(f"CARVED_OUT names a district LGD does not have: {state} {parent} / {child}")
+                raise ValueError(
+                    f"CARVED_OUT names a district LGD does not have: {state} {parent} / {child}"
+                )
             fam.setdefault(p, {p}).add(c)
             fam.setdefault(c, {c}).add(p)
     return fam
@@ -82,13 +104,21 @@ def college_words(e):
     """(every word a row of this college may use, the words that name it, the
     words that only say where it is)."""
     rk = e["report_key"]
-    words = lambda text: {w for w in link.facility_tokens(text, link.DROP_COLLEGE) if len(w) > 1}  # noqa: E731
+    words = lambda text: {
+        w for w in link.facility_tokens(text, link.DROP_COLLEGE) if len(w) > 1
+    }  # noqa: E731
     tokens = set()
-    for text in [e["name"], e["town"], e["district"]] + str(e["names_printed"] or "").split("|"):
+    for text in [e["name"], e["town"], e["district"]] + str(
+        e["names_printed"] or ""
+    ).split("|"):
         tokens |= words(text)
     tokens |= words(entities.COLLEGE_ALSO.get((rk, e["name_key"]), ""))
     by_place = e["entity_id"].endswith("-MCH-" + e["name_key"])
-    return tokens, words(e["town"] if by_place else e["name"]), words(e["town"]) | words(e["district"])
+    return (
+        tokens,
+        words(e["town"] if by_place else e["name"]),
+        words(e["town"]) | words(e["district"]),
+    )
 
 
 def compute_links(ents, facilities, fam):
@@ -99,27 +129,52 @@ def compute_links(ents, facilities, fam):
     by_state = {s: g.to_dict("records") for s, g in facilities.groupby("state")}
     for rows in by_state.values():
         for r in rows:
-            r["lgd_district_code"] = None if pd.isna(r["lgd_district_code"]) else int(r["lgd_district_code"])
+            r["lgd_district_code"] = (
+                None if pd.isna(r["lgd_district_code"]) else int(r["lgd_district_code"])
+            )
     fac = ents[ents["level"] == "FACILITY"]
     name_count = fac.groupby(["state", "entity_type", "name_key"]).size().to_dict()
-    colleges = fac[fac["entity_type"] == "MEDICAL_COLLEGE"].groupby("lgd_district_code").size().to_dict()
+    colleges = (
+        fac[fac["entity_type"] == "MEDICAL_COLLEGE"]
+        .groupby("lgd_district_code")
+        .size()
+        .to_dict()
+    )
     raw = []
     for e in fac.to_dict("records"):
-        code = int(e["lgd_district_code"]) if str(e["lgd_district_code"]).strip() not in ("", "nan") else None
-        entity = dict(e, lgd_district_code=code,
-                      alt_keys=[k for k in str(e["alt_keys"] or "").split("|") if k],
-                      district_keys=[k for k in str(e["district_keys"] or "").split("|") if k])
+        code = (
+            int(e["lgd_district_code"])
+            if str(e["lgd_district_code"]).strip() not in ("", "nan")
+            else None
+        )
+        entity = dict(
+            e,
+            lgd_district_code=code,
+            alt_keys=[k for k in str(e["alt_keys"] or "").split("|") if k],
+            district_keys=[k for k in str(e["district_keys"] or "").split("|") if k],
+        )
         if e["entity_type"] == "MEDICAL_COLLEGE":
             entity["tokens"], entity["core"], entity["place"] = college_words(e)
             entity["sole_in_district"] = colleges.get(e["lgd_district_code"]) == 1
-        found = link.link_entity(entity, by_state.get(e["state"], []),
-                                 family=fam.get(code, {code}),
-                                 unique_in_state=name_count[(e["state"], e["entity_type"], e["name_key"])] == 1)
+        found = link.link_entity(
+            entity,
+            by_state.get(e["state"], []),
+            family=fam.get(code, {code}),
+            unique_in_state=name_count[(e["state"], e["entity_type"], e["name_key"])]
+            == 1,
+        )
         for l in found:
             l["entity_type"] = e["entity_type"]
         raw += found
     kept, dropped = link.resolve_conflicts(raw)
-    cols = ["entity_id", "facility_uid", "link_method", "name_similarity", "facility_name", "entity_type"]
+    cols = [
+        "entity_id",
+        "facility_uid",
+        "link_method",
+        "name_similarity",
+        "facility_name",
+        "entity_type",
+    ]
     return (pd.DataFrame(kept, columns=cols), pd.DataFrame(dropped, columns=cols))
 
 
@@ -209,36 +264,55 @@ rows. No cell was left unread. The other tables have no total to check against.
 
 def write_readme(con):
     import datetime
+
     q = lambda sql: con.execute(sql).fetchall()  # noqa: E731
-    one = lambda sql: q(sql)[0][0]               # noqa: E731
+    one = lambda sql: q(sql)[0][0]  # noqa: E731
     checks = pd.read_csv(os.path.join(REF, "totals_check.csv"), dtype=str)
     text = README.format(
         today=datetime.date.today().isoformat(),
-        reports="\n".join(f"- **{r[0]}** — {r[1]}, {r[2]} ({r[3]}): {r[4]} tables"
-                          for r in q("""SELECT r.state, r.title, r.report_no, r.report_id,
+        reports="\n".join(
+            f"- **{r[0]}** — {r[1]}, {r[2]} ({r[3]}): {r[4]} tables"
+            for r in q("""SELECT r.state, r.title, r.report_no, r.report_id,
                                                (SELECT count(*) FROM cag_table t WHERE t.report_id = r.report_id)
-                                        FROM cag_report r ORDER BY 1""")),
+                                        FROM cag_report r ORDER BY 1""")
+        ),
         n_tables=one("SELECT count(*) FROM cag_table"),
         n_values=one("SELECT count(*) FROM cag_value"),
         n_districts=one("SELECT count(*) FROM cag_entity WHERE level = 'DISTRICT'"),
         n_facilities=one("SELECT count(*) FROM cag_entity WHERE level = 'FACILITY'"),
-        n_linked=one("SELECT count(*) FROM v_cag_entity WHERE level = 'FACILITY' AND n_facility_rows > 0"),
-        n_unlinked=one("SELECT count(*) FROM v_cag_entity WHERE level = 'FACILITY' AND n_facility_rows = 0"),
+        n_linked=one(
+            "SELECT count(*) FROM v_cag_entity WHERE level = 'FACILITY' AND n_facility_rows > 0"
+        ),
+        n_unlinked=one(
+            "SELECT count(*) FROM v_cag_entity WHERE level = 'FACILITY' AND n_facility_rows = 0"
+        ),
         n_rows=one("SELECT count(DISTINCT facility_uid) FROM cag_facility_link"),
-        methods="\n".join(f"   - `{m}`: {n:,}" for m, n in q(
-            "SELECT link_method, count(*) FROM cag_facility_link GROUP BY 1 ORDER BY 2 DESC")),
-        n_checks=len(checks), n_agree=int((checks["agrees"] == "True").sum()),
+        methods="\n".join(
+            f"   - `{m}`: {n:,}"
+            for m, n in q(
+                "SELECT link_method, count(*) FROM cag_facility_link GROUP BY 1 ORDER BY 2 DESC"
+            )
+        ),
+        n_checks=len(checks),
+        n_agree=int((checks["agrees"] == "True").sum()),
         n_total_tables=checks["table_id"].nunique(),
         n_rows_known=one("SELECT count(*) FROM cag_table WHERE n_rows_expected <> ''"),
-        n_rows_ok=one("SELECT count(*) FROM cag_table WHERE n_rows_expected <> '' AND n_rows = n_rows_expected"))
+        n_rows_ok=one(
+            "SELECT count(*) FROM cag_table WHERE n_rows_expected <> '' AND n_rows = n_rows_expected"
+        ),
+    )
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8") as fh:
         fh.write(text)
     print(f"  wrote {os.path.join(OUT, 'README.md')}")
 
 
 def main():
-    read = lambda name: pd.read_csv(os.path.join(REF, name), dtype=str, keep_default_na=False)  # noqa: E731
-    reports, tables, ents, values = (read(n) for n in ("reports.csv", "tables.csv", "entities.csv", "values.csv"))
+    read = lambda name: pd.read_csv(
+        os.path.join(REF, name), dtype=str, keep_default_na=False
+    )  # noqa: E731
+    reports, tables, ents, values = (
+        read(n) for n in ("reports.csv", "tables.csv", "entities.csv", "values.csv")
+    )
     values["value"] = pd.to_numeric(values["value"], errors="coerce")
     values["pdf_page"] = values["pdf_page"].astype(int)
     ents["audited"] = ents["audited"] == "1"
@@ -248,16 +322,28 @@ def main():
     facilities = con.execute(
         "SELECT facility_uid, name, facility_type, type_class, ownership, state, district, "
         "lgd_district_code, latitude, longitude FROM v_facility WHERE state IN ("
-        + ",".join("?" * len(states)) + ")", states).df()
+        + ",".join("?" * len(states))
+        + ")",
+        states,
+    ).df()
     facilities["lgd_district_code"] = facilities["lgd_district_code"].astype("Int64")
-    facilities = facilities[facilities["type_class"].isna() | (facilities["type_class"] == "CARE")]
+    facilities = facilities[
+        facilities["type_class"].isna() | (facilities["type_class"] == "CARE")
+    ]
 
     links, dropped = compute_links(ents, facilities, families(entities.Places()))
     ents_db = ents.copy()
-    ents_db["lgd_district_code"] = pd.to_numeric(ents_db["lgd_district_code"], errors="coerce").astype("Int64")
+    ents_db["lgd_district_code"] = pd.to_numeric(
+        ents_db["lgd_district_code"], errors="coerce"
+    ).astype("Int64")
 
-    for name, frame in (("cag_report", reports), ("cag_table", tables), ("cag_entity", ents_db),
-                        ("cag_value", values), ("cag_facility_link", links.drop(columns=["entity_type"]))):
+    for name, frame in (
+        ("cag_report", reports),
+        ("cag_table", tables),
+        ("cag_entity", ents_db),
+        ("cag_value", values),
+        ("cag_facility_link", links.drop(columns=["entity_type"])),
+    ):
         con.register("_frame", frame)
         con.execute(f"CREATE OR REPLACE TABLE {name} AS SELECT * FROM _frame")
         con.unregister("_frame")
@@ -272,36 +358,65 @@ def main():
         print(f"  {n:>7,} rows  {path}")
 
     print(f"loaded into {DB}")
-    dump("SELECT * FROM v_cag_facility ORDER BY state, district, cag_name, facility_uid, table_id, period, indicator",
-         "cag_facility_values.csv")
-    dump("SELECT * FROM v_cag_district ORDER BY state, district, table_id, period, indicator",
-         "cag_district_values.csv")
-    dump("""SELECT l.facility_uid, f.name AS facility_name, f.facility_type, f.ownership, f.district AS facility_district,
+    dump(
+        "SELECT * FROM v_cag_facility ORDER BY state, district, cag_name, facility_uid, table_id, period, indicator",
+        "cag_facility_values.csv",
+    )
+    dump(
+        "SELECT * FROM v_cag_district ORDER BY state, district, table_id, period, indicator",
+        "cag_district_values.csv",
+    )
+    dump(
+        """SELECT l.facility_uid, f.name AS facility_name, f.facility_type, f.ownership, f.district AS facility_district,
                    f.latitude, f.longitude, e.entity_id, e.name AS cag_name, e.entity_type, e.state,
                    e.district AS cag_district, e.lgd_district_code, e.audited, l.link_method, l.name_similarity
             FROM cag_facility_link l JOIN cag_entity e USING (entity_id) JOIN v_facility f USING (facility_uid)
-            ORDER BY e.state, e.district, e.name, l.facility_uid""", "cag_facility_links.csv")
-    dump("SELECT * FROM v_cag_entity ORDER BY state, level, entity_type, district, name", "cag_entities.csv")
-    dump("""SELECT * FROM v_cag_entity WHERE level = 'FACILITY' AND n_facility_rows = 0
-            ORDER BY state, entity_type, district, name""", "cag_unlinked.csv")
+            ORDER BY e.state, e.district, e.name, l.facility_uid""",
+        "cag_facility_links.csv",
+    )
+    dump(
+        "SELECT * FROM v_cag_entity ORDER BY state, level, entity_type, district, name",
+        "cag_entities.csv",
+    )
+    dump(
+        """SELECT * FROM v_cag_entity WHERE level = 'FACILITY' AND n_facility_rows = 0
+            ORDER BY state, entity_type, district, name""",
+        "cag_unlinked.csv",
+    )
     dump("SELECT * FROM cag_table ORDER BY table_id", "cag_tables.csv")
-    dump("""SELECT v.table_id, t.label, t.state, t.level, t.entity_type, v.indicator,
+    dump(
+        """SELECT v.table_id, t.label, t.state, t.level, t.entity_type, v.indicator,
                    count(*) AS n_values, count(v.value) AS n_numeric, min(v.value) AS min_value,
                    max(v.value) AS max_value
             FROM cag_value v JOIN cag_table t USING (table_id)
-            GROUP BY ALL ORDER BY v.table_id, v.indicator""", "cag_indicators.csv")
+            GROUP BY ALL ORDER BY v.table_id, v.indicator""",
+        "cag_indicators.csv",
+    )
     con.register("_dropped", dropped)
-    dump("SELECT * FROM _dropped ORDER BY facility_uid, name_similarity DESC", "cag_links_dropped.csv")
+    dump(
+        "SELECT * FROM _dropped ORDER BY facility_uid, name_similarity DESC",
+        "cag_links_dropped.csv",
+    )
     write_readme(con)
 
     print("\naudit facilities linked to the facility list")
-    for row in con.execute("""
+    for row in con.execute(
+        """
         SELECT state, entity_type, count(*) entities, count(*) FILTER (n_facility_rows > 0) linked,
                sum(n_facility_rows) facility_rows
-        FROM v_cag_entity WHERE level = 'FACILITY' GROUP BY 1, 2 ORDER BY 1, 2""").fetchall():
-        print(f"  {row[0]:<13} {row[1]:<22} {row[3]:>4} of {row[2]:>4} linked  -> {int(row[4]):>5} facility rows")
-    print("link methods:", dict(con.execute(
-        "SELECT link_method, count(*) FROM cag_facility_link GROUP BY 1 ORDER BY 2 DESC").fetchall()))
+        FROM v_cag_entity WHERE level = 'FACILITY' GROUP BY 1, 2 ORDER BY 1, 2"""
+    ).fetchall():
+        print(
+            f"  {row[0]:<13} {row[1]:<22} {row[3]:>4} of {row[2]:>4} linked  -> {int(row[4]):>5} facility rows"
+        )
+    print(
+        "link methods:",
+        dict(
+            con.execute(
+                "SELECT link_method, count(*) FROM cag_facility_link GROUP BY 1 ORDER BY 2 DESC"
+            ).fetchall()
+        ),
+    )
     con.close()
     # launch.sh reloads when the database is newer than this file; closing the
     # connection is what last touches the database, so stamp the file after it

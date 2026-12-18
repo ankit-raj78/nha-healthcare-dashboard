@@ -10,6 +10,7 @@ guardrails, and model choice stay identical between them.
 
 Requires ANTHROPIC_API_KEY (or an `ant auth login` profile).
 """
+
 import os
 import sys
 import textwrap
@@ -19,14 +20,18 @@ import agent
 
 def main() -> None:
     if not os.path.exists(agent.DB):
-        sys.exit(f"Database not found at {agent.DB}\n"
-                 "Build it first:  .venv/bin/python eda/build_v0.py "
-                 "&& .venv/bin/python eda/build_v1.py && .venv/bin/python eda/build_v2.py")
+        sys.exit(
+            f"Database not found at {agent.DB}\n"
+            "Build it first:  .venv/bin/python eda/build_v0.py "
+            "&& .venv/bin/python eda/build_v1.py && .venv/bin/python eda/build_v2.py"
+        )
     try:
         client = agent.build_client()
     except Exception as e:
-        sys.exit(f"Could not create an Anthropic client: {e}\n"
-                 "Set ANTHROPIC_API_KEY, or run `ant auth login`.")
+        sys.exit(
+            f"Could not create an Anthropic client: {e}\n"
+            "Set ANTHROPIC_API_KEY, or run `ant auth login`."
+        )
 
     show_sql = "--sql" in sys.argv
     argv = [a for a in sys.argv[1:] if a != "--sql"]

@@ -31,35 +31,107 @@ How a link was made is in `link_method`:
 Nobody has checked these links by hand. The method and similarity are there so
 that someone can, starting with the fuzzy ones.
 """
+
 import re
 
 from rapidfuzz import fuzz
 
-FUZZY_MIN = 90            # DEVRIBANGLA / DEORIBANGLA is 91; DONDI / DONDILOHARA is 62
-FUZZY_MIN_LONG = 85       # KHARANGA / KHARENGA: allowed for long names that start and end alike
+FUZZY_MIN = 90  # DEVRIBANGLA / DEORIBANGLA is 91; DONDI / DONDILOHARA is 62
+FUZZY_MIN_LONG = (
+    85  # KHARANGA / KHARENGA: allowed for long names that start and end alike
+)
 LONG_NAME = 7
-FUZZY_MIN_LEN = 5         # shorter names differ by one letter too easily
+FUZZY_MIN_LEN = 5  # shorter names differ by one letter too easily
 FUZZY_MAX_LEN_DIFF = 2
 
 # Words that say what kind of facility a row is, not which one.
 DROP = {
-    "CHC", "PHC", "UPHC", "BPHC", "APHC", "HWC", "COMMUNITY", "PRIMARY", "HEALTH",
-    "CENTRE", "CENTER", "WELLNESS", "AND", "DISTRICT", "HOSPITAL", "HOSP", "DH", "DHH", "DHQH",
-    "GHQH", "GH", "HQ", "HEAD", "QUARTERS", "QUARTER", "HEADQUARTERS", "HEADQUARTER", "GOVERNMENT",
-    "GOVT", "CIVIL", "CH", "THE", "OF", "AT", "SDH", "TKH", "NTKH", "TALUK", "AAM", "AB",
+    "CHC",
+    "PHC",
+    "UPHC",
+    "BPHC",
+    "APHC",
+    "HWC",
+    "COMMUNITY",
+    "PRIMARY",
+    "HEALTH",
+    "CENTRE",
+    "CENTER",
+    "WELLNESS",
+    "AND",
+    "DISTRICT",
+    "HOSPITAL",
+    "HOSP",
+    "DH",
+    "DHH",
+    "DHQH",
+    "GHQH",
+    "GH",
+    "HQ",
+    "HEAD",
+    "QUARTERS",
+    "QUARTER",
+    "HEADQUARTERS",
+    "HEADQUARTER",
+    "GOVERNMENT",
+    "GOVT",
+    "CIVIL",
+    "CH",
+    "THE",
+    "OF",
+    "AT",
+    "SDH",
+    "TKH",
+    "NTKH",
+    "TALUK",
+    "AAM",
+    "AB",
 }
 DROP_COLLEGE = DROP | {
-    "MEDICAL", "MEDL", "MED", "COLLEGE", "COLL", "MCH", "GMCH", "GMC", "INSTITUTE", "SCIENCES",
-    "SCIENCE", "RESEARCH", "GENERAL", "HL", "HSP", "HOPL", "GOVERNEMENT", "GOVERMENT", "FORMERLY",
-    "PT", "PANDIT", "DR", "SHRI", "SRI", "LATE", "SMT", "MEMORIAL", "ASSOCIATED", "AFFILIATED",
-    "ATTACHED", "FOR", "TN", "STATE",
+    "MEDICAL",
+    "MEDL",
+    "MED",
+    "COLLEGE",
+    "COLL",
+    "MCH",
+    "GMCH",
+    "GMC",
+    "INSTITUTE",
+    "SCIENCES",
+    "SCIENCE",
+    "RESEARCH",
+    "GENERAL",
+    "HL",
+    "HSP",
+    "HOPL",
+    "GOVERNEMENT",
+    "GOVERMENT",
+    "FORMERLY",
+    "PT",
+    "PANDIT",
+    "DR",
+    "SHRI",
+    "SRI",
+    "LATE",
+    "SMT",
+    "MEMORIAL",
+    "ASSOCIATED",
+    "AFFILIATED",
+    "ATTACHED",
+    "FOR",
+    "TN",
+    "STATE",
 }
 # A row with one of these words is a unit beside the college, not the college.
 _NOT_THE_COLLEGE = re.compile(
     r"AYURVED|DENTAL|NURSING|HOMOEO|HOMEO|UNANI|SIDDHA|PHARMACY|AMRIT|AYUSH|VETERINARY|PERIPHERAL"
-    r"|\bPPC\b|BLOOD|\bWING\b|\bUHP\b|\bESI[CS]?\b(?!.*COIMBATORE)", re.I)
+    r"|\bPPC\b|BLOOD|\bWING\b|\bUHP\b|\bESI[CS]?\b(?!.*COIMBATORE)",
+    re.I,
+)
 
-_COLLEGE_WORD = re.compile(r"MEDICAL|\bMEDL?\b|\bG?MCH?\b|\bGMC\b|COLLEGE|\bCOLL\b|INSTITUTE", re.I)
+_COLLEGE_WORD = re.compile(
+    r"MEDICAL|\bMEDL?\b|\bG?MCH?\b|\bGMC\b|COLLEGE|\bCOLL\b|INSTITUTE", re.I
+)
 
 TYPE_OK = {
     "CHC": {"CHC"},
@@ -73,7 +145,9 @@ TYPE_OK = {
 # is never matched outside its own district family.
 OTHER_DISTRICT_OK = {"CHC", "DISTRICT_HOSPITAL", "SUB_DISTRICT_HOSPITAL"}
 _PHC_WORD = re.compile(r"\bU?PHC\b|PRIMARY", re.I)
-_DH_WORD = re.compile(r"DISTRICT|\bDHH?\b|\bDHQH?\b|\bGHQH\b|HEAD\s*QUARTER|\bHQ\b", re.I)
+_DH_WORD = re.compile(
+    r"DISTRICT|\bDHH?\b|\bDHQH?\b|\bGHQH\b|HEAD\s*QUARTER|\bHQ\b", re.I
+)
 _DOTTED = re.compile(r"\b([A-Z])\.\s*([A-Z])\.(?:\s*([A-Z])\.)?")
 _GLUED = re.compile(r"^(CHC|PHC|UPHC|HWC)(?=[A-Z]{5,}$)")
 _BRACKET = re.compile(r"\([^)]*\)")
@@ -81,11 +155,14 @@ _BRACKET = re.compile(r"\([^)]*\)")
 
 # ------------------------------------------------------------------ names
 
+
 def facility_tokens(name, drop=DROP):
     """The words of a name that say which facility it is. 'C.H.C.' and
     'CHCJAIJAIPUR' are read as the type word they contain, and a run of single
     letters is one word: 'S M DEV' -> SM, DEV."""
-    up = _DOTTED.sub(lambda m: "".join(g for g in m.groups() if g) + " ", (name or "").upper())
+    up = _DOTTED.sub(
+        lambda m: "".join(g for g in m.groups() if g) + " ", (name or "").upper()
+    )
     words = [_GLUED.sub("", w) for w in re.sub(r"[^A-Z0-9]+", " ", up).split()]
     out, run = [], ""
     for w in words + [""]:
@@ -107,7 +184,10 @@ def facility_key(name, drop=DROP):
 
 def facility_keys(name, drop=DROP):
     """The key, and the key without any bracketed qualifier: 'CHC Saja (Block PHC Saja)'."""
-    return {facility_key(name, drop), facility_key(_BRACKET.sub(" ", name or ""), drop)} - {""}
+    return {
+        facility_key(name, drop),
+        facility_key(_BRACKET.sub(" ", name or ""), drop),
+    } - {""}
 
 
 def fold(key):
@@ -132,12 +212,18 @@ def _close(a, b):
     sim = fuzz.ratio(a, b)
     if sim >= FUZZY_MIN:
         return sim
-    if sim >= FUZZY_MIN_LONG and min(len(a), len(b)) >= LONG_NAME and a[0] == b[0] and a[-1] == b[-1]:
+    if (
+        sim >= FUZZY_MIN_LONG
+        and min(len(a), len(b)) >= LONG_NAME
+        and a[0] == b[0]
+        and a[-1] == b[-1]
+    ):
         return sim
     return 0.0
 
 
 # ------------------------------------------------------------------ rules
+
 
 def _compatible(entity, row):
     etype, ftype = entity["entity_type"], row["facility_type"]
@@ -162,12 +248,17 @@ def _district_keys(entity):
     """The keys that are only the district's name, in LGD's spelling and the report's."""
     if entity["entity_type"] != "DISTRICT_HOSPITAL":
         return set()
-    return ({entity.get("name_key") or ""} | set(entity.get("district_keys") or ())) - {""}
+    return ({entity.get("name_key") or ""} | set(entity.get("district_keys") or ())) - {
+        ""
+    }
 
 
 def _keys(entity):
-    return ({entity.get("name_key") or "", _town(entity)} | set(entity.get("alt_keys") or ())
-            | set(entity.get("district_keys") or ())) - {""}
+    return (
+        {entity.get("name_key") or "", _town(entity)}
+        | set(entity.get("alt_keys") or ())
+        | set(entity.get("district_keys") or ())
+    ) - {""}
 
 
 def _names_the_hospital(entity, row, shared):
@@ -176,14 +267,19 @@ def _names_the_hospital(entity, row, shared):
     in Tamil Nadu the district's name is usually a different hospital's town."""
     if entity["entity_type"] != "DISTRICT_HOSPITAL" or not _town(entity):
         return True
-    if shared - _district_keys(entity):          # matched on the town or a name of its own
+    if shared - _district_keys(entity):  # matched on the town or a name of its own
         return True
     return bool(_DH_WORD.search(row["name"] or ""))
 
 
 def _row(entity, row, sim, method):
-    return {"entity_id": entity["entity_id"], "facility_uid": row["facility_uid"],
-            "link_method": method, "name_similarity": sim, "facility_name": row["name"]}
+    return {
+        "entity_id": entity["entity_id"],
+        "facility_uid": row["facility_uid"],
+        "link_method": method,
+        "name_similarity": sim,
+        "facility_name": row["name"],
+    }
 
 
 def _link_college(entity, facilities, family):
@@ -197,15 +293,29 @@ def _link_college(entity, facilities, family):
             continue
         words = {w for w in facility_tokens(row["name"], DROP_COLLEGE) if len(w) > 1}
         home = row["lgd_district_code"] in family
-        nowhere = row["lgd_district_code"] is None or row["lgd_district_code"] != row["lgd_district_code"]
+        nowhere = (
+            row["lgd_district_code"] is None
+            or row["lgd_district_code"] != row["lgd_district_code"]
+        )
         if not words:
-            if (home and entity.get("sole_in_district") and row["facility_type"] == "MEDICAL_COLLEGE"
-                    and row.get("ownership") == "GOVERNMENT"):
+            if (
+                home
+                and entity.get("sole_in_district")
+                and row["facility_type"] == "MEDICAL_COLLEGE"
+                and row.get("ownership") == "GOVERNMENT"
+            ):
                 out.append(_row(entity, row, 90.0, "district_only_college"))
         elif not (_COLLEGE_WORD.search(row["name"]) or words - place):
-            continue        # a row that names only the town is the town's hospital, not the college
+            continue  # a row that names only the town is the town's hospital, not the college
         elif words <= tokens and (home or nowhere):
-            out.append(_row(entity, row, 100.0 if core and core <= words else 95.0, "college_name_words"))
+            out.append(
+                _row(
+                    entity,
+                    row,
+                    100.0 if core and core <= words else 95.0,
+                    "college_name_words",
+                )
+            )
     return out
 
 
@@ -233,15 +343,27 @@ def link_entity(entity, facilities, family, unique_in_state=False):
         if rkeys & keys:
             if not _names_the_hospital(entity, row, rkeys & keys):
                 continue
-            (near if home else far).append(_row(entity, row, 100.0, "district_name_exact" if home
-                                                else "state_name_exact_other_district"))
+            (near if home else far).append(
+                _row(
+                    entity,
+                    row,
+                    100.0,
+                    (
+                        "district_name_exact"
+                        if home
+                        else "state_name_exact_other_district"
+                    ),
+                )
+            )
         elif home and fuzzy_ok and {fold(k) for k in rkeys} & folded:
             near.append(_row(entity, row, 99.0, "district_name_folded"))
         elif home and fuzzy_ok:
             sim = max(_close(k, rk) for k in keys for rk in rkeys)
             if sim:
                 near.append(_row(entity, row, round(sim, 1), "district_name_fuzzy"))
-    return near or (far if unique_in_state and entity["entity_type"] in OTHER_DISTRICT_OK else [])
+    return near or (
+        far if unique_in_state and entity["entity_type"] in OTHER_DISTRICT_OK else []
+    )
 
 
 def resolve_conflicts(links):
@@ -253,7 +375,10 @@ def resolve_conflicts(links):
     kept, dropped = [], []
     for claims in by_row.values():
         claims.sort(key=lambda l: -l["name_similarity"])
-        if len(claims) > 1 and claims[0]["name_similarity"] == claims[1]["name_similarity"]:
+        if (
+            len(claims) > 1
+            and claims[0]["name_similarity"] == claims[1]["name_similarity"]
+        ):
             dropped += claims
         else:
             kept.append(claims[0])

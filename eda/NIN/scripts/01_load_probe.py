@@ -1,4 +1,5 @@
 """Step 1: establish the correct read for 22_MAY_22_AP_NIN.csv."""
+
 import csv, io, sys
 import pandas as pd
 
@@ -24,11 +25,17 @@ print("csv.reader total records (incl header):", len(rows))
 print("header:", rows[0])
 print("n header fields:", len(rows[0]))
 from collections import Counter
+
 widths = Counter(len(r) for r in rows[1:])
 print("data row width distribution:", dict(widths))
 
 # rows containing embedded newlines
-emb = [(i, j, c) for i, r in enumerate(rows[1:], start=1) for j, c in enumerate(r) if "\n" in c or "\r" in c]
+emb = [
+    (i, j, c)
+    for i, r in enumerate(rows[1:], start=1)
+    for j, c in enumerate(r)
+    if "\n" in c or "\r" in c
+]
 print("cells with embedded newline:", len(emb))
 for i, j, c in emb[:10]:
     print("  record", i, "field", j, rows[0][j], repr(c[:120]))
@@ -40,7 +47,9 @@ print("naive columns:", list(naive.columns))
 print("naive dtypes:\n", naive.dtypes)
 
 # --- chosen read -----------------------------------------------------------
-df = pd.read_csv(SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""])
+df = pd.read_csv(
+    SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""]
+)
 print("\nchosen read shape:", df.shape)
 print("chosen columns:", list(df.columns))
 print("\nfirst col name repr:", repr(df.columns[0]))

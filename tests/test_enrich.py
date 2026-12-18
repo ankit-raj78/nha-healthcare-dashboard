@@ -3,7 +3,9 @@ import enrich as E
 
 # ---------------------------------------------------------------- pincode
 def test_pincode_is_read_from_the_tail_of_an_nha_address():
-    assert E.extract_pincode("Jail Road, Jorhat East Jorhat, Assam - 785001") == "785001"
+    assert (
+        E.extract_pincode("Jail Road, Jorhat East Jorhat, Assam - 785001") == "785001"
+    )
 
 
 def test_pincode_ignores_a_phone_number():
@@ -26,7 +28,13 @@ def test_pincode_of_missing_address_is_none():
 
 # ------------------------------------------------------------- specialties
 def test_hbp1_code_string_is_split_deduplicated_and_ordered():
-    assert E.parse_specialty_codes("S5, M1, M7, S4, S1, M1", "PMJAY_MS") == ["M1", "M7", "S1", "S4", "S5"]
+    assert E.parse_specialty_codes("S5, M1, M7, S4, S1, M1", "PMJAY_MS") == [
+        "M1",
+        "M7",
+        "S1",
+        "S4",
+        "S5",
+    ]
 
 
 def test_hbp1_code_string_tolerates_cghs_stray_commas_and_placeholders():
@@ -36,8 +44,10 @@ def test_hbp1_code_string_tolerates_cghs_stray_commas_and_placeholders():
 
 
 def test_nha_specialty_text_maps_back_to_hbp1_codes():
-    raw = ("Obstetrics & Gynaecology, General Medicine, "
-           "Emergency Room Packages (Care requiring less than 12 hrs stay), S8, Opthalmology")
+    raw = (
+        "Obstetrics & Gynaecology, General Medicine, "
+        "Emergency Room Packages (Care requiring less than 12 hrs stay), S8, Opthalmology"
+    )
     assert E.parse_specialty_codes(raw, "PMJAY_MS") == ["M1", "M7", "S3", "S4", "S8"]
 
 
@@ -52,7 +62,10 @@ def test_unknown_tokens_are_dropped_not_invented():
 def test_both_code_systems_decode_to_one_specialty_vocabulary():
     assert E.specialty_names(["S5"], "PMJAY_MS") == ["Orthopaedics"]
     assert E.specialty_names(["SB"], "CGHS_2L") == ["Orthopaedics"]
-    assert E.specialty_names(["S8", "S9"], "PMJAY_MS") == ["Neurosurgery", "Interventional Neuroradiology"]
+    assert E.specialty_names(["S8", "S9"], "PMJAY_MS") == [
+        "Neurosurgery",
+        "Interventional Neuroradiology",
+    ]
 
 
 # --------------------------------------------------------------- ownership
@@ -69,11 +82,17 @@ def test_explicit_profit_status_is_kept():
 
 def test_public_tier_with_no_ownership_is_government_by_type():
     assert E.infer_ownership("UNKNOWN", "PHC", "PMGSY") == ("GOVERNMENT", "type_rule")
-    assert E.infer_ownership("UNKNOWN", "SUB_CENTRE", "NIN") == ("GOVERNMENT", "type_rule")
+    assert E.infer_ownership("UNKNOWN", "SUB_CENTRE", "NIN") == (
+        "GOVERNMENT",
+        "type_rule",
+    )
 
 
 def test_records_from_the_public_phc_and_chc_lists_are_government():
-    assert E.infer_ownership("UNKNOWN", "HOSPITAL", "PHC") == ("GOVERNMENT", "source_rule")
+    assert E.infer_ownership("UNKNOWN", "HOSPITAL", "PHC") == (
+        "GOVERNMENT",
+        "source_rule",
+    )
 
 
 def test_unknown_ownership_of_a_plain_hospital_stays_unknown():
@@ -81,19 +100,33 @@ def test_unknown_ownership_of_a_plain_hospital_stays_unknown():
 
 
 def test_stated_ownership_is_never_overridden_by_inference():
-    assert E.infer_ownership("PRIVATE_UNSPECIFIED", "PHC", "NHA") == ("PRIVATE_UNSPECIFIED", "source")
+    assert E.infer_ownership("PRIVATE_UNSPECIFIED", "PHC", "NHA") == (
+        "PRIVATE_UNSPECIFIED",
+        "source",
+    )
 
 
 def test_cluster_prefers_the_specific_private_label_over_bare_private():
-    assert E.cluster_ownership(["PRIVATE_UNSPECIFIED", "PRIVATE_NOT_FOR_PROFIT", "UNKNOWN"]) == "PRIVATE_NOT_FOR_PROFIT"
+    assert (
+        E.cluster_ownership(
+            ["PRIVATE_UNSPECIFIED", "PRIVATE_NOT_FOR_PROFIT", "UNKNOWN"]
+        )
+        == "PRIVATE_NOT_FOR_PROFIT"
+    )
 
 
 def test_cluster_of_bare_private_records_stays_unspecified():
-    assert E.cluster_ownership(["PRIVATE_UNSPECIFIED", "PRIVATE_UNSPECIFIED"]) == "PRIVATE_UNSPECIFIED"
+    assert (
+        E.cluster_ownership(["PRIVATE_UNSPECIFIED", "PRIVATE_UNSPECIFIED"])
+        == "PRIVATE_UNSPECIFIED"
+    )
 
 
 def test_cluster_sector_is_decided_by_majority_before_profit_status():
-    assert E.cluster_ownership(["GOVERNMENT", "GOVERNMENT", "PRIVATE_NOT_FOR_PROFIT"]) == "GOVERNMENT"
+    assert (
+        E.cluster_ownership(["GOVERNMENT", "GOVERNMENT", "PRIVATE_NOT_FOR_PROFIT"])
+        == "GOVERNMENT"
+    )
 
 
 def test_cluster_with_no_stated_ownership_is_unknown():
@@ -130,6 +163,8 @@ def test_ownership_sector_groups_the_private_labels():
 
 
 def test_address_key_ignores_case_spacing_and_punctuation():
-    assert E.address_key("Plot No. 4807, Awas Vikas") == E.address_key("plot no 4807 awas vikas")
+    assert E.address_key("Plot No. 4807, Awas Vikas") == E.address_key(
+        "plot no 4807 awas vikas"
+    )
     assert E.address_key(None) is None
     assert E.address_key("  ,, ") is None

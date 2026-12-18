@@ -1,10 +1,13 @@
 """CGHS EDA - step 2: per-column profile."""
+
 import pandas as pd, numpy as np, json, re
 from collections import Counter
 
 pd.set_option("display.width", 250)
 SRC = "/Users/ankitraj2/asar master data/18_SEPTEMBER_23_SRK_CGHS_Correct_Data.csv"
-df = pd.read_csv(SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""])
+df = pd.read_csv(
+    SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""]
+)
 N = len(df)
 print("shape", df.shape)
 

@@ -11,6 +11,7 @@ which was used to author PROFILE.md / issues.md / questions.md.
 
 Reproducible: reads only the source CSV, never writes to it.
 """
+
 import json
 import os
 import re
@@ -81,7 +82,7 @@ def profile(key):
             "keep_default_na": False,
             "na_values": [],
             "note": "read as str to preserve ID zero-padding and avoid float coercion; "
-                    "numerics cast explicitly downstream",
+            "numerics cast explicitly downstream",
         },
         "n_rows": int(n_rows),
         "n_cols": int(n_cols),
@@ -100,7 +101,11 @@ def profile(key):
     print("=" * 100)
     print(f"DATASET {key}   file={FILES[key]}")
     print("=" * 100)
-    print(json.dumps({k: v for k, v in out.items() if k != "columns"}, indent=2, default=str))
+    print(
+        json.dumps(
+            {k: v for k, v in out.items() if k != "columns"}, indent=2, default=str
+        )
+    )
     print("\ncolumns:", list(df.columns))
     print("repr of columns:", [repr(c) for c in df.columns])
 
@@ -117,10 +122,15 @@ def profile(key):
         distinct = int(s[~blank].nunique())
         col = {
             "name": c,
-            "dtype": "object(str as read); " + (
-                "float64 after to_numeric" if c in ("Longitude", "Latitude")
-                else "int64-castable" if c in ("BLOCK_ID", "HAB_ID", "FACILITY_ID")
-                else "string"
+            "dtype": "object(str as read); "
+            + (
+                "float64 after to_numeric"
+                if c in ("Longitude", "Latitude")
+                else (
+                    "int64-castable"
+                    if c in ("BLOCK_ID", "HAB_ID", "FACILITY_ID")
+                    else "string"
+                )
             ),
             "non_null": non_null,
             "null_pct": round(100.0 * (n_rows - non_null) / n_rows, 4),
@@ -131,7 +141,9 @@ def profile(key):
             col["value_counts"] = {str(k): int(v) for k, v in s.value_counts().items()}
         else:
             col["value_counts"] = {}
-            col["top_10"] = {str(k): int(v) for k, v in s.value_counts().head(10).items()}
+            col["top_10"] = {
+                str(k): int(v) for k, v in s.value_counts().head(10).items()
+            }
         cols.append(col)
 
         print(f"\n--- COLUMN {c} ---")
@@ -156,7 +168,10 @@ def profile(key):
             "min": None if v.notna().sum() == 0 else float(v.min()),
             "max": None if v.notna().sum() == 0 else float(v.max()),
             "n_leading_zero": int(df[c].str.match(r"^0\d").sum()),
-            "len_dist": {str(k): int(vv) for k, vv in df[c].str.len().value_counts().sort_index().items()},
+            "len_dist": {
+                str(k): int(vv)
+                for k, vv in df[c].str.len().value_counts().sort_index().items()
+            },
             "n_dup_rows": int(df[c].duplicated(keep=False).sum()),
             "max_repeat": int(df[c].value_counts().max()),
         }
@@ -167,8 +182,10 @@ def profile(key):
     # FACILITY_ID uniqueness detail
     fid_counts = df["FACILITY_ID"].value_counts()
     dup_fids = fid_counts[fid_counts > 1]
-    print(f"\nFACILITY_ID: {len(dup_fids)} values appear >1 time, covering "
-          f"{int(dup_fids.sum())} rows")
+    print(
+        f"\nFACILITY_ID: {len(dup_fids)} values appear >1 time, covering "
+        f"{int(dup_fids.sum())} rows"
+    )
     if len(dup_fids):
         ex = dup_fids.index[0]
         print("example duplicated FACILITY_ID rows:")
@@ -197,9 +214,8 @@ def profile(key):
     lat_blank = df["Latitude"].str.strip().eq("")
     geo_null = int((lon.isna() | lat.isna()).sum())
     geo_zero = int(((lon == 0) | (lat == 0)).sum())
-    in_bbox = (
-        lon.between(INDIA_BBOX["lon_min"], INDIA_BBOX["lon_max"])
-        & lat.between(INDIA_BBOX["lat_min"], INDIA_BBOX["lat_max"])
+    in_bbox = lon.between(INDIA_BBOX["lon_min"], INDIA_BBOX["lon_max"]) & lat.between(
+        INDIA_BBOX["lat_min"], INDIA_BBOX["lat_max"]
     )
     swapped = (
         lat.between(INDIA_BBOX["lon_min"], INDIA_BBOX["lon_max"])
@@ -215,9 +231,12 @@ def profile(key):
         "zero": geo_zero,
         "out_of_bbox": int(out_of_bbox.sum()),
         "possibly_swapped": int(swapped.sum()),
-        "lon_min": float(lon.min()), "lon_max": float(lon.max()),
-        "lat_min": float(lat.min()), "lat_max": float(lat.max()),
-        "lon_mean": float(lon.mean()), "lat_mean": float(lat.mean()),
+        "lon_min": float(lon.min()),
+        "lon_max": float(lon.max()),
+        "lat_min": float(lat.min()),
+        "lat_max": float(lat.max()),
+        "lon_mean": float(lon.mean()),
+        "lat_mean": float(lat.mean()),
     }
     for q in (0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99):
         geo[f"lon_p{int(q*100)}"] = float(lon.quantile(q))
@@ -231,6 +250,7 @@ def profile(key):
     # decimal precision of coords
     def dec_places(s):
         return s.str.extract(r"\.(\d+)$", expand=False).fillna("").str.len()
+
     print("\nLongitude decimal-place distribution:")
     print(dec_places(df["Longitude"]).value_counts().sort_index().to_string())
     print("Latitude decimal-place distribution:")
@@ -245,39 +265,57 @@ def profile(key):
     geo["max_rows_at_one_point"] = int(ptcounts.max())
 
     # rounded-coordinate collision (4dp ~ 11m)
-    lat4 = lat.round(4); lon4 = lon.round(4)
+    lat4 = lat.round(4)
+    lon4 = lon.round(4)
     pt4 = pd.Series(list(zip(lon4, lat4)))
     c4 = pt4.value_counts()
     geo["n_rows_sharing_point_4dp"] = int(c4[c4 > 1].sum())
-    print(f"rows sharing a coordinate rounded to 4dp (~11m): {geo['n_rows_sharing_point_4dp']}")
+    print(
+        f"rows sharing a coordinate rounded to 4dp (~11m): {geo['n_rows_sharing_point_4dp']}"
+    )
 
     # ---------- duplicates ----------
     print("\n=== DUPLICATES ===")
     exact = int(df.duplicated(keep=False).sum())
     exact_extra = int(df.duplicated().sum())
-    print(f"fully-identical rows (all 9 cols): {exact} rows in {exact - exact_extra} groups "
-          f"({exact_extra} removable)")
+    print(
+        f"fully-identical rows (all 9 cols): {exact} rows in {exact - exact_extra} groups "
+        f"({exact_extra} removable)"
+    )
     if exact:
         d = df[df.duplicated(keep=False)].sort_values(list(df.columns))
         print(d.head(20).to_string())
 
     df["_name_norm"] = df["FAC_DESC"].map(norm_name)
-    ng_key = df["_name_norm"] + "|" + df["Longitude"].astype(str) + "|" + df["Latitude"].astype(str)
+    ng_key = (
+        df["_name_norm"]
+        + "|"
+        + df["Longitude"].astype(str)
+        + "|"
+        + df["Latitude"].astype(str)
+    )
     near_all = int(ng_key.duplicated(keep=False).sum())
     near_extra = int(ng_key.duplicated().sum())
-    print(f"near-dupe (normalised name + exact lon/lat): {near_all} rows, {near_extra} removable")
+    print(
+        f"near-dupe (normalised name + exact lon/lat): {near_all} rows, {near_extra} removable"
+    )
 
     # name + rounded geo (3dp ~ 110m)
-    lat3 = lat.round(3).astype(str); lon3 = lon.round(3).astype(str)
+    lat3 = lat.round(3).astype(str)
+    lon3 = lon.round(3).astype(str)
     ng3 = df["_name_norm"] + "|" + lon3 + "|" + lat3
     near3_all = int(ng3.duplicated(keep=False).sum())
     near3_extra = int(ng3.duplicated().sum())
-    print(f"near-dupe (normalised name + geo@3dp ~110m): {near3_all} rows, {near3_extra} removable")
+    print(
+        f"near-dupe (normalised name + geo@3dp ~110m): {near3_all} rows, {near3_extra} removable"
+    )
 
     # district + name
     dn = df["DISTRICT_NAME"].str.lower().str.strip() + "|" + df["_name_norm"]
-    print(f"district+normname collisions: {int(dn.duplicated(keep=False).sum())} rows, "
-          f"{int(dn.duplicated().sum())} removable")
+    print(
+        f"district+normname collisions: {int(dn.duplicated(keep=False).sum())} rows, "
+        f"{int(dn.duplicated().sum())} removable"
+    )
 
     if near_all:
         ex_key = ng_key[ng_key.duplicated(keep=False)].iloc[0]
@@ -292,10 +330,10 @@ def profile(key):
         "near_dupe_name_geo3dp": near3_extra,
         "near_dupe_district_name": int(dn.duplicated().sum()),
         "method": "exact = df.duplicated() over all 9 columns. near_dupe_name_geo = "
-                  "duplicated() over (lowercased/punctuation-stripped FAC_DESC, raw Longitude "
-                  "string, raw Latitude string). 3dp variant rounds coords to 3 decimals "
-                  "(~110 m) before keying. Counts reported are removable duplicates "
-                  "(keep-first); *_rows_involved is the total rows in any dup group.",
+        "duplicated() over (lowercased/punctuation-stripped FAC_DESC, raw Longitude "
+        "string, raw Latitude string). 3dp variant rounds coords to 3 decimals "
+        "(~110 m) before keying. Counts reported are removable duplicates "
+        "(keep-first); *_rows_involved is the total rows in any dup group.",
     }
 
     # ---------- state / district ----------
@@ -321,7 +359,9 @@ def profile(key):
     print(dists)
 
     # state x district cardinality
-    sd = df.groupby("STATE_NAME")["DISTRICT_NAME"].nunique().sort_values(ascending=False)
+    sd = (
+        df.groupby("STATE_NAME")["DISTRICT_NAME"].nunique().sort_values(ascending=False)
+    )
     print("\ndistricts per state:\n", sd.to_string())
 
     # districts appearing in >1 state (ambiguity for blocking)
@@ -333,13 +373,31 @@ def profile(key):
     # ---------- FAC_DESC free text ----------
     print("\n=== FAC_DESC (facility name) ===")
     L = df["FAC_DESC"].str.len()
-    print("length: min", int(L.min()), "max", int(L.max()), "mean", round(float(L.mean()), 2))
-    print("length percentiles:", {f"p{int(q*100)}": float(L.quantile(q))
-                                  for q in (0.01, 0.25, 0.5, 0.75, 0.95, 0.99)})
+    print(
+        "length: min",
+        int(L.min()),
+        "max",
+        int(L.max()),
+        "mean",
+        round(float(L.mean()), 2),
+    )
+    print(
+        "length percentiles:",
+        {
+            f"p{int(q*100)}": float(L.quantile(q))
+            for q in (0.01, 0.25, 0.5, 0.75, 0.95, 0.99)
+        },
+    )
     print("\nlength distribution head:")
     print(L.value_counts().sort_index().head(20).to_string())
-    print("\nshortest 20 FAC_DESC values:", df.loc[L.nsmallest(20).index, "FAC_DESC"].tolist())
-    print("\nlongest 10 FAC_DESC values:", df.loc[L.nlargest(10).index, "FAC_DESC"].tolist())
+    print(
+        "\nshortest 20 FAC_DESC values:",
+        df.loc[L.nsmallest(20).index, "FAC_DESC"].tolist(),
+    )
+    print(
+        "\nlongest 10 FAC_DESC values:",
+        df.loc[L.nlargest(10).index, "FAC_DESC"].tolist(),
+    )
     print(f"\ndistinct FAC_DESC: {df['FAC_DESC'].nunique()}")
     print("top 25 FAC_DESC verbatim:")
     print(df["FAC_DESC"].value_counts().head(25).to_string())
@@ -348,12 +406,57 @@ def profile(key):
 
     # how many names are pure generic type strings with no distinguishing token
     generic_tokens = {
-        "primary", "health", "sub", "centre", "center", "phc", "chc", "hospital", "community",
-        "care", "unit", "govt", "government", "new", "the", "of", "and", "dispensary",
-        "clinic", "hc", "sc", "uphc", "chospital", "medical", "heath", "helth", "healt",
-        "comprehensive", "rural", "urban", "main", "public", "ayush", "hosp", "hlth",
-        "hospitalc", "centr", "cntr", "cent", "cen", "ctr", "primry", "primery", "bphc",
-        "aphc", "mphc", "shc", "hsc", "phsc", "hwc", "pheath",
+        "primary",
+        "health",
+        "sub",
+        "centre",
+        "center",
+        "phc",
+        "chc",
+        "hospital",
+        "community",
+        "care",
+        "unit",
+        "govt",
+        "government",
+        "new",
+        "the",
+        "of",
+        "and",
+        "dispensary",
+        "clinic",
+        "hc",
+        "sc",
+        "uphc",
+        "chospital",
+        "medical",
+        "heath",
+        "helth",
+        "healt",
+        "comprehensive",
+        "rural",
+        "urban",
+        "main",
+        "public",
+        "ayush",
+        "hosp",
+        "hlth",
+        "hospitalc",
+        "centr",
+        "cntr",
+        "cent",
+        "cen",
+        "ctr",
+        "primry",
+        "primery",
+        "bphc",
+        "aphc",
+        "mphc",
+        "shc",
+        "hsc",
+        "phsc",
+        "hwc",
+        "pheath",
     }
 
     def is_generic(nm):
@@ -364,18 +467,24 @@ def profile(key):
 
     gen = df["_name_norm"].map(is_generic)
     n_generic = int(gen.sum())
-    print(f"\nFAC_DESC that are PURELY generic facility-type words (no place/person token): "
-          f"{n_generic} ({round(100*n_generic/n_rows,2)}%)")
+    print(
+        f"\nFAC_DESC that are PURELY generic facility-type words (no place/person token): "
+        f"{n_generic} ({round(100*n_generic/n_rows,2)}%)"
+    )
     print("sample non-generic names:", df.loc[~gen, "FAC_DESC"].head(20).tolist())
 
     # distinctness of name within district
     dn_counts = df.groupby([df["DISTRICT_NAME"], df["_name_norm"]]).size()
     n_unique_in_district = int((dn_counts == 1).sum())
-    print(f"\n(district, normname) pairs that are unique: {n_unique_in_district} of "
-          f"{len(dn_counts)} pairs")
+    print(
+        f"\n(district, normname) pairs that are unique: {n_unique_in_district} of "
+        f"{len(dn_counts)} pairs"
+    )
     rows_unique_in_district = int(dn_counts[dn_counts == 1].sum())
-    print(f"rows whose (district, normname) is unique in the file: {rows_unique_in_district} "
-          f"({round(100*rows_unique_in_district/n_rows,2)}%)")
+    print(
+        f"rows whose (district, normname) is unique in the file: {rows_unique_in_district} "
+        f"({round(100*rows_unique_in_district/n_rows,2)}%)"
+    )
 
     # ---------- FAC_CATEGO ----------
     print("\n=== FAC_CATEGO ===")
@@ -391,8 +500,10 @@ def profile(key):
         n_double_space = int(s.str.contains(r"  ").sum())
         n_nonascii = int(s.map(lambda x: any(ord(ch) > 127 for ch in str(x))).sum())
         n_comma = int(s.str.contains(",").sum())
-        print(f"{c:16s} lead/trail_ws={n_lead_trail:6d} double_space={n_double_space:6d} "
-              f"non_ascii={n_nonascii:6d} contains_comma={n_comma:6d}")
+        print(
+            f"{c:16s} lead/trail_ws={n_lead_trail:6d} double_space={n_double_space:6d} "
+            f"non_ascii={n_nonascii:6d} contains_comma={n_comma:6d}"
+        )
 
     nonascii_chars = Counter()
     for c in df.columns:
@@ -406,15 +517,35 @@ def profile(key):
 
     # ---------- build final profile ----------
     role_map = {
-        "STATE_NAME":    ("state_raw", [], "State name, title case, Indian state/UT."),
-        "DISTRICT_NAME": ("district_raw", ["truncated"], "District name; values are truncated to 25 chars with a trailing '*' marker."),
-        "BLOCK_ID":      ("block_lgd_code?", ["unverified_code"], "Integer block identifier; namespace/authority unconfirmed (see questions.md)."),
-        "HAB_ID":        ("village_lgd_code?", ["unverified_code"], "Integer habitation identifier; near-unique per row. Authority unconfirmed."),
-        "FACILITY_ID":   ("source_facility_id", [], "Integer facility identifier within the source system."),
-        "FAC_DESC":      ("facility_name_raw", [], "Free-text facility name; frequently just the generic facility type."),
-        "FAC_CATEGO":    ("facility_category_raw", [], "Coded category vocabulary."),
-        "Longitude":     ("longitude", [], "Decimal degrees, WGS84 assumed."),
-        "Latitude":      ("latitude", [], "Decimal degrees, WGS84 assumed."),
+        "STATE_NAME": ("state_raw", [], "State name, title case, Indian state/UT."),
+        "DISTRICT_NAME": (
+            "district_raw",
+            ["truncated"],
+            "District name; values are truncated to 25 chars with a trailing '*' marker.",
+        ),
+        "BLOCK_ID": (
+            "block_lgd_code?",
+            ["unverified_code"],
+            "Integer block identifier; namespace/authority unconfirmed (see questions.md).",
+        ),
+        "HAB_ID": (
+            "village_lgd_code?",
+            ["unverified_code"],
+            "Integer habitation identifier; near-unique per row. Authority unconfirmed.",
+        ),
+        "FACILITY_ID": (
+            "source_facility_id",
+            [],
+            "Integer facility identifier within the source system.",
+        ),
+        "FAC_DESC": (
+            "facility_name_raw",
+            [],
+            "Free-text facility name; frequently just the generic facility type.",
+        ),
+        "FAC_CATEGO": ("facility_category_raw", [], "Coded category vocabulary."),
+        "Longitude": ("longitude", [], "Decimal degrees, WGS84 assumed."),
+        "Latitude": ("latitude", [], "Decimal degrees, WGS84 assumed."),
     }
     for col in cols:
         r, f, note = role_map[col["name"]]
@@ -425,45 +556,53 @@ def profile(key):
             col["flags"].append("constant")
 
     has_geo = int(in_bbox.sum())
-    out.update({
-        "columns": cols,
-        "duplicates": dupes,
-        "geo_quality": geo,
-        "id_column_stats": id_stats,
-        "composite_key_candidates": combo_res,
-        "candidate_primary_key": {
-            "column": "FACILITY_ID",
-            "is_unique": id_stats["FACILITY_ID"]["is_unique"],
-        },
-        "coded_vocabularies": {
-            "FAC_CATEGO": sorted(df["FAC_CATEGO"].unique().tolist()),
-            "STATE_NAME": states,
-        },
-        "state_district": {
-            "n_states": len(states),
-            "states": states,
-            "n_districts": len(dists),
-            "n_districts_truncated": len(trunc),
-            "truncated_districts": trunc,
-            "district_names_in_multiple_states": {k: int(v) for k, v in amb.items()},
-        },
-        "name_quality": {
-            "n_distinct_fac_desc": int(df["FAC_DESC"].nunique()),
-            "n_distinct_normalised": int(df["_name_norm"].nunique()),
-            "n_purely_generic_names": n_generic,
-            "pct_purely_generic_names": round(100.0 * n_generic / n_rows, 2),
-            "rows_with_unique_district_name_pair": rows_unique_in_district,
-            "pct_rows_with_unique_district_name_pair": round(100.0 * rows_unique_in_district / n_rows, 2),
-            "len_min": int(L.min()), "len_max": int(L.max()), "len_mean": round(float(L.mean()), 2),
-        },
-        "er_readiness": {
-            "has_name": True,
-            "has_geo_pct": round(100.0 * has_geo / n_rows, 2),
-            "has_district": True,
-            "unmatchable_row_pct": round(100.0 * n_generic / n_rows, 2),
-            "blocking_key_viable": True,
-        },
-    })
+    out.update(
+        {
+            "columns": cols,
+            "duplicates": dupes,
+            "geo_quality": geo,
+            "id_column_stats": id_stats,
+            "composite_key_candidates": combo_res,
+            "candidate_primary_key": {
+                "column": "FACILITY_ID",
+                "is_unique": id_stats["FACILITY_ID"]["is_unique"],
+            },
+            "coded_vocabularies": {
+                "FAC_CATEGO": sorted(df["FAC_CATEGO"].unique().tolist()),
+                "STATE_NAME": states,
+            },
+            "state_district": {
+                "n_states": len(states),
+                "states": states,
+                "n_districts": len(dists),
+                "n_districts_truncated": len(trunc),
+                "truncated_districts": trunc,
+                "district_names_in_multiple_states": {
+                    k: int(v) for k, v in amb.items()
+                },
+            },
+            "name_quality": {
+                "n_distinct_fac_desc": int(df["FAC_DESC"].nunique()),
+                "n_distinct_normalised": int(df["_name_norm"].nunique()),
+                "n_purely_generic_names": n_generic,
+                "pct_purely_generic_names": round(100.0 * n_generic / n_rows, 2),
+                "rows_with_unique_district_name_pair": rows_unique_in_district,
+                "pct_rows_with_unique_district_name_pair": round(
+                    100.0 * rows_unique_in_district / n_rows, 2
+                ),
+                "len_min": int(L.min()),
+                "len_max": int(L.max()),
+                "len_mean": round(float(L.mean()), 2),
+            },
+            "er_readiness": {
+                "has_name": True,
+                "has_geo_pct": round(100.0 * has_geo / n_rows, 2),
+                "has_district": True,
+                "unmatchable_row_pct": round(100.0 * n_generic / n_rows, 2),
+                "blocking_key_viable": True,
+            },
+        }
+    )
 
     outdir = os.path.join(ROOT, "eda", key)
     os.makedirs(outdir, exist_ok=True)

@@ -39,6 +39,7 @@ row's original district name survives in the source file, so a code is only
 overturned when two independent things disagree with it: the original name is
 nothing like the coded district, AND the coordinates are nowhere near it.
 """
+
 import os
 import re
 from collections import Counter
@@ -60,17 +61,29 @@ STATE_ALIAS = {
 }
 _STATE_UNALIAS = {v: k for k, v in STATE_ALIAS.items()}
 
-FUZZY_MIN = 88          # BULDANA/BULDHANA is 93; KORIYA/KOREA is 73 and is left to geography
-FUZZY_MARGIN = 3        # the best candidate must clearly beat the runner-up
-MISMATCH_SIM = 60       # below this the original name is "nothing like" the coded district
+FUZZY_MIN = 88  # BULDANA/BULDHANA is 93; KORIYA/KOREA is 73 and is left to geography
+FUZZY_MARGIN = 3  # the best candidate must clearly beat the runner-up
+MISMATCH_SIM = 60  # below this the original name is "nothing like" the coded district
 ALIAS_MIN_N = 3
 ALIAS_MIN_SHARE = 0.90
-MIN_ANCHORS = 3         # facilities needed before a district has a usable position
-MIN_REACH_KM = 40.0     # a district's reach is never taken to be smaller than this
+MIN_ANCHORS = 3  # facilities needed before a district has a usable position
+MIN_REACH_KM = 40.0  # a district's reach is never taken to be smaller than this
 GEO_STRING_SHARE = 0.85
-NAMED_REACH_KM = 150.0  # how far a row may sit from the district its own source name gives
+NAMED_REACH_KM = (
+    150.0  # how far a row may sit from the district its own source name gives
+)
 # District values that are a missing value written out, not a spelling of anything.
-_PLACEHOLDER = {"", "NA", "NAN", "N", "NONE", "NULL", "UNKNOWN", "NOTFOUND", "NOTAVAILABLE"}
+_PLACEHOLDER = {
+    "",
+    "NA",
+    "NAN",
+    "N",
+    "NONE",
+    "NULL",
+    "UNKNOWN",
+    "NOTFOUND",
+    "NOTAVAILABLE",
+}
 
 _WS = re.compile(r"\s+")
 _NON_ALNUM = re.compile(r"[^A-Z0-9 ]")
@@ -103,10 +116,16 @@ def load_lgd(path=LGD_CSV):
 
 def prepare_aliases(df, lgd):
     """{(state_norm, squashed spelling): (kind, [lgd district codes])}, validated."""
-    known = {(sk, sq): code for sk, sq, code in
-             zip(lgd["state_key"], lgd["district_sq"], lgd["district_code"])}
+    known = {
+        (sk, sq): code
+        for sk, sq, code in zip(
+            lgd["state_key"], lgd["district_sq"], lgd["district_code"]
+        )
+    }
     out, bad = {}, []
-    for state, spelling, kind, targets in zip(df["state_norm"], df["spelling"], df["kind"], df["targets"]):
+    for state, spelling, kind, targets in zip(
+        df["state_norm"], df["spelling"], df["kind"], df["targets"]
+    ):
         if kind not in ("rename", "parent", "split"):
             bad.append(f"{state}/{spelling}: unknown kind {kind!r}")
         codes = []
@@ -118,8 +137,10 @@ def prepare_aliases(df, lgd):
                 codes.append(code)
         out[(state, _squash(spelling))] = (kind, codes)
     if bad:
-        raise ValueError("district aliases that do not name an LGD district of that state: "
-                         + "; ".join(bad))
+        raise ValueError(
+            "district aliases that do not name an LGD district of that state: "
+            + "; ".join(bad)
+        )
     return out
 
 
@@ -129,19 +150,25 @@ def load_aliases(lgd, path=ALIAS_CSV):
 
 def _haversine(lat1, lon1, lat2, lon2):
     p = np.pi / 180.0
-    a = (np.sin((lat2 - lat1) * p / 2) ** 2
-         + np.cos(lat1 * p) * np.cos(lat2 * p) * np.sin((lon2 - lon1) * p / 2) ** 2)
+    a = (
+        np.sin((lat2 - lat1) * p / 2) ** 2
+        + np.cos(lat1 * p) * np.cos(lat2 * p) * np.sin((lon2 - lon1) * p / 2) ** 2
+    )
     return 2 * 6371.0 * np.arcsin(np.sqrt(np.clip(a, 0, 1)))
 
 
 class _Index:
     def __init__(self, lgd):
-        self.by_state = {s: list(zip(g["district_code"], g["district_key"], g["district_sq"]))
-                         for s, g in lgd.groupby("state_key")}
+        self.by_state = {
+            s: list(zip(g["district_code"], g["district_key"], g["district_sq"]))
+            for s, g in lgd.groupby("state_key")
+        }
         self.by_sq = {}
         for code, sq in zip(lgd["district_code"], lgd["district_sq"]):
             self.by_sq.setdefault(sq, []).append(code)
-        self.all = list(zip(lgd["district_code"], lgd["district_key"], lgd["district_sq"]))
+        self.all = list(
+            zip(lgd["district_code"], lgd["district_key"], lgd["district_sq"])
+        )
         self.sq_of = dict(zip(lgd["district_code"], lgd["district_sq"]))
         self.label_of = dict(zip(lgd["district_code"], lgd["district_key"]))
         self.state_code_of = dict(zip(lgd["district_code"], lgd["state_code"]))
@@ -153,8 +180,13 @@ def _fuzzy(district_norm, candidates):
     """Best guarded near-match among (code, key, squash) candidates, or None."""
     stem, sq = H._district_stem(_key(district_norm)), _squash(district_norm)
     scored = sorted(
-        ((fuzz.ratio(sq, csq), code) for code, ckey, csq in candidates
-         if H._district_guard(stem, H._district_stem(ckey))), reverse=True)
+        (
+            (fuzz.ratio(sq, csq), code)
+            for code, ckey, csq in candidates
+            if H._district_guard(stem, H._district_stem(ckey))
+        ),
+        reverse=True,
+    )
     if not scored or scored[0][0] < FUZZY_MIN:
         return None
     if len(scored) > 1 and scored[0][0] - scored[1][0] < FUZZY_MARGIN:
@@ -191,7 +223,11 @@ def _centres(code, lat, lon, usable):
             continue
         clat, clon = g["lat"].median(), g["lon"].median()
         spread = _haversine(g["lat"].values, g["lon"].values, clat, clon)
-        out[int(c)] = (clat, clon, max(MIN_REACH_KM, 2 * float(np.percentile(spread, 95))))
+        out[int(c)] = (
+            clat,
+            clon,
+            max(MIN_REACH_KM, 2 * float(np.percentile(spread, 95))),
+        )
     return out
 
 
@@ -223,21 +259,28 @@ def resolve_districts(d, lgd, aliases=None):
     dist_in = d["district_norm"].astype(object).values
     lat = pd.to_numeric(d["latitude"], errors="coerce").values
     lon = pd.to_numeric(d["longitude"], errors="coerce").values
-    usable = d["geo_trust"].fillna(False).astype(bool).values & np.isfinite(lat) & np.isfinite(lon)
+    usable = (
+        d["geo_trust"].fillna(False).astype(bool).values
+        & np.isfinite(lat)
+        & np.isfinite(lon)
+    )
 
     code = np.full(n, np.nan)
     method = np.full(n, "unresolved", dtype=object)
     state_out = state_in.copy()
-    successors = {}   # record -> candidate codes, for split districts
+    successors = {}  # record -> candidate codes, for split districts
 
     # 1. Names and reviewed aliases, once per distinct (state, spelling).
     lut = {}
     for s, dn in set(zip(state_in, dist_in)):
-        lut[(s, dn)] = (_match_name(s, dn, idx, aliases)
-                        if isinstance(s, str) and isinstance(dn, str) else (None, "unresolved"))
+        lut[(s, dn)] = (
+            _match_name(s, dn, idx, aliases)
+            if isinstance(s, str) and isinstance(dn, str)
+            else (None, "unresolved")
+        )
     for i, k in enumerate(zip(state_in, dist_in)):
         c, m = lut[k]
-        if isinstance(c, str):          # the "split" marker
+        if isinstance(c, str):  # the "split" marker
             successors[i] = m
         elif c is not None:
             code[i], method[i] = c, m
@@ -245,7 +288,9 @@ def resolve_districts(d, lgd, aliases=None):
     # 2. NHA's own code outranks the name: it is what carries a renamed district.
     src = pd.to_numeric(d["src_lgd_district_code"], errors="coerce").values
     has_src = np.isfinite(src) & np.isin(src, list(idx.sq_of))
-    orig_sq = np.array([_squash(v) for v in d["district_orig_raw"].values], dtype=object)
+    orig_sq = np.array(
+        [_squash(v) for v in d["district_orig_raw"].values], dtype=object
+    )
     mismatch = np.zeros(n, dtype=bool)
     sim_cache = {}
     for i in np.flatnonzero(has_src):
@@ -275,11 +320,17 @@ def resolve_districts(d, lgd, aliases=None):
             else:
                 code[i], method[i] = coded, "source_code"
             continue
-        if coded not in centres or _nearest(lat[i], lon[i], [coded], centres)[0] is not None:
-            code[i], method[i] = coded, "source_code"   # it sits where the code says
+        if (
+            coded not in centres
+            or _nearest(lat[i], lon[i], [coded], centres)[0] is not None
+        ):
+            code[i], method[i] = coded, "source_code"  # it sits where the code says
             continue
-        named = named_elsewhere or [c for c in [_fuzzy(d["district_orig_raw"].values[i], idx.all)]
-                                    if c is not None and c != coded]
+        named = named_elsewhere or [
+            c
+            for c in [_fuzzy(d["district_orig_raw"].values[i], idx.all)]
+            if c is not None and c != coded
+        ]
         # The row's own district name is testimony, so it is believed further out
         # than a district's usual reach before a stranger district is considered.
         c, _ = _nearest(lat[i], lon[i], named, centres, min_reach=NAMED_REACH_KM)
@@ -321,16 +372,28 @@ def resolve_districts(d, lgd, aliases=None):
     for i, cands in successors.items():
         placed = [c for c in cands if c in centres]
         if usable[i] and placed:
-            km = [float(_haversine(lat[i], lon[i], centres[c][0], centres[c][1])) for c in placed]
+            km = [
+                float(_haversine(lat[i], lon[i], centres[c][0], centres[c][1]))
+                for c in placed
+            ]
             code[i], method[i] = placed[int(np.argmin(km))], "alias_split"
         else:
             code[i], method[i] = cands[0], "alias_split_default"
 
     # 6. Geography, last, for the spellings nothing above could place.
-    todo = pd.DataFrame({"i": np.flatnonzero(np.isnan(code) & (method == "unresolved"))})
+    todo = pd.DataFrame(
+        {"i": np.flatnonzero(np.isnan(code) & (method == "unresolved"))}
+    )
     todo["state"], todo["dn"] = state_in[todo["i"].values], dist_in[todo["i"].values]
-    todo = todo[np.array([isinstance(s, str) and isinstance(x, str)
-                          for s, x in zip(todo["state"], todo["dn"])], dtype=bool)]
+    todo = todo[
+        np.array(
+            [
+                isinstance(s, str) and isinstance(x, str)
+                for s, x in zip(todo["state"], todo["dn"])
+            ],
+            dtype=bool,
+        )
+    ]
     for (s, dn), g in todo.groupby(["state", "dn"], sort=False):
         in_state = [c for c, _, _ in idx.by_state.get(STATE_ALIAS.get(s, s), [])]
         placed = {}
@@ -342,8 +405,11 @@ def resolve_districts(d, lgd, aliases=None):
         if not placed:
             continue
         top, top_n = Counter(placed.values()).most_common(1)[0]
-        whole_string = (_squash(dn) not in _PLACEHOLDER and len(placed) >= MIN_ANCHORS
-                        and top_n / len(placed) >= GEO_STRING_SHARE)
+        whole_string = (
+            _squash(dn) not in _PLACEHOLDER
+            and len(placed) >= MIN_ANCHORS
+            and top_n / len(placed) >= GEO_STRING_SHARE
+        )
         if whole_string:
             code[g["i"].values], method[g["i"].values] = top, "geo_string"
         else:
@@ -352,27 +418,63 @@ def resolve_districts(d, lgd, aliases=None):
 
     resolved = np.isfinite(code)
     icode = np.where(resolved, code, -1).astype(int)
-    district = np.array([idx.label_of[c] if ok else (dn if isinstance(dn, str) else None)
-                         for c, ok, dn in zip(icode, resolved, dist_in)], dtype=object)
+    district = np.array(
+        [
+            idx.label_of[c] if ok else (dn if isinstance(dn, str) else None)
+            for c, ok, dn in zip(icode, resolved, dist_in)
+        ],
+        dtype=object,
+    )
     state_code = np.array(
-        [idx.state_code_of[c] if ok else idx.code_of_state.get(STATE_ALIAS.get(s, s), np.nan)
-         for c, ok, s in zip(icode, resolved, state_out)], dtype=float)
-    out = pd.DataFrame({
-        "state_norm": state_out,
-        "district_norm": dist_in,
-        "lgd_state_code": pd.array(state_code, dtype="Float64").astype("Int64"),
-        "lgd_district_code": pd.array(code, dtype="Float64").astype("Int64"),
-        "district": district,
-        "district_method": method,
-        "state_repaired": state_out != state_in,
-    }, index=d.index)
+        [
+            (
+                idx.state_code_of[c]
+                if ok
+                else idx.code_of_state.get(STATE_ALIAS.get(s, s), np.nan)
+            )
+            for c, ok, s in zip(icode, resolved, state_out)
+        ],
+        dtype=float,
+    )
+    out = pd.DataFrame(
+        {
+            "state_norm": state_out,
+            "district_norm": dist_in,
+            "lgd_state_code": pd.array(state_code, dtype="Float64").astype("Int64"),
+            "lgd_district_code": pd.array(code, dtype="Float64").astype("Int64"),
+            "district": district,
+            "district_method": method,
+            "state_repaired": state_out != state_in,
+        },
+        index=d.index,
+    )
     out["state_repaired"] = out["state_repaired"] & pd.notna(out["state_norm"])
 
-    dim = (pd.DataFrame({"state_norm": state_in, "district_norm": dist_in,
-                         "district_method": method, "lgd_district_code": out["lgd_district_code"].values,
-                         "district": district, "state_resolved": state_out})
-           .groupby(["state_norm", "district_norm", "district_method", "lgd_district_code",
-                     "district", "state_resolved"], dropna=False)
-           .size().reset_index(name="n_records")
-           .sort_values("n_records", ascending=False).reset_index(drop=True))
+    dim = (
+        pd.DataFrame(
+            {
+                "state_norm": state_in,
+                "district_norm": dist_in,
+                "district_method": method,
+                "lgd_district_code": out["lgd_district_code"].values,
+                "district": district,
+                "state_resolved": state_out,
+            }
+        )
+        .groupby(
+            [
+                "state_norm",
+                "district_norm",
+                "district_method",
+                "lgd_district_code",
+                "district",
+                "state_resolved",
+            ],
+            dropna=False,
+        )
+        .size()
+        .reset_index(name="n_records")
+        .sort_values("n_records", ascending=False)
+        .reset_index(drop=True)
+    )
     return out, dim

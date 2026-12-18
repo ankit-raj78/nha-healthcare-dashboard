@@ -3,6 +3,7 @@
 Checks: BOM, embedded newlines, row count vs wc -l, junk/unnamed columns,
 trailing empty columns, dtype warnings, thousands separators.
 """
+
 import csv
 import io
 import sys
@@ -48,6 +49,7 @@ p("csv.reader data records:", len(records))
 
 # field-count histogram of records
 from collections import Counter
+
 fc = Counter(len(r) for r in records)
 p("record field-count histogram:", dict(fc))
 
@@ -67,6 +69,7 @@ p("empty header names:", [i for i, h in enumerate(header) if h.strip() == ""])
 
 # --- 4. naive pandas read -----------------------------------------------
 import warnings
+
 with warnings.catch_warnings(record=True) as w:
     warnings.simplefilter("always")
     df_naive = pd.read_csv(SRC)
@@ -76,7 +79,9 @@ p("naive first col name repr:", repr(df_naive.columns[0]))
 p("naive Unnamed cols:", [c for c in df_naive.columns if str(c).startswith("Unnamed")])
 
 # --- 5. the read we recommend -------------------------------------------
-df = pd.read_csv(SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""])
+df = pd.read_csv(
+    SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""]
+)
 p("recommended read shape:", df.shape)
 p("recommended first col repr:", repr(df.columns[0]))
 
@@ -84,11 +89,16 @@ p("recommended first col repr:", repr(df.columns[0]))
 allnull = [c for c in df.columns if df[c].isna().all()]
 p("all-null columns:", allnull)
 # constant columns
-const = {c: df[c].dropna().unique()[:1].tolist() for c in df.columns if df[c].nunique(dropna=True) == 1}
+const = {
+    c: df[c].dropna().unique()[:1].tolist()
+    for c in df.columns
+    if df[c].nunique(dropna=True) == 1
+}
 p("constant (1 distinct) columns:", const)
 
 # --- 6. thousands separators / numeric-looking strings -------------------
 import re
+
 comma_num = {}
 for c in df.columns:
     s = df[c].dropna().astype(str)
@@ -97,5 +107,7 @@ for c in df.columns:
         comma_num[c] = (len(hits), hits.head(3).tolist())
 p("columns with thousands-separator numerics:", comma_num)
 
-with open("/Users/ankitraj2/asar master data/eda/PMJAY/scripts/01_load_recon.out.txt", "w") as f:
+with open(
+    "/Users/ankitraj2/asar master data/eda/PMJAY/scripts/01_load_recon.out.txt", "w"
+) as f:
     f.write("\n".join(out))

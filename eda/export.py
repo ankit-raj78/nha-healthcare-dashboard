@@ -23,18 +23,23 @@ exports/v1/ so that anything still keyed on a v1 facility_uid can be read
 against uid_crosswalk_v1_to_v2.csv, and so the switch can be undone by copying
 those files back.
 """
+
 import os
 import sys
 
 import duckdb
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CURRENT = "v2"          # the build the map and the agent read
+CURRENT = "v2"  # the build the map and the agent read
 VERSION = sys.argv[1] if len(sys.argv) > 1 else CURRENT
 if VERSION not in ("v1", "v2"):
     sys.exit(f"unknown version {VERSION!r}: use v1 or v2")
 DB = os.path.join(ROOT, "db", f"facilities_{VERSION}.duckdb")
-OUT = os.path.join(ROOT, "exports") if VERSION == CURRENT else os.path.join(ROOT, "exports", VERSION)
+OUT = (
+    os.path.join(ROOT, "exports")
+    if VERSION == CURRENT
+    else os.path.join(ROOT, "exports", VERSION)
+)
 
 os.makedirs(OUT, exist_ok=True)
 con = duckdb.connect(DB, read_only=True)
@@ -42,7 +47,11 @@ con = duckdb.connect(DB, read_only=True)
 
 def dump(query, name, fmt="csv"):
     path = os.path.join(OUT, f"{name}.{fmt}")
-    opts = "(HEADER, DELIMITER ',')" if fmt == "csv" else "(FORMAT parquet, COMPRESSION zstd)"
+    opts = (
+        "(HEADER, DELIMITER ',')"
+        if fmt == "csv"
+        else "(FORMAT parquet, COMPRESSION zstd)"
+    )
     con.execute(f"COPY ({query}) TO '{path}' {opts}")
     n = con.execute(f"SELECT count(*) FROM ({query})").fetchone()[0]
     print(f"  {n:>9,} rows  {os.path.getsize(path) / 1e6:>7.1f} MB  {path}")
@@ -50,18 +59,34 @@ def dump(query, name, fmt="csv"):
 
 print(f"exporting from {DB}")
 dump("SELECT * FROM v_facility ORDER BY state, district, name", "facilities_merged")
-dump("SELECT * FROM v_facility ORDER BY state, district, name", "facilities_merged", "parquet")
-dump("""SELECT record_uid, facility_uid, source_dataset, source_facility_id,
+dump(
+    "SELECT * FROM v_facility ORDER BY state, district, name",
+    "facilities_merged",
+    "parquet",
+)
+dump(
+    """SELECT record_uid, facility_uid, source_dataset, source_facility_id,
                name AS source_name, facility_type, district, latitude, longitude
-        FROM v_source_record ORDER BY facility_uid""", "source_record_map")
-dump("SELECT * FROM dim_district ORDER BY state_norm, "
-     + ("district_canon" if VERSION == "v1" else "district") + ", n_records DESC", "dim_district")
+        FROM v_source_record ORDER BY facility_uid""",
+    "source_record_map",
+)
+dump(
+    "SELECT * FROM dim_district ORDER BY state_norm, "
+    + ("district_canon" if VERSION == "v1" else "district")
+    + ", n_records DESC",
+    "dim_district",
+)
 dump("SELECT * FROM dim_facility_type ORDER BY n_records DESC", "dim_facility_type")
 dump("SELECT * FROM dim_ownership ORDER BY n_records DESC", "dim_ownership")
-dump("""SELECT * FROM match_pair ORDER BY match_rule, facility_uid""", "match_pairs_audit")
+dump(
+    """SELECT * FROM match_pair ORDER BY match_rule, facility_uid""",
+    "match_pairs_audit",
+)
 if VERSION == "v2":
-    dump("SELECT * FROM uid_crosswalk ORDER BY prev_facility_uid, n_records DESC",
-         "uid_crosswalk_v1_to_v2")
+    dump(
+        "SELECT * FROM uid_crosswalk ORDER BY prev_facility_uid, n_records DESC",
+        "uid_crosswalk_v1_to_v2",
+    )
     dump("SELECT * FROM facility_specialty ORDER BY facility_uid", "facility_specialty")
     dump("SELECT * FROM dim_specialty", "dim_specialty")
 con.close()

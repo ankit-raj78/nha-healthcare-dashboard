@@ -3,6 +3,7 @@
 Reports raw byte-level facts (BOM, trailing newline), csv-module row/field counts,
 and the pandas read that reproduces them. Writes nothing but stdout.
 """
+
 import csv
 import io
 import json
@@ -54,8 +55,6 @@ out["pandas_naive_shape"] = list(naive.shape)
 out["pandas_naive_dtypes"] = {c: str(t) for c, t in naive.dtypes.items()}
 out["unnamed_cols"] = [c for c in naive.columns if str(c).startswith("Unnamed")]
 out["all_null_cols"] = [c for c in naive.columns if naive[c].isna().all()]
-out["constant_cols"] = [
-    c for c in naive.columns if naive[c].nunique(dropna=True) <= 1
-]
+out["constant_cols"] = [c for c in naive.columns if naive[c].nunique(dropna=True) <= 1]
 
 print(json.dumps(out, indent=2, default=str))

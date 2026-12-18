@@ -13,6 +13,7 @@ other (that is resolve.py) or touches districts (that is lgd.py).
                source is filled only where the facility tier settles it.
   type         A privately owned 'general hospital' is not a district hospital.
 """
+
 import csv
 import os
 import re
@@ -46,8 +47,11 @@ def _load_codebook(path=SPECIALTY_CSV):
 CODEBOOK = _load_codebook()
 _NAME = {(r["code_system"], r["code"]): r["specialty"] for r in CODEBOOK}
 # NHA writes specialties out in words; map each label back to its code.
-_NHA_LABEL = {r["nha_label"].upper(): r["code"] for r in CODEBOOK
-              if r["code_system"] == "PMJAY_MS" and r["nha_label"]}
+_NHA_LABEL = {
+    r["nha_label"].upper(): r["code"]
+    for r in CODEBOOK
+    if r["code_system"] == "PMJAY_MS" and r["nha_label"]
+}
 # Split on commas that are not inside parentheses: one NHA label contains a comma-free
 # parenthetical today, but the guard keeps a future '(a, b)' label in one piece.
 _SPLIT = re.compile(r"[,;|](?![^()]*\))")
@@ -89,8 +93,14 @@ def specialty_names(codes, code_system):
 
 
 # --------------------------------------------------------------- ownership
-OWNERSHIPS = ["GOVERNMENT", "PRIVATE_FOR_PROFIT", "PRIVATE_NOT_FOR_PROFIT",
-              "PRIVATE_UNSPECIFIED", "PPP", "UNKNOWN"]
+OWNERSHIPS = [
+    "GOVERNMENT",
+    "PRIVATE_FOR_PROFIT",
+    "PRIVATE_NOT_FOR_PROFIT",
+    "PRIVATE_UNSPECIFIED",
+    "PPP",
+    "UNKNOWN",
+]
 _EXPLICIT_PROFIT = re.compile(r"FOR\s*PROFIT|CORPORATE")
 # Tiers that exist only in the public system.
 _PUBLIC_TIERS = {"SUB_CENTRE", "PHC", "CHC", "SUB_DISTRICT_HOSPITAL"}
@@ -98,7 +108,8 @@ _PUBLIC_TIERS = {"SUB_CENTRE", "PHC", "CHC", "SUB_DISTRICT_HOSPITAL"}
 # are dominated by private hospitals (eda/NIN/PROFILE.md). Only its named public
 # tiers are trusted to mean government.
 _NIN_PUBLIC_TYPE = re.compile(
-    r"COMMUNITY HEALTH|DISTRICT HOSPITAL|CIVIL HOSPITAL|REFERRAL HOSPITAL")
+    r"COMMUNITY HEALTH|DISTRICT HOSPITAL|CIVIL HOSPITAL|REFERRAL HOSPITAL"
+)
 _PRIVATE = {"PRIVATE_FOR_PROFIT", "PRIVATE_NOT_FOR_PROFIT", "PRIVATE_UNSPECIFIED"}
 
 
@@ -149,7 +160,9 @@ def cluster_ownership(values):
     sector = Counter(_sector(v) for v in vals).most_common(1)[0][0]
     if sector != "PRIVATE":
         return sector
-    specific = [v for v in vals if v in ("PRIVATE_FOR_PROFIT", "PRIVATE_NOT_FOR_PROFIT")]
+    specific = [
+        v for v in vals if v in ("PRIVATE_FOR_PROFIT", "PRIVATE_NOT_FOR_PROFIT")
+    ]
     return Counter(specific).most_common(1)[0][0] if specific else "PRIVATE_UNSPECIFIED"
 
 
@@ -182,6 +195,9 @@ def address_key(text):
 def refine_type(type_canon, ownership):
     """District and sub-district hospitals are public tiers. The name rules send
     every 'GENERAL HOSPITAL' there, which swept in several hundred private ones."""
-    if type_canon in ("DISTRICT_HOSPITAL", "SUB_DISTRICT_HOSPITAL") and ownership in _PRIVATE:
+    if (
+        type_canon in ("DISTRICT_HOSPITAL", "SUB_DISTRICT_HOSPITAL")
+        and ownership in _PRIVATE
+    ):
         return "HOSPITAL"
     return type_canon

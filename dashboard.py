@@ -7,6 +7,7 @@ Streamlit dashboard — natural-language querying over the health-facility datab
 Every number shown comes from DuckDB. The model writes SQL; it does not compute
 answers. The SQL it ran is always shown so you can check it.
 """
+
 import os
 
 import pandas as pd
@@ -17,7 +18,8 @@ import agent
 st.set_page_config(page_title="Health Facility Explorer", page_icon="🏥", layout="wide")
 
 # ------------------------------------------------------------------ styling
-st.markdown("""
+st.markdown(
+    """
 <style>
   .stChatMessage { background: transparent; }
   code { font-size: 0.85rem; }
@@ -26,7 +28,9 @@ st.markdown("""
     background: rgba(217,119,6,0.08); font-size: 0.88rem; line-height: 1.5;
   }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 
 # ------------------------------------------------------------------- helpers
@@ -54,13 +58,17 @@ def render_queries(queries: list) -> None:
         for i, q in enumerate(queries, 1):
             st.code(q["sql"], language="sql")
             if q["error"]:
-                st.warning(f"Query {i} errored — the model then repaired it: {q['error']}")
+                st.warning(
+                    f"Query {i} errored — the model then repaired it: {q['error']}"
+                )
                 continue
             df = q["df"]
             if df is None or df.empty:
                 st.caption("0 rows.")
                 continue
-            st.dataframe(df.head(500), width="stretch", height=min(340, 40 + 28 * len(df)))
+            st.dataframe(
+                df.head(500), width="stretch", height=min(340, 40 + 28 * len(df))
+            )
             if len(df) > 500:
                 st.caption(f"{len(df):,} rows total; showing first 500.")
             if has_geo(df):
@@ -69,15 +77,22 @@ def render_queries(queries: list) -> None:
                 if not pts.empty:
                     st.map(pts, size=20)
             st.download_button(
-                "Download CSV", df.to_csv(index=False).encode(),
-                file_name=f"query_{i}.csv", mime="text/csv", key=f"dl_{id(q)}_{i}")
+                "Download CSV",
+                df.to_csv(index=False).encode(),
+                file_name=f"query_{i}.csv",
+                mime="text/csv",
+                key=f"dl_{id(q)}_{i}",
+            )
 
 
 # ---------------------------------------------------------------- preflight
 if not os.path.exists(agent.DB):
     st.error(f"Database not found at `{agent.DB}`")
-    st.code(".venv/bin/python eda/build_v0.py && .venv/bin/python eda/build_v1.py "
-            "&& .venv/bin/python eda/build_v2.py", language="bash")
+    st.code(
+        ".venv/bin/python eda/build_v0.py && .venv/bin/python eda/build_v1.py "
+        "&& .venv/bin/python eda/build_v2.py",
+        language="bash",
+    )
     st.stop()
 
 # ------------------------------------------------------------------- sidebar
@@ -88,12 +103,19 @@ with st.sidebar:
     c1, c2 = st.columns(2)
     c1.metric("Facilities", f"{int(summary.get('facilities', 0)):,}")
     c2.metric("Source records", f"{int(summary.get('records', 0)):,}")
-    st.caption(f"{int(summary.get('multi_source', 0)):,} facilities are confirmed "
-               "by more than one source.")
-    st.dataframe(stats, width="stretch", hide_index=True,
-                 column_config={
-                     "records": st.column_config.NumberColumn(format="%d"),
-                     "facilities": st.column_config.NumberColumn(format="%d")})
+    st.caption(
+        f"{int(summary.get('multi_source', 0)):,} facilities are confirmed "
+        "by more than one source."
+    )
+    st.dataframe(
+        stats,
+        width="stretch",
+        hide_index=True,
+        column_config={
+            "records": st.column_config.NumberColumn(format="%d"),
+            "facilities": st.column_config.NumberColumn(format="%d"),
+        },
+    )
 
     st.caption(f"Model: `{agent.MODEL}`  ·  adaptive thinking")
 
@@ -126,19 +148,22 @@ with st.sidebar:
 
 # --------------------------------------------------------------------- main
 st.title("🏥 Health Facility Explorer")
-st.caption("Ask in plain English. DuckDB produces every number — the model only writes the SQL.")
+st.caption(
+    "Ask in plain English. DuckDB produces every number — the model only writes the SQL."
+)
 
 st.markdown(
     f'<div class="caveat"><b>v2 data.</b> {int(summary.get("records", 0)):,} source records '
     f'resolved to {int(summary.get("facilities", 0)):,} facilities. The matcher is '
-    'conservative and has no measured precision yet, so totals still lean high. '
-    'The assistant states this where it matters.</div>',
-    unsafe_allow_html=True)
+    "conservative and has no measured precision yet, so totals still lean high. "
+    "The assistant states this where it matters.</div>",
+    unsafe_allow_html=True,
+)
 st.write("")
 
 if "messages" not in st.session_state:
-    st.session_state.messages = []   # API-shaped history
-    st.session_state.turns = []      # display history: (role, text, queries)
+    st.session_state.messages = []  # API-shaped history
+    st.session_state.turns = []  # display history: (role, text, queries)
 
 # Starter questions, shown only on an empty conversation
 if not st.session_state.turns:
@@ -176,8 +201,10 @@ if prompt:
     try:
         client = get_client()
     except Exception as e:
-        st.error(f"Could not create an Anthropic client: {e}\n\n"
-                 "Set `ANTHROPIC_API_KEY` in your environment, then restart.")
+        st.error(
+            f"Could not create an Anthropic client: {e}\n\n"
+            "Set `ANTHROPIC_API_KEY` in your environment, then restart."
+        )
         st.stop()
 
     st.session_state.messages.append({"role": "user", "content": prompt})
@@ -186,7 +213,11 @@ if prompt:
             try:
                 text, msgs, queries = agent.answer(client, st.session_state.messages)
             except Exception as e:
-                text, msgs, queries = f"**Request failed:** {e}", st.session_state.messages, []
+                text, msgs, queries = (
+                    f"**Request failed:** {e}",
+                    st.session_state.messages,
+                    [],
+                )
         st.markdown(text)
         render_queries(queries)
 

@@ -3,6 +3,7 @@
 Reads everything as string (dtype=str) so nothing is silently coerced, then
 profiles each column. Emits eda/NHA/_col_profile.json (intermediate).
 """
+
 import json
 import re
 
@@ -33,19 +34,26 @@ for c in df.columns:
         "examples": vals.drop_duplicates().head(6).tolist(),
     }
     # literal sentinel strings that pandas would normally treat as NaN
-    sent = vals[vals.str.strip().str.lower().isin(
-        ["nan", "na", "n/a", "none", "null", "-", "--", "nil", "0.0", "unknown"])]
+    sent = vals[
+        vals.str.strip()
+        .str.lower()
+        .isin(["nan", "na", "n/a", "none", "null", "-", "--", "nil", "0.0", "unknown"])
+    ]
     if len(sent):
         rec["sentinel_like_values"] = dict(sent.value_counts().head(10))
     if nd < 50:
         rec["value_counts"] = {str(k): int(v) for k, v in vals.value_counts().items()}
     else:
-        rec["top_10"] = {str(k): int(v) for k, v in vals.value_counts().head(10).items()}
+        rec["top_10"] = {
+            str(k): int(v) for k, v in vals.value_counts().head(10).items()
+        }
         L = vals.str.len()
         rec["str_len"] = {
-            "min": int(L.min()), "max": int(L.max()),
+            "min": int(L.min()),
+            "max": int(L.max()),
             "mean": round(float(L.mean()), 2),
-            "p50": int(L.quantile(.5)), "p95": int(L.quantile(.95)),
+            "p50": int(L.quantile(0.5)),
+            "p95": int(L.quantile(0.95)),
         }
     # numeric view if it parses
     num = pd.to_numeric(vals, errors="coerce")
@@ -55,11 +63,14 @@ for c in df.columns:
             "parses_pct": round(100.0 * ok / nonnull, 3),
             "n_unparseable": int(nonnull - ok),
             "unparseable_examples": vals[num.isna()].drop_duplicates().head(8).tolist(),
-            "min": float(num.min()), "max": float(num.max()),
+            "min": float(num.min()),
+            "max": float(num.max()),
             "mean": round(float(num.mean()), 6),
-            "p01": float(num.quantile(.01)), "p25": float(num.quantile(.25)),
-            "p50": float(num.quantile(.50)), "p75": float(num.quantile(.75)),
-            "p99": float(num.quantile(.99)),
+            "p01": float(num.quantile(0.01)),
+            "p25": float(num.quantile(0.25)),
+            "p50": float(num.quantile(0.50)),
+            "p75": float(num.quantile(0.75)),
+            "p99": float(num.quantile(0.99)),
             "n_zero": int((num == 0).sum()),
             "n_negative": int((num < 0).sum()),
         }
@@ -71,6 +82,10 @@ for c in df.columns:
     cols.append(rec)
     print(f"  {c:28s} nn={nonnull:7d} nd={nd:7d}")
 
-json.dump({"n_rows": N, "n_cols": df.shape[1], "columns": cols},
-          open(OUT, "w"), indent=2, default=str)
+json.dump(
+    {"n_rows": N, "n_cols": df.shape[1], "columns": cols},
+    open(OUT, "w"),
+    indent=2,
+    default=str,
+)
 print("wrote", OUT)

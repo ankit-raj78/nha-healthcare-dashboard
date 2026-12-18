@@ -1,6 +1,7 @@
 """NHA EDA step 7: what actually differs inside repeated-Facility-ID groups,
 and how bad the shared-coordinate (geocoder centroid fallback) problem is.
 """
+
 import json
 from collections import Counter
 
@@ -24,10 +25,13 @@ for c in df.columns:
         continue
     varying[c] = int(g[c].nunique().gt(1).sum())
 R["cols_varying_within_facility_id_group"] = dict(
-    sorted(varying.items(), key=lambda kv: -kv[1]))
+    sorted(varying.items(), key=lambda kv: -kv[1])
+)
 R["n_dup_id_groups"] = int(len(dups))
 R["n_groups_with_zero_varying_cols"] = int(
-    sum(1 for _ in [None]) and int(g.apply(lambda x: len(x.drop_duplicates()) == 1).sum()))
+    sum(1 for _ in [None])
+    and int(g.apply(lambda x: len(x.drop_duplicates()) == 1).sum())
+)
 
 # concrete 2-row examples where content differs, scanning ALL dup ids
 two = dups[dups == 2].index
@@ -43,15 +47,21 @@ for k, grp in pairs:
         n_pairs_differing += 1
         diffcols[tuple(d)] += 1
         if len(ex) < 8:
-            ex.append({"facility_id": str(k), "rows": [int(i) for i in grp.index],
-                       "differing_columns": d,
-                       "values": {c: [a[c], b[c]] for c in d[:6]}})
+            ex.append(
+                {
+                    "facility_id": str(k),
+                    "rows": [int(i) for i in grp.index],
+                    "differing_columns": d,
+                    "values": {c: [a[c], b[c]] for c in d[:6]},
+                }
+            )
 R["two_row_groups"] = {
     "n_groups_size_2": int(len(two)),
     "n_differing": n_pairs_differing,
     "n_byte_identical": int(len(two) - n_pairs_differing),
     "top_differing_column_sets": {
-        " + ".join(k): int(v) for k, v in diffcols.most_common(12)},
+        " + ".join(k): int(v) for k, v in diffcols.most_common(12)
+    },
     "examples": ex,
 }
 
@@ -69,14 +79,18 @@ R["shared_coords"] = {
 }
 for (la, lo), c in cnt.head(20).items():
     rows = df[(df["Latitude"] == la) & (df["Longitude"] == lo)]
-    R["shared_coords"]["top_20"].append({
-        "lat": la, "lon": lo, "n_rows": int(c),
-        "n_distinct_names": int(rows["hospital_name"].nunique()),
-        "states": sorted(rows["new_state_name"].unique().tolist())[:4],
-        "districts": sorted(rows["new_district_name"].unique().tolist())[:6],
-        "n_distinct_districts": int(rows["new_district_name"].nunique()),
-        "sample_names": rows["hospital_name"].drop_duplicates().head(4).tolist(),
-    })
+    R["shared_coords"]["top_20"].append(
+        {
+            "lat": la,
+            "lon": lo,
+            "n_rows": int(c),
+            "n_distinct_names": int(rows["hospital_name"].nunique()),
+            "states": sorted(rows["new_state_name"].unique().tolist())[:4],
+            "districts": sorted(rows["new_district_name"].unique().tolist())[:6],
+            "n_distinct_districts": int(rows["new_district_name"].nunique()),
+            "sample_names": rows["hospital_name"].drop_duplicates().head(4).tolist(),
+        }
+    )
 
 # ------------------------------------------------- 'test' / junk records
 junk_pat = r"(?i)^\s*(test|testing|xyz|abc|dummy|sample|demo|asd|qwe|aaa|xxx)\b"
@@ -87,5 +101,10 @@ R["junk_name_records"] = {
     "example_rows": [int(i) for i in df.index[jm][:15]],
 }
 
-json.dump(R, open("eda/NHA/scripts/intermediate/_dupe_anatomy.json", "w"), indent=2, default=str)
+json.dump(
+    R,
+    open("eda/NHA/scripts/intermediate/_dupe_anatomy.json", "w"),
+    indent=2,
+    default=str,
+)
 print(json.dumps(R, indent=2, default=str)[:11000])

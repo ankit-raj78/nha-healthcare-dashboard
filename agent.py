@@ -7,6 +7,7 @@ schema card, guardrails, and model choice can never drift between them.
 Architecture: hybrid text-to-SQL. DuckDB produces every number; the model only
 writes the SQL. See eda/00_PLAN.md for why this is not a vector RAG.
 """
+
 import os
 
 import anthropic
@@ -22,7 +23,13 @@ MAX_TOKENS = 16000
 
 # The agent binds to the two views, never the base tables. Both are PII-free by
 # construction (NIN's `Coder` column of internal staff names is never ingested).
-VIEWS = ("v_facility", "v_source_record", "v_cag_facility", "v_cag_district", "v_cag_entity")
+VIEWS = (
+    "v_facility",
+    "v_source_record",
+    "v_cag_facility",
+    "v_cag_district",
+    "v_cag_entity",
+)
 
 # Populated by run_sql during a turn so callers can show their work.
 # Each entry: {"sql": str, "df": DataFrame | None, "error": str | None}
@@ -307,7 +314,17 @@ Rules:
 {SCHEMA_CARD}
 """
 
-_BANNED = ("insert", "update", "delete", "drop", "create", "attach", "copy", "install", "pragma")
+_BANNED = (
+    "insert",
+    "update",
+    "delete",
+    "drop",
+    "create",
+    "attach",
+    "copy",
+    "install",
+    "pragma",
+)
 
 
 def execute_sql(query: str) -> tuple[pd.DataFrame | None, str | None]:
@@ -383,8 +400,11 @@ def answer(client: anthropic.Anthropic, messages: list) -> tuple[str, list, list
     # Claude Opus 5's safety classifiers can decline a request; server-side
     # fallbacks re-run it on the recommended model within the same call.
     try:
-        turns = list(client.beta.messages.tool_runner(
-            betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs))
+        turns = list(
+            client.beta.messages.tool_runner(
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default", **kwargs
+            )
+        )
     except anthropic.BadRequestError:
         turns = list(client.beta.messages.tool_runner(**kwargs))
 
@@ -397,7 +417,11 @@ def answer(client: anthropic.Anthropic, messages: list) -> tuple[str, list, list
         return "This request was declined by safety classifiers.", messages, queries
 
     text = "\n".join(b.text for b in final.content if b.type == "text").strip()
-    return (text or "(empty response)"), messages + [{"role": "assistant", "content": final.content}], queries
+    return (
+        (text or "(empty response)"),
+        messages + [{"role": "assistant", "content": final.content}],
+        queries,
+    )
 
 
 def db_stats() -> pd.DataFrame:
@@ -405,7 +429,8 @@ def db_stats() -> pd.DataFrame:
     df, _ = execute_sql(
         "SELECT source_dataset AS source, count(*) AS records, "
         "       count(DISTINCT facility_uid) AS facilities "
-        "FROM v_source_record GROUP BY 1 ORDER BY 2 DESC")
+        "FROM v_source_record GROUP BY 1 ORDER BY 2 DESC"
+    )
     return df if df is not None else pd.DataFrame()
 
 
@@ -414,5 +439,6 @@ def resolution_summary() -> dict:
     df, _ = execute_sql(
         "SELECT (SELECT count(*) FROM v_source_record) AS records, "
         "       (SELECT count(*) FROM v_facility) AS facilities, "
-        "       (SELECT count(*) FROM v_facility WHERE n_sources > 1) AS multi_source")
+        "       (SELECT count(*) FROM v_facility WHERE n_sources > 1) AS multi_source"
+    )
     return df.iloc[0].to_dict() if df is not None and not df.empty else {}

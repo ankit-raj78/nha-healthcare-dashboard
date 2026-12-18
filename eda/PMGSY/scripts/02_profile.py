@@ -1,4 +1,5 @@
 """Step 2: full column profile."""
+
 import pandas as pd, numpy as np, csv, json, re
 from collections import Counter
 
@@ -13,7 +14,9 @@ with open(SRC, "rb") as f:
     raw = f.read()
 print("file ends with newline:", raw.endswith(b"\n"))
 
-df = pd.read_csv(SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""])
+df = pd.read_csv(
+    SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""]
+)
 df = df.dropna(how="all").reset_index(drop=True)
 print("SHAPE", df.shape)
 
@@ -33,4 +36,6 @@ for c in df.columns:
     else:
         print("  top10:", s.value_counts().head(10).to_dict())
         L = s.dropna().str.len()
-        print(f"  len min/med/mean/max = {L.min()}/{L.median()}/{L.mean():.1f}/{L.max()}")
+        print(
+            f"  len min/med/mean/max = {L.min()}/{L.median()}/{L.mean():.1f}/{L.max()}"
+        )

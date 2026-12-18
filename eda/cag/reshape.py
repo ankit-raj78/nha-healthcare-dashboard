@@ -5,16 +5,46 @@ A `Spec` says where a table is and what its columns mean. `select` picks the
 data rows, `to_long` unpivots them to one row per value, and `check_totals`
 compares the rows with the total the report prints, where it prints one.
 """
+
 import re
 from collections import namedtuple
 from dataclasses import dataclass, field
 
-Record = namedtuple("Record", "page serial district block name cells period", defaults=("",))
+Record = namedtuple(
+    "Record", "page serial district block name cells period", defaults=("",)
+)
 
-MISSING = {"", "-", "--", "---", "–", "—", "na", "n.a.", "n.a", "nil", "nill", "n/a", "not applicable",
-           "#", "*", "$", "@"}          # a lone footnote mark stands where a value would be
+MISSING = {
+    "",
+    "-",
+    "--",
+    "---",
+    "–",
+    "—",
+    "na",
+    "n.a.",
+    "n.a",
+    "nil",
+    "nill",
+    "n/a",
+    "not applicable",
+    "#",
+    "*",
+    "$",
+    "@",
+}  # a lone footnote mark stands where a value would be
 YES = {"yes", "y", "available", "√", "✓", "✔", "functional"}
-NO = {"no", "n", "not available", "×", "x", "✗", "✘", "non functional", "non-functional"}
+NO = {
+    "no",
+    "n",
+    "not available",
+    "×",
+    "x",
+    "✗",
+    "✘",
+    "non functional",
+    "non-functional",
+}
 _HEADERISH = re.compile(r"^(sl|s|sr)\.?\s*(no|n)\.?$|^district", re.I)
 
 
@@ -52,6 +82,7 @@ class Spec:
 
     An indicator written 'a|b:np' reads a cell such as '68 (65)' as two values.
     """
+
     id: str
     report: str
     label: str
@@ -73,19 +104,26 @@ class Spec:
     name_fmt: str = "{name}"
     district_const: str = ""
     note: str = ""
-    skip: tuple = field(default_factory=tuple)      # regexes: a name matching any is not an entity
-    stack: int = None                               # column whose text prefixes the indicator (a cadre)
-    period_col: int = None                          # column holding the year a row is for
-    wide: tuple = ()                                # ((name, district, first column), ...)
-    wide_fixed: int = 0                             # leading label columns in a wide table
-    district_of: dict = field(default_factory=dict)  # name -> district, where the table gives none
-    section: tuple = ()                             # (cells, column): a row naming the facility below it
-    stack_map: dict = field(default_factory=dict)   # label slug -> the word to use in the indicator
-    prefix: str = ""                                # put before every indicator of the table
-    sample_types: tuple = ()                        # audit-list types a SAMPLED table's rows may be
+    skip: tuple = field(
+        default_factory=tuple
+    )  # regexes: a name matching any is not an entity
+    stack: int = None  # column whose text prefixes the indicator (a cadre)
+    period_col: int = None  # column holding the year a row is for
+    wide: tuple = ()  # ((name, district, first column), ...)
+    wide_fixed: int = 0  # leading label columns in a wide table
+    district_of: dict = field(
+        default_factory=dict
+    )  # name -> district, where the table gives none
+    section: tuple = ()  # (cells, column): a row naming the facility below it
+    stack_map: dict = field(
+        default_factory=dict
+    )  # label slug -> the word to use in the indicator
+    prefix: str = ""  # put before every indicator of the table
+    sample_types: tuple = ()  # audit-list types a SAMPLED table's rows may be
 
 
 # ----------------------------------------------------------------- values
+
 
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "_", (text or "").lower()).strip("_")
@@ -96,8 +134,13 @@ def kind_of(indicator):
     indicator = indicator.split("@", 1)[0]
     if ":" in indicator:
         return indicator.rsplit(":", 1)[1]
-    return "num" if indicator.endswith(("_pct", "_ratio", "_rate", "_avg", "_per_surgeon",
-                                        "_per_doctor")) else "int"
+    return (
+        "num"
+        if indicator.endswith(
+            ("_pct", "_ratio", "_rate", "_avg", "_per_surgeon", "_per_doctor")
+        )
+        else "int"
+    )
 
 
 def code_of(indicator):
@@ -150,7 +193,7 @@ def parse_value(text, kind):
     s = t.replace(",", "").replace("%", "").replace("₹", "").replace("`", "")
     s = re.sub(r"\(\s*-\s*\)", "-", s)
     s = re.sub(r"\(\s*\+\s*\)", "", s)
-    s = re.sub(r"\s+", "", s)                       # a narrow cell wraps '-117' as '- 117'
+    s = re.sub(r"\s+", "", s)  # a narrow cell wraps '-117' as '- 117'
     s = s.replace("−", "-").replace("–", "-")
     if s.startswith("+"):
         s = s[1:]
@@ -162,6 +205,7 @@ def parse_value(text, kind):
 
 # ------------------------------------------------------------------- rows
 
+
 def _is_int(text):
     return bool(re.fullmatch(r"\d+\.?", (text or "").strip()))
 
@@ -169,14 +213,20 @@ def _is_int(text):
 def _is_total(spec, cells):
     if not spec.total:
         return False
-    labels = [c for i, c in enumerate(cells) if i not in spec.cols or len(cells) != spec.ncols]
+    labels = [
+        c for i, c in enumerate(cells) if i not in spec.cols or len(cells) != spec.ncols
+    ]
     return any(re.search(spec.total, c or "", re.I) for c in labels[:4])
 
 
 def _numbers_the_columns(cells):
     """'1 | 2 | 3 | 4 (3-2)': the row under the header that numbers the columns."""
     heads = [re.match(r"\s*(\d+)\s*(\(.*\))?\s*$", c or "") for c in cells]
-    return len(cells) >= 3 and all(heads) and [int(m.group(1)) for m in heads[:3]] == [1, 2, 3]
+    return (
+        len(cells) >= 3
+        and all(heads)
+        and [int(m.group(1)) for m in heads[:3]] == [1, 2, 3]
+    )
 
 
 def _is_data(spec, cells):
@@ -185,8 +235,12 @@ def _is_data(spec, cells):
     if spec.key is not None:
         return _is_int(cells[spec.key])
     shift = spec.wide[0][2] - spec.wide_fixed if spec.wide else 0
-    parsed = [(v, ok) for i, ind in spec.cols.items() if kind_of(ind) != "text"
-              for _, v, ok in cell_values(cells[i + shift], ind)[:1]]
+    parsed = [
+        (v, ok)
+        for i, ind in spec.cols.items()
+        if kind_of(ind) != "text"
+        for _, v, ok in cell_values(cells[i + shift], ind)[:1]
+    ]
     if not parsed:
         return True
     # a header fails everywhere; a data row may hold 'NA' beside its numbers, and
@@ -207,13 +261,19 @@ def select(spec, pages):
     last = {}
     section = ""
     for page, rows in pages:
-        data = [r for r in rows if _is_data(spec, r.cells) and not _is_total(spec, r.cells)]
+        data = [
+            r for r in rows if _is_data(spec, r.cells) and not _is_total(spec, r.cells)
+        ]
         first_top = min((r.top for r in data), default=None)
         for r in rows:
             if _is_total(spec, r.cells):
                 totals.append(r)
                 continue
-            if spec.section and len(r.cells) == spec.section[0] and r.cells[spec.section[1]].strip():
+            if (
+                spec.section
+                and len(r.cells) == spec.section[0]
+                and r.cells[spec.section[1]].strip()
+            ):
                 section = " ".join(r.cells[spec.section[1]].split())
                 continue
             if not _is_data(spec, r.cells):
@@ -227,44 +287,84 @@ def select(spec, pages):
                     cells[c] = ""
                 last[c] = cells[c]
             serial = cells[spec.key].strip().rstrip(".") if spec.key is not None else ""
-            period = " ".join(cells[spec.period_col].split()) if spec.period_col is not None else ""
+            period = (
+                " ".join(cells[spec.period_col].split())
+                if spec.period_col is not None
+                else ""
+            )
             block = cells[spec.block].strip() if spec.block is not None else ""
             if spec.wide:
                 width = max(spec.cols) - spec.wide_fixed + 1
-                entities = [(n, d, cells[:spec.wide_fixed] + cells[c:c + width]) for n, d, c in spec.wide]
+                entities = [
+                    (n, d, cells[: spec.wide_fixed] + cells[c : c + width])
+                    for n, d, c in spec.wide
+                ]
             else:
-                name = " ".join(cells[spec.name].split()) if spec.name is not None else section
-                district = (" ".join(cells[spec.district].split()) if spec.district is not None
-                            else spec.district_of.get(name, spec.district_const))
+                name = (
+                    " ".join(cells[spec.name].split())
+                    if spec.name is not None
+                    else section
+                )
+                district = (
+                    " ".join(cells[spec.district].split())
+                    if spec.district is not None
+                    else spec.district_of.get(name, spec.district_const)
+                )
                 entities = [(name, district, cells)]
             for name, district, ecells in entities:
                 if any(re.search(p, name, re.I) for p in spec.skip):
                     continue
                 for i, ind in spec.cols.items():
                     if not all(ok for _, _, ok in cell_values(ecells[i], ind)):
-                        problems.append((spec.id, page, serial or period or name, code_of(ind), ecells[i]))
-                records.append(Record(page, serial, district, block, name, ecells, period))
+                        problems.append(
+                            (
+                                spec.id,
+                                page,
+                                serial or period or name,
+                                code_of(ind),
+                                ecells[i],
+                            )
+                        )
+                records.append(
+                    Record(page, serial, district, block, name, ecells, period)
+                )
     return records, totals, problems
 
 
 # ------------------------------------------------------------------- long
 
+
 def to_long(spec, records):
     out = []
     for r in records:
-        stack = () if spec.stack is None else (spec.stack if isinstance(spec.stack, tuple) else (spec.stack,))
+        stack = (
+            ()
+            if spec.stack is None
+            else (spec.stack if isinstance(spec.stack, tuple) else (spec.stack,))
+        )
         labels = [spec.stack_map.get(slug(r.cells[c]), slug(r.cells[c])) for c in stack]
         for i, ind in spec.cols.items():
             for code, value, _ in cell_values(r.cells[i], ind):
-                out.append({"table_id": spec.id, "pdf_page": r.page, "serial": r.serial,
-                            "district_printed": r.district, "block_printed": r.block,
-                            "name_printed": r.name, "period": period_of(ind) or r.period or spec.as_of,
-                            "indicator": spec.prefix + ".".join(labels + ([code] if code else [])),
-                            "value": value, "value_text": " ".join(r.cells[i].split())})
+                out.append(
+                    {
+                        "table_id": spec.id,
+                        "pdf_page": r.page,
+                        "serial": r.serial,
+                        "district_printed": r.district,
+                        "block_printed": r.block,
+                        "name_printed": r.name,
+                        "period": period_of(ind) or r.period or spec.as_of,
+                        "indicator": spec.prefix
+                        + ".".join(labels + ([code] if code else [])),
+                        "value": value,
+                        "value_text": " ".join(r.cells[i].split()),
+                    }
+                )
     return out
 
 
 # ----------------------------------------------------------------- totals
+
 
 def check_totals(spec, records, totals):
     """Sum of the rows against the printed total, for every count column. A
@@ -281,7 +381,18 @@ def check_totals(spec, records, totals):
         printed, ok = parse_value(cells[i - shift], "int")
         if not ok or printed is None:
             continue
-        s = sum(v for v in (parse_value(r.cells[i], "int")[0] for r in records) if v is not None)
-        out.append({"table_id": spec.id, "indicator": code_of(ind), "sum_of_rows": s,
-                    "printed_total": printed, "agrees": s == printed})
+        s = sum(
+            v
+            for v in (parse_value(r.cells[i], "int")[0] for r in records)
+            if v is not None
+        )
+        out.append(
+            {
+                "table_id": spec.id,
+                "indicator": code_of(ind),
+                "sum_of_rows": s,
+                "printed_total": printed,
+                "agrees": s == printed,
+            }
+        )
     return out

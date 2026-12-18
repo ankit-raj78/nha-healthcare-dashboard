@@ -1,8 +1,11 @@
 """NHP EDA step 1: establish true shape, line counts, BOM, embedded newlines."""
+
 import csv, io, json, os, sys
 import pandas as pd
 
-SRC = "/Users/ankitraj2/asar master data/8_JULY_23_SRK_NHP_validated_and_standardized.csv"
+SRC = (
+    "/Users/ankitraj2/asar master data/8_JULY_23_SRK_NHP_validated_and_standardized.csv"
+)
 
 raw = open(SRC, "rb").read()
 print("bytes:", len(raw))
@@ -39,7 +42,9 @@ for i, r in enumerate(rows[1:]):
     for j, v in enumerate(r):
         if "\n" in v or "\r" in v:
             hit = True
-            field_nl[rows[0][j] if j < len(rows[0]) else f"col{j}"] = field_nl.get(rows[0][j] if j < len(rows[0]) else f"col{j}", 0) + 1
+            field_nl[rows[0][j] if j < len(rows[0]) else f"col{j}"] = (
+                field_nl.get(rows[0][j] if j < len(rows[0]) else f"col{j}", 0) + 1
+            )
     if hit:
         n_multiline += 1
 print("logical data rows containing an embedded newline:", n_multiline)
@@ -53,5 +58,7 @@ for r in rows[1:]:
 hdr_extra = sum(v.count("\n") for v in rows[0])
 print("extra physical lines from embedded \\n in DATA:", extra)
 print("extra physical lines from embedded \\n in HEADER:", hdr_extra)
-print("check: 1 header logical + %d data logical + %d embedded = %d" % (
-    len(rows) - 1, extra + hdr_extra, 1 + (len(rows) - 1) + extra + hdr_extra))
+print(
+    "check: 1 header logical + %d data logical + %d embedded = %d"
+    % (len(rows) - 1, extra + hdr_extra, 1 + (len(rows) - 1) + extra + hdr_extra)
+)

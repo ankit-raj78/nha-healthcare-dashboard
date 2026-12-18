@@ -1,4 +1,5 @@
 """CGHS EDA - step 1: establish the true shape / correct read."""
+
 import pandas as pd, csv, io, sys
 
 SRC = "/Users/ankitraj2/asar master data/18_SEPTEMBER_23_SRK_CGHS_Correct_Data.csv"
@@ -14,7 +15,9 @@ print("\nNAIVE pd.read_csv ->", naive.shape)
 print("naive columns:", list(naive.columns)[:3])
 
 # BOM-aware read
-df = pd.read_csv(SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""])
+df = pd.read_csv(
+    SRC, encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""]
+)
 print("\nutf-8-sig dtype=str ->", df.shape)
 print("columns:", list(df.columns))
 

@@ -1,10 +1,13 @@
 """NHP EDA step 2: per-column profile."""
+
 import json, re, sys
 import pandas as pd
 import numpy as np
 
 pd.set_option("display.width", 200)
-SRC = "/Users/ankitraj2/asar master data/8_JULY_23_SRK_NHP_validated_and_standardized.csv"
+SRC = (
+    "/Users/ankitraj2/asar master data/8_JULY_23_SRK_NHP_validated_and_standardized.csv"
+)
 READ_KW = dict(encoding="utf-8-sig", dtype=str, keep_default_na=False, na_values=[""])
 df = pd.read_csv(SRC, **READ_KW)
 print("shape:", df.shape)

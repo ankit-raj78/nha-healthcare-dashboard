@@ -21,18 +21,22 @@ every row it spans.
 Only `page_rows` touches pdfplumber; everything else takes plain dicts and is
 tested without a PDF.
 """
+
 from collections import namedtuple
 
-Seg = namedtuple("Seg", "pos lo hi")        # h: pos=y, lo..hi = x extent; v: pos=x, lo..hi = y extent
+Seg = namedtuple(
+    "Seg", "pos lo hi"
+)  # h: pos=y, lo..hi = x extent; v: pos=x, lo..hi = y extent
 Row = namedtuple("Row", "top bottom cells boxes")
 
-THIN = 1.5        # a rectangle this thin is a border, not a shaded cell
-MIN_LEN = 3.0     # shorter than this is a corner dot
-POS_TOL = 1.5     # pieces within this of each other lie on one line
-GAP_TOL = 2.5     # pieces of one line this close are joined
+THIN = 1.5  # a rectangle this thin is a border, not a shaded cell
+MIN_LEN = 3.0  # shorter than this is a corner dot
+POS_TOL = 1.5  # pieces within this of each other lie on one line
+GAP_TOL = 2.5  # pieces of one line this close are joined
 
 
 # ---------------------------------------------------------------- borders
+
 
 def border_segments(rects, lines):
     """(horizontal, vertical) border pieces from a page's rectangles and lines."""
@@ -45,20 +49,35 @@ def border_segments(rects, lines):
             v.append(Seg((r["x0"] + r["x1"]) / 2, r["top"], r["bottom"]))
         elif r.get("stroke") and w > MIN_LEN and ht > MIN_LEN:
             h += [Seg(r["top"], r["x0"], r["x1"]), Seg(r["bottom"], r["x0"], r["x1"])]
-            v += [Seg(r["x0"], r["top"], r["bottom"]), Seg(r["x1"], r["top"], r["bottom"])]
+            v += [
+                Seg(r["x0"], r["top"], r["bottom"]),
+                Seg(r["x1"], r["top"], r["bottom"]),
+            ]
     for ln in lines:
         w, ht = abs(ln["x1"] - ln["x0"]), abs(ln["bottom"] - ln["top"])
         if ht <= THIN and w > MIN_LEN:
-            h.append(Seg((ln["top"] + ln["bottom"]) / 2, min(ln["x0"], ln["x1"]), max(ln["x0"], ln["x1"])))
+            h.append(
+                Seg(
+                    (ln["top"] + ln["bottom"]) / 2,
+                    min(ln["x0"], ln["x1"]),
+                    max(ln["x0"], ln["x1"]),
+                )
+            )
         elif w <= THIN and ht > MIN_LEN:
-            v.append(Seg((ln["x0"] + ln["x1"]) / 2, min(ln["top"], ln["bottom"]), max(ln["top"], ln["bottom"])))
+            v.append(
+                Seg(
+                    (ln["x0"] + ln["x1"]) / 2,
+                    min(ln["top"], ln["bottom"]),
+                    max(ln["top"], ln["bottom"]),
+                )
+            )
     return h, v
 
 
 def merge_segments(segs, pos_tol=POS_TOL, gap_tol=GAP_TOL):
     """Join pieces that lie on one line and touch, so a border drawn cell by
     cell becomes one segment. Pieces on one line with a real gap stay apart."""
-    lines = []                                   # [[pos_sum, n, [(lo, hi), ...]]]
+    lines = []  # [[pos_sum, n, [(lo, hi), ...]]]
     for s in sorted(segs, key=lambda s: s.pos):
         if lines and abs(s.pos - lines[-1][0] / lines[-1][1]) <= pos_tol:
             lines[-1][0] += s.pos
@@ -82,6 +101,7 @@ def merge_segments(segs, pos_tol=POS_TOL, gap_tol=GAP_TOL):
 
 
 # ------------------------------------------------------------------- grid
+
 
 class Grid:
     """Merged border lines, queried by point."""
@@ -144,11 +164,14 @@ def grid_rows(grid, chars):
     for top, bottom in grid.bands():
         boxes = grid.row_boxes(top, bottom)
         if boxes:
-            rows.append(Row(_r(top), _r(bottom), [cell_text(chars, b) for b in boxes], boxes))
+            rows.append(
+                Row(_r(top), _r(bottom), [cell_text(chars, b) for b in boxes], boxes)
+            )
     return rows
 
 
 # ------------------------------------------------------------------- text
+
 
 def _rotation(c):
     """0 upright, +1 reads up the page, -1 reads down it."""
@@ -163,8 +186,12 @@ def _join(chars, start, end, gap):
     page leaves a gap that no space character fills."""
     out, prev = [], None
     for c in chars:
-        if prev is not None and start(c) - end(prev) > gap(c) \
-                and not prev["text"].isspace() and not c["text"].isspace():
+        if (
+            prev is not None
+            and start(c) - end(prev) > gap(c)
+            and not prev["text"].isspace()
+            and not c["text"].isspace()
+        ):
             out.append(" ")
         out.append(c["text"])
         prev = c
@@ -185,36 +212,66 @@ def _lines(chars, key, tol):
 def cell_text(chars, box):
     """The text inside a cell box, in reading order, as one line."""
     x0, top, x1, bottom = box
-    inside = [c for c in chars
-              if x0 <= (c["x0"] + c["x1"]) / 2 <= x1 and top <= (c["top"] + c["bottom"]) / 2 <= bottom]
+    inside = [
+        c
+        for c in chars
+        if x0 <= (c["x0"] + c["x1"]) / 2 <= x1
+        and top <= (c["top"] + c["bottom"]) / 2 <= bottom
+    ]
     parts = []
 
     upright = [c for c in inside if _rotation(c) == 0]
-    for line in _lines(upright, lambda c: (c["top"] + c["bottom"]) / 2,
-                       lambda c: 0.5 * (c["bottom"] - c["top"])):
+    for line in _lines(
+        upright,
+        lambda c: (c["top"] + c["bottom"]) / 2,
+        lambda c: 0.5 * (c["bottom"] - c["top"]),
+    ):
         line.sort(key=lambda c: c["x0"])
-        parts.append(_join(line, lambda c: c["x0"], lambda c: c["x1"],
-                           lambda c: 0.3 * (c["bottom"] - c["top"])))
+        parts.append(
+            _join(
+                line,
+                lambda c: c["x0"],
+                lambda c: c["x1"],
+                lambda c: 0.3 * (c["bottom"] - c["top"]),
+            )
+        )
 
     for sign in (1, -1):
         turned = [c for c in inside if _rotation(c) == sign]
         # a rotated line is a column of characters; successive lines run left to
         # right for text that reads upwards, right to left for text that reads down
-        cols = _lines(turned, lambda c: (c["x0"] + c["x1"]) / 2, lambda c: 0.5 * (c["x1"] - c["x0"]))
+        cols = _lines(
+            turned,
+            lambda c: (c["x0"] + c["x1"]) / 2,
+            lambda c: 0.5 * (c["x1"] - c["x0"]),
+        )
         for col in (cols if sign == 1 else cols[::-1]):
             if sign == 1:
                 col.sort(key=lambda c: -c["bottom"])
-                parts.append(_join(col, lambda c: -c["bottom"], lambda c: -c["top"],
-                                   lambda c: 0.3 * (c["x1"] - c["x0"])))
+                parts.append(
+                    _join(
+                        col,
+                        lambda c: -c["bottom"],
+                        lambda c: -c["top"],
+                        lambda c: 0.3 * (c["x1"] - c["x0"]),
+                    )
+                )
             else:
                 col.sort(key=lambda c: c["top"])
-                parts.append(_join(col, lambda c: c["top"], lambda c: c["bottom"],
-                                   lambda c: 0.3 * (c["x1"] - c["x0"])))
+                parts.append(
+                    _join(
+                        col,
+                        lambda c: c["top"],
+                        lambda c: c["bottom"],
+                        lambda c: 0.3 * (c["x1"] - c["x0"]),
+                    )
+                )
 
     return " ".join(" ".join(p.split()) for p in parts if p.strip())
 
 
 # -------------------------------------------------------------------- pdf
+
 
 def page_rows(page):
     """Rows of every ruled table on a pdfplumber page."""
