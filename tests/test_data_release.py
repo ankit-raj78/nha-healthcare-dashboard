@@ -142,3 +142,10 @@ def test_a_build_the_release_does_not_have_says_so(tmp_path):
     manifest = {"repo": "o/r", "tag": "t", "builds": {}}
     with pytest.raises(ValueError, match="not in release t"):
         D.ensure(["v3"], manifest, db_dir=str(tmp_path))
+
+
+def test_a_downloaded_build_is_readable_like_any_other_file(tmp_path, published):
+    # A temporary file is created owner-only; a downloaded database must not be.
+    _, manifest, url = published
+    path = D.fetch("v2", manifest, db_dir=str(tmp_path / "clone"), base_url=url)
+    assert os.stat(path).st_mode & 0o044 == 0o044

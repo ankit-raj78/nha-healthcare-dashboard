@@ -99,6 +99,7 @@ def fetch(name, manifest, db_dir=DB_DIR, base_url=None):
                 f"{name}: the download does not match the manifest's checksum. "
                 "The release and db/MANIFEST.json are out of step; nothing was kept."
             )
+        os.chmod(part, 0o644)  # mkstemp makes it owner-only
         os.replace(part, target)
     finally:
         if os.path.exists(part):
