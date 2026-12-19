@@ -16,6 +16,11 @@ re-export.
 
 Run:  .venv/bin/python eda/export.py        v2 -> exports/
       .venv/bin/python eda/export.py v1     v1 -> exports/v1/
+      .venv/bin/python eda/export.py v3     v3 -> exports/v3/
+
+Only the current build writes into exports/ itself. v3 is built beside v2 and
+goes to exports/v3/, with uid_crosswalk_v2_to_v3.csv mapping each v2 id that
+merged into another; changing CURRENT below is what would switch the map to it.
 
 exports/facilities_merged.csv is the facility list IndoHealMap is built from. It
 has been the v2 build since 2026-12-16. The v1 list it replaced is kept in
@@ -32,8 +37,9 @@ import duckdb
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CURRENT = "v2"  # the build the map and the agent read
 VERSION = sys.argv[1] if len(sys.argv) > 1 else CURRENT
-if VERSION not in ("v1", "v2"):
-    sys.exit(f"unknown version {VERSION!r}: use v1 or v2")
+PREVIOUS = {"v2": "v1", "v3": "v2"}  # the build each one inherits its ids from
+if VERSION not in ("v1", *PREVIOUS):
+    sys.exit(f"unknown version {VERSION!r}: use v1, v2 or v3")
 DB = os.path.join(ROOT, "db", f"facilities_{VERSION}.duckdb")
 OUT = (
     os.path.join(ROOT, "exports")
@@ -82,10 +88,10 @@ dump(
     """SELECT * FROM match_pair ORDER BY match_rule, facility_uid""",
     "match_pairs_audit",
 )
-if VERSION == "v2":
+if VERSION in PREVIOUS:
     dump(
         "SELECT * FROM uid_crosswalk ORDER BY prev_facility_uid, n_records DESC",
-        "uid_crosswalk_v1_to_v2",
+        f"uid_crosswalk_{PREVIOUS[VERSION]}_to_{VERSION}",
     )
     dump("SELECT * FROM facility_specialty ORDER BY facility_uid", "facility_specialty")
     dump("SELECT * FROM dim_specialty", "dim_specialty")

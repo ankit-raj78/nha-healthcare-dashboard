@@ -2,7 +2,8 @@
 """
 Load the extracted CAG tables into the facility database and tie them to it.
 
-    .venv/bin/python eda/cag/load.py
+    .venv/bin/python eda/cag/load.py          the current build, v2
+    .venv/bin/python eda/cag/load.py v3       another build -> exports/v3/cag/
 
 Reads eda/reference/cag/*.csv (written by extract.py) and db/facilities_v2.duckdb.
 Run it after every build_v2.py: the links are to facility rows, and a rebuild
@@ -424,4 +425,11 @@ def main():
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] != "v2":
+        # A build beside the current one gets its own tables and its own export
+        # folder; exports/cag/ stays keyed to the build the map reads.
+        DB = os.path.join(ROOT, "db", f"facilities_{sys.argv[1]}.duckdb")
+        OUT = os.path.join(ROOT, "exports", sys.argv[1], "cag")
+        if not os.path.exists(DB):
+            sys.exit(f"no database at {DB}")
     main()
