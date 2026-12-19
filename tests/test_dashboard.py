@@ -92,12 +92,12 @@ def test_filtered_counts_agree_with_the_database():
     try:
         got = con.execute(
             f"SELECT count(*) FROM v_facility WHERE {where}", params
-        ).fetchone()[0]
+        ).fetchall()[0][0]
         want = con.execute(
             "SELECT count(*) FROM v_facility WHERE state = 'CHHATTISGARH' "
             "AND facility_type = 'PHC' AND sources LIKE '%PHC%' "
             "AND regexp_matches(sources, '(^|,)PHC(,|$)')"
-        ).fetchone()[0]
+        ).fetchall()[0][0]
     finally:
         con.close()
     assert got == want > 0
@@ -125,7 +125,7 @@ def test_the_overview_opens_and_states_the_facility_count():
     at = _open(None)
     con = agent.connect()
     try:
-        n = con.execute("SELECT count(*) FROM v_facility").fetchone()[0]
+        n = con.execute("SELECT count(*) FROM v_facility").fetchall()[0][0]
     finally:
         con.close()
     assert any(m.value == f"{n:,}" for m in at.metric)

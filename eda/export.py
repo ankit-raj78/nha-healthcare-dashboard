@@ -59,7 +59,7 @@ def dump(query, name, fmt="csv"):
         else "(FORMAT parquet, COMPRESSION zstd)"
     )
     con.execute(f"COPY ({query}) TO '{path}' {opts}")
-    n = con.execute(f"SELECT count(*) FROM ({query})").fetchone()[0]
+    n = con.execute(f"SELECT count(*) FROM ({query})").fetchall()[0][0]
     print(f"  {n:>9,} rows  {os.path.getsize(path) / 1e6:>7.1f} MB  {path}")
 
 

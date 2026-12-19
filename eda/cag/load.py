@@ -355,7 +355,7 @@ def main():
     def dump(query, name):
         path = os.path.join(OUT, name)
         con.execute(f"COPY ({query}) TO '{path}' (HEADER, DELIMITER ',')")
-        n = con.execute(f"SELECT count(*) FROM ({query})").fetchone()[0]
+        n = con.execute(f"SELECT count(*) FROM ({query})").fetchall()[0][0]
         print(f"  {n:>7,} rows  {path}")
 
     print(f"loaded into {DB}")

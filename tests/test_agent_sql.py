@@ -138,7 +138,7 @@ def test_a_page_and_a_query_can_have_the_database_open_at_once():
     try:
         df, err = agent.execute_sql("SELECT 1 AS one")
         assert err is None
-        assert con.execute("SELECT count(*) FROM v_facility").fetchone()[0] > 0
+        assert con.execute("SELECT count(*) FROM v_facility").fetchall()[0][0] > 0
     finally:
         con.close()
 

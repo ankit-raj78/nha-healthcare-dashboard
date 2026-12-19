@@ -21,7 +21,7 @@ def con():
 
 
 def one(con, sql):
-    return con.execute(sql).fetchone()[0]
+    return con.execute(sql).fetchall()[0][0]
 
 
 def test_every_link_points_at_a_facility_on_the_map(con):
@@ -151,7 +151,7 @@ def test_card_states_how_many_audit_facilities_are_linked(con):
     linked, total = con.execute(
         """SELECT count(*) FILTER (n_facility_rows > 0), count(*)
                                FROM v_cag_entity WHERE level = 'FACILITY'"""
-    ).fetchone()
+    ).fetchall()[0]
     assert f"{linked:,} of {total:,}" in agent.SCHEMA_CARD
     tables = one(con, "SELECT count(*) FROM cag_table")
     assert f"{tables} tables" in agent.SCHEMA_CARD

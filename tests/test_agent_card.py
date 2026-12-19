@@ -41,8 +41,8 @@ def test_agent_binds_to_the_facility_views():
 
 @needs_db
 def test_card_states_the_true_row_counts(con):
-    facilities = con.execute("SELECT count(*) FROM v_facility").fetchone()[0]
-    records = con.execute("SELECT count(*) FROM v_source_record").fetchone()[0]
+    facilities = con.execute("SELECT count(*) FROM v_facility").fetchall()[0][0]
+    records = con.execute("SELECT count(*) FROM v_source_record").fetchall()[0][0]
     assert f"{facilities:,} rows" in agent.SCHEMA_CARD
     assert f"{records:,} rows" in agent.SCHEMA_CARD
 
