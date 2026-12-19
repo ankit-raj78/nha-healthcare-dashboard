@@ -50,6 +50,26 @@ Every number below came from querying that database.
 >   sanctioned and functional beds for every district hospital of Chhattisgarh,
 >   Odisha and Tamil Nadu and 25 of Assam, as audited, not as a live register.
 >
+> **Status update — 2026-12-17, v3** (`eda/build_v3.py`, `db/facilities_v3.duckdb`,
+> beside v2; nothing reads it yet). See [05_V3_CHECKLIST.md](05_V3_CHECKLIST.md).
+>
+> - **Gap 4 — missed merges measured for the first time, and about half closed
+>   on the public tiers.** Against the CAG counts v2 lists PHCs and CHCs two to
+>   three times where several sources cover them (Chhattisgarh: 776 PHCs
+>   audited, 1,997 in v2, 1,488 in v3). Item #8, human labels, still stands, and
+>   is now known to be only half of what is needed: labels measure the merges
+>   that were made, and `eda/benchmark.py` measures the ones that were not.
+> - **New gap — coverage by tier and sector.** Sub-centres come only from NHA.
+>   Odisha has 4 against 6,688 audited, Tamil Nadu 4, West Bengal 1. NHA has no
+>   rows for West Bengal and nine for Odisha, so their private sector is absent
+>   too. This needs sources, not matching: state sub-centre lists and a
+>   private-facility register for the states NHA does not cover.
+> - **New gap — rows with no place name.** 61% of the PHC file is named only
+>   "primary health center", with no village or address. About 15,400 such PHC
+>   and CHC rows cannot be tied to a named facility by location. The PHC file
+>   does carry a `HAB_ID` and a `BLOCK_ID` on every row, so the lookup for those
+>   codes (shopping-list item #5) would name them.
+>
 > The 8,408 figure below is superseded: it counted exact `name + district` collisions,
 > and most are false. 93 distinct facilities in Nanded share the name
 > "PRIMARY HEALTH CENTER". Geo, not name, is what actually resolves these.

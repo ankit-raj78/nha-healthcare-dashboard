@@ -12,10 +12,15 @@ human column is filled in, the percentages below are agreement between two
 automated judges. They show where the rules are weak; they are not a measured
 precision, and the 25 pairs per rule put roughly +/-20 points on each figure.
 
-Run:  .venv/bin/python eda/review_stats.py
+Run:  .venv/bin/python eda/review_stats.py         v2
+      .venv/bin/python eda/review_stats.py v3      eda/er_review_sample_v3.csv
+
+The labels are keyed by the pair of records, not by the build, so the one labels
+file serves every build. A pair from a rule that is new in v3 has no label yet.
 """
 
 import os
+import sys
 
 import pandas as pd
 
@@ -78,7 +83,12 @@ def against_build(labels, facility_of):
 
 
 if __name__ == "__main__":
-    review = pd.read_csv(REVIEW_CSV, dtype=str, keep_default_na=False)
+    version = sys.argv[1] if len(sys.argv) > 1 else "v2"
+    review = pd.read_csv(
+        os.path.join(EDA, f"er_review_sample_{version}.csv"),
+        dtype=str,
+        keep_default_na=False,
+    )
     labels = (
         pd.read_csv(LABELS_CSV, dtype=str, keep_default_na=False)
         if os.path.exists(LABELS_CSV)
@@ -91,7 +101,7 @@ if __name__ == "__main__":
         f"\naccepted pairs judged a match: {acc['match'].sum()} of {acc['match'].sum() + acc['no'].sum()} decided "
         f"({acc['human_labelled'].sum()} of {acc['n'].sum()} labelled by a human)"
     )
-    db = os.path.join(os.path.dirname(EDA), "db", "facilities_v2.duckdb")
+    db = os.path.join(os.path.dirname(EDA), "db", f"facilities_{version}.duckdb")
     if os.path.exists(db) and len(labels):
         import duckdb
 
@@ -102,5 +112,5 @@ if __name__ == "__main__":
             ).fetchall()
         )
         con.close()
-        print("\nevery labelled pair against the current v2 build:")
+        print(f"\nevery labelled pair against the {version} build:")
         print(against_build(labels, fac).to_string(index=False))

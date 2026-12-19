@@ -1,0 +1,10 @@
+# Shared by everyone who runs the dashboard, locally or hosted. Secrets go in
+# .streamlit/secrets.toml, which git ignores.
+
+[theme]
+# The chart blue, so buttons, tabs and progress bars match the charts instead
+# of Streamlit's default red, which reads as an error.
+primaryColor = "#257de0"
+
+[browser]
+gatherUsageStats = false

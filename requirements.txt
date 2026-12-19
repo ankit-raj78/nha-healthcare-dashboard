@@ -1,7 +1,10 @@
 # Below 3: eda/resolve.py passes pandas string columns to numpy string
 # functions, which fails on pandas 3. The builds are verified on pandas 2.x only.
 pandas>=2.0.0,<3
-duckdb>=1.0.0
+# 1.5 or later: the published databases are written by DuckDB 1.5, and an older
+# DuckDB cannot open them.
+duckdb>=1.5.0
 anthropic>=0.70.0
 streamlit>=1.49.0
+altair>=5.0.0
 rapidfuzz>=3.0.0

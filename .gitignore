@@ -16,6 +16,12 @@ archive/
 # the Phase 1 deliverable. Exclude only bulky per-dataset samples.
 eda/**/sample_*.csv
 
+# Streamlit secrets: the Anthropic API key, locally or as pasted into the host.
+.streamlit/secrets.toml
+
+# Release archives made by `python data_release.py --package`
+dist/
+
 # ---------------------------------------------------------------------- Python
 __pycache__/
 *.py[cod]

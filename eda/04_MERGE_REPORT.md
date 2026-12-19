@@ -375,3 +375,111 @@ before and 2 are now. Of the 280 judged `match`, 253 were merged before and 245 
 - **A hospital's ownership is no longer inherited from its blood bank.** Where
   the registry was the only source that stated it, the hospital row is now
   `UNKNOWN` (Christian Hospital, Bissamcuttack is one).
+
+---
+
+# v3 — the public tiers, matched across sources
+
+`db/facilities_v3.duckdb`, built by `eda/build_v3.py`: the v2 pipeline above,
+unchanged, plus one pass (`eda/public_tier.py`) that runs after v2's own
+matching. v2 is untouched and is still the build everything reads.
+[05_V3_CHECKLIST.md](05_V3_CHECKLIST.md) lists each problem v3 addresses.
+
+**341,720 source records → 308,852 facilities.** 8,773 v2 facilities merged into
+another; none was split, and every v3 id is a v2 id. 17,852 facilities are
+confirmed by more than one source (v2: 12,727).
+
+## What the v2 review could not see
+
+The review sample is drawn from pairs the matcher scored. Its reject strata are
+near-misses within 500 m with name similarity 70 to 85, pairs a type veto
+killed, and close same-source pairs. A pair with an identical one-word name
+600 m apart is in none of them, and a pair more than about 1.1 km apart is
+usually never scored at all. So the review, labelled or not, measures the merges
+that were made and says nothing of the ones that were never considered.
+
+Two measures from outside the matcher show them (`eda/benchmark.py`):
+
+- **Audited counts.** The CAG audit lists 776 PHCs and 172 CHCs in Chhattisgarh.
+  v2 has 1,997 and 455. Dhamtari district: 24 PHCs audited, 76 in v2.
+- **Name-identified pairs.** Two records from different sources, in one district
+  and tier, sharing a name each source uses once there. v2 merged 40% of 11,303:
+  99% of those within 150 m, 33% between 150 m and 1.5 km, 3% beyond.
+
+The cause is the distance budget. Sources place the same public facility
+hundreds of metres to kilometres apart, a PHC's name is one village word, and
+v2 lets a one-word name merge only within 150 m. 61% of the PHC file has no
+place name at all.
+
+## The pass
+
+It works on the facilities v2 has built, inside one district and one tier, and
+pairs them one-to-one: a facility never takes a second partner from a source it
+already holds a record of. That is what lets it reach across kilometres without
+chaining, which pairwise rules cannot do.
+
+| rule | n | condition |
+|---|---:|---|
+| R11_PUBLIC_NAME | 4,657 | the same place name, once per source; ≤20 km, or any distance when a point is unusable |
+| R13_PUBLIC_NEAREST | 2,744 | a row with no place name and the facility nearest it: mutual, ≤2.5 km, runner-up at least twice as far |
+| R14_PUBLIC_SAME_SOURCE | 799 | one source, the same name in full, used exactly twice in the district, two good points ≤3 km |
+| R12_PUBLIC_SPELLING | 573 | names alike word by word: ≥85 within 3 km, or ≥90 for names of nine letters or more |
+
+R13's limits were set on the data. Among 1,592 PHC-file and CHC-file rows whose
+partner in NHA or NIN is known from a unique shared name, the nearest same-tier
+facility was that partner 98% of the time under the three conditions. Without
+the mutual and runner-up conditions it was 85% at 1.5 to 2.5 km and 59% at 2.5
+to 4 km.
+
+Guards, each with a test named for the case in `tests/test_public_tier.py`:
+
+- **Labels are not places.** PRIMERY, COMUNITY, "sub swasth centre".
+- **Another kind of unit.** A row named as a sub-centre or an AYUSH centre never
+  joins a PHC, and is typed by its own name (1,861 rows).
+- **Words `name_core` drops.** One- and two-letter words, NEW and OLD, and
+  corpus-common words such as RAILWAY. "I.D.H, Puri" and the district hospital
+  both clean to PURI; the first build merged them and the CAG link check caught
+  it. The full name is read again for these.
+- **A name a source repeats.** One that a source gives to three or more
+  facilities of a district is a label ("Surat Municipal Commission", 39 urban
+  PHCs), not a duplicate.
+- **A name a source lists twice** goes to the nearer of the two only when
+  location can choose.
+
+## What else changed
+
+- **Position.** Where a facility's points are more than 1.5 km apart it takes
+  one reported point instead of their median: 719 facilities.
+- **Type.** A CHC that one record calls "Govt Community Hospital" is a CHC, not a
+  hospital: 225 v2 facilities.
+- **Name.** A facility takes the place name most of its records use, not the
+  longest.
+
+## Measured
+
+| | v2 | v3 |
+|---|---:|---:|
+| Chhattisgarh PHCs (audited 776) | 1,997 | 1,488 |
+| Chhattisgarh CHCs (audited 172) | 455 | 310 |
+| Odisha CHCs (audited 382) | 673 | 472 |
+| Dhamtari PHCs (audited 24) | 76 | 54 |
+| name-identified pairs merged | 40% | 82% |
+| …between 150 m and 1.5 km | 33% | 85% |
+| …between 1.5 and 20 km | 3% | 68% |
+| CAG-named facilities matching exactly one row, of 1,172 | 576 | 828 |
+
+The name-identified pairs cover every type, and v3 touches only the public
+tiers, so hospitals hold that figure below what the tiers alone would show.
+
+## What is still NOT established
+
+- **No human has labelled a pair.** A model read 25 sampled pairs per new rule,
+  knowing the rule. Pincode, which no v3 rule uses, agrees on 63 to 77% of the
+  new pairs where both records have one, against 59 to 71% for v2's cross-source
+  rules. Neither is a precision figure.
+- **The audited counts measure missed merges only.** A list can match a count
+  and still have joined the wrong two rows.
+- **About half the measured over-count remains.** Chhattisgarh lists 1,488 PHCs
+  against 776. 403 are one source's row with no place name; for most, the
+  nearest named PHC is more than 2.5 km away. 564 are one source's named row.
+- **Coverage is untouched.** Odisha has 4 sub-centres against 6,688 audited.
