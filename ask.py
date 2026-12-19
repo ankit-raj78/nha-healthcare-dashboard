@@ -22,8 +22,8 @@ def main() -> None:
     if not os.path.exists(agent.DB):
         sys.exit(
             f"Database not found at {agent.DB}\n"
-            "Build it first:  .venv/bin/python eda/build_v0.py "
-            "&& .venv/bin/python eda/build_v1.py && .venv/bin/python eda/build_v2.py"
+            "Download it:  .venv/bin/python data_release.py\n"
+            "or build it from the source CSVs (see CONTRIBUTING.md)."
         )
     try:
         client = agent.build_client()

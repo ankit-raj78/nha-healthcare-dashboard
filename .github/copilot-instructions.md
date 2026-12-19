@@ -1,48 +1,18 @@
-# Copilot Instructions for NHA Healthcare Facilities Dashboard
+# Instructions for coding assistants
 
-<!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
+Read CONTRIBUTING.md before changing anything. In short:
 
-## Project Overview
-This is a Python Streamlit dashboard project for analyzing and visualizing NHA (National Health Authority) healthcare facilities data across India.
-
-## Key Technologies
-- **Streamlit**: Web dashboard framework
-- **Pandas**: Data manipulation and analysis
-- **Plotly**: Interactive visualizations
-- **Folium**: Interactive maps
-- **Sentence Transformers**: Natural language search capabilities
-- **FAISS**: Vector similarity search
-- **Python 3.9+**: Core programming language
-
-## Code Style Guidelines
-- Use Python PEP 8 style guidelines
-- Prefer type hints for function parameters and return values
-- Use descriptive variable and function names
-- Include docstrings for all functions and classes
-- Follow Streamlit best practices with caching decorators
-
-## Project Structure
-- `app/`: Main application code
-- `data/`: Dataset files and data processing utilities
-- `components/`: Reusable Streamlit components
-- `utils/`: Utility functions and helpers
-- `config/`: Configuration files
-- `tests/`: Unit tests
-
-## Domain-Specific Context
-- Healthcare facility types: Hospitals, PHCs, CHCs, Sub-centres, Clinics
-- Ownership types: Government, Private, PPP
-- Geographic scope: Pan-India healthcare infrastructure
-- Data sources: NHA Master dataset, PMJAY, CGHS, PMGSY, etc.
-
-## Performance Considerations
-- Use `@st.cache_data` for data loading functions
-- Implement pagination for large datasets
-- Use map sampling for performance with large coordinate datasets
-- Optimize search queries with proper indexing
-
-## Security Guidelines
-- Validate all user inputs
-- Sanitize search queries
-- Use environment variables for sensitive configuration
-- Implement proper error handling and logging
+- This repository builds one list of Indian health facilities from nine sources
+  and serves it as DuckDB databases (`db/facilities_v*.duckdb`), a researcher
+  dashboard (`dashboard.py`, pages in `ui/`), and a text-to-SQL agent
+  (`agent.py`). Get the databases with `python data_release.py`.
+- Every query reads the database through `agent.connect()`, a read-only
+  connection that cannot reach files or the environment. Do not open the
+  database any other way in the app.
+- Never change `facility_uid` values as a side effect: the map and the CAG links
+  key on them. A new build goes beside the current one.
+- Every matching rule or guard gets a test named for the real case it settles,
+  written first. Measure a matching change with `python eda/benchmark.py`
+  before and after.
+- Format with black 26.x. Run `python -m pytest` with the database present.
+- Databases and secrets never go in git.

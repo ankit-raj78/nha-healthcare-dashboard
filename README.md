@@ -1,21 +1,32 @@
-# Indian Health Facility Data — queryable in natural language
+# Indian Health Facility Data
 
-Ten government health-facility datasets, profiled, harmonized, and loaded into a
-DuckDB database you can query in plain English — with CAG audit findings for four
-states tied to the same facilities and districts.
+Nine government health-facility datasets, profiled, harmonized, and joined into
+one DuckDB database, with CAG audit findings for four states tied to the same
+facilities and districts. A dashboard lets researchers browse it, read what
+each column means, see how far to trust it, and query it in SQL or plain English.
 
 `exports/facilities_merged.csv` is the facility list behind ASAR's IndoHealMap.
 Since 2026-12-16 it is the **v2** build; the list it replaced is in `exports/v1/`.
+A **v3** build with the public tiers matched across sources sits beside it in
+`exports/v3/` and is not yet what anything reads; see [v3](#v3).
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...        # or: ant auth login
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python data_release.py            # download the database (about 40 MB)
+.venv/bin/streamlit run dashboard.py        # the dashboard
 
-./launch.sh                                 # web dashboard
-./ask.py "how many facilities are in Bihar?" # one-shot CLI
-./ask.py --sql                              # interactive, showing the SQL
+export ANTHROPIC_API_KEY=sk-ant-...         # only for asking in plain English
+.venv/bin/python ask.py --sql "how many facilities are in Bihar?"
 ```
 
-The model writes SQL; **DuckDB produces the numbers**. Aggregations are never
+To work on the project, start with **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+The dashboard's pages: *Overview* (sources, coverage, known limits), *Data
+dictionary*, *Data quality* (the list against the CAG audit counts), *Explore
+facilities* (filter, map, download, and every source's record of a facility),
+*SQL*, and *Ask in plain English*. Only *Ask* needs an API key.
+
+For *Ask*, the model writes SQL; **DuckDB produces the numbers**. Aggregations are never
 guessed by the LLM — that's why this is a hybrid text-to-SQL agent rather than a
 vector RAG over the rows. Every answer shows the SQL it ran, so you can check it.
 
@@ -25,38 +36,46 @@ Model: `claude-opus-5` with adaptive thinking ($5 / $25 per MTok).
 
 | Path | What |
 |---|---|
-| `agent.py` | Shared core — schema card, SQL guardrails, model config |
-| `dashboard.py` | Streamlit UI (chat, SQL audit trail, maps, CSV export) |
+| `agent.py` | Shared core — schema card, the read-only query path, model config |
+| `dashboard.py`, `ui/` | Streamlit dashboard; one file per page in `ui/` |
 | `ask.py` | CLI |
-| `launch.sh` | Builds the DB if missing, loads the CAG tables, then starts the dashboard |
+| `data_release.py` | Downloads the built databases from a GitHub release; `--package` makes one |
+| `launch.sh` | Builds the DB from `datasets/` or downloads it, then starts the dashboard |
 | `datasets/` | The 10 source CSVs — untracked, 124 MB |
 | `eda/` | Per-dataset profiles, the plan, and the gap register |
 | `eda/build_v0.py` | Ingests all 10 CSVs → `db/facilities_v0.duckdb` (one row per source record) |
 | `eda/build_v1.py` | Homogenizes vocabularies + resolves entities → `db/facilities_v1.duckdb` (one row per facility) |
 | `eda/build_v2.py` | LGD districts, same-source duplicates, pincodes, specialties, stable ids → `db/facilities_v2.duckdb` |
+| `eda/build_v3.py` | The v2 pipeline plus one-to-one matching on the public tiers → `db/facilities_v3.duckdb` |
 | `eda/homogenize.py` | Controlled enums for type/ownership, within-state district clustering |
 | `eda/resolve.py` | Geo-primary blocking, rule-based matching, transitive closure |
+| `eda/public_tier.py` | v3: PHCs, CHCs and public hospitals matched across sources inside a district and tier |
+| `eda/benchmark.py` | Any build against the CAG audit counts, the PHC file, and name-identified pairs |
 | `eda/lgd.py` | Resolves every record to an LGD district code |
 | `eda/enrich.py` | Pincode from address, specialty decoding, ownership and type refinements |
 | `eda/reference/` | LGD district list, reviewed district aliases, specialty codebook |
 | `eda/review_stats.py` | Agreement between the matcher and the review labels, per rule |
-| `eda/export.py` | Database → `exports/` (v2, what the map loads); `export.py v1` → `exports/v1/` |
+| `eda/export.py` | Database → `exports/` (v2, what the map loads); `export.py v1` → `exports/v1/`, `export.py v3` → `exports/v3/` |
 | `eda/cag/` | CAG audit tables: read them out of the PDFs, name their districts and facilities, link them to `facility_uid` |
 | `eda/reference/cag/` | The extracted CAG tables as CSV (the PDFs themselves are not in the repo) |
-| `tests/` | `pytest` — the v2 and CAG rules, each written against a failure seen in the data |
-| `db/` | Built database — untracked, regenerate with the scripts above |
+| `tests/` | `pytest` — the v2, v3 and CAG rules, each written against a failure seen in the data |
+| `db/` | Built databases — untracked; `db/MANIFEST.json` names the release to download them from |
 | `exports/` | Flat-file copies for the map — untracked, regenerate with `eda/export.py` and `eda/cag/load.py` |
 | `archive/` | Superseded prior work (see below) |
 
 `ask.py` and `dashboard.py` both import `agent.py`, so the schema card and
-guardrails cannot drift between the two interfaces.
+guardrails cannot drift between the two interfaces. Every query from either,
+typed or model-written, runs on a connection that is read-only, sees nothing but
+the database file, and is stopped after 30 seconds.
 
 Start with **[eda/00_PLAN.md](eda/00_PLAN.md)** for the architecture,
 **[eda/02_PHASE1_FINDINGS.md](eda/02_PHASE1_FINDINGS.md)** for what the data
 actually contains, and **[eda/03_GAP_REGISTER.md](eda/03_GAP_REGISTER.md)** for
-what's missing and what to go fetch, and
+what's missing and what to go fetch,
 **[eda/04_MERGE_REPORT.md](eda/04_MERGE_REPORT.md)** for how the merge works and
-what it does not prove.
+what it does not prove, and
+**[eda/05_V3_CHECKLIST.md](eda/05_V3_CHECKLIST.md)** for what v3 addresses and
+what it leaves.
 
 ## The data
 
@@ -140,6 +159,53 @@ is not a precision figure: see "Review" in
   coordinate with another row, and generic rows such as PMGSY's `bedded hospital`
   stay separate from the hospital they sit on.
 - Beds (0.1%) and block (7%) are as empty as before. No source here has them.
+- **The public tiers are over-counted two to three times** wherever more than
+  one source lists them: Chhattisgarh has 776 PHCs by the CAG audit and 1,997
+  here. v2 expects two sources to place one facility within about 150 m of each
+  other, and on these tiers they are hundreds of metres to kilometres apart.
+  This is what v3 is for.
+
+## v3
+
+`eda/build_v3.py` builds `db/facilities_v3.duckdb` beside v2, and
+`eda/export.py v3` writes `exports/v3/`. **Nothing reads v3 yet**: the map, the
+agent and the dashboard stay on v2 until someone switches them. Every v3 id is a
+v2 id, and `exports/v3/uid_crosswalk_v2_to_v3.csv` maps the 8,773 v2 ids that
+merged into another.
+
+v3 is the v2 pipeline with one more pass. Inside one district and one tier it
+pairs PHCs, CHCs, sub-district and district hospitals and medical colleges
+across sources one-to-one: on the same place name, on a spelling of it, or, for
+a row with no place name, on the two being each other's nearest.
+
+| | v2 | v3 |
+|---|---:|---:|
+| facilities | 317,625 | 308,852 |
+| Chhattisgarh PHCs (audited 776) | 1,997 | 1,488 |
+| Chhattisgarh CHCs (audited 172) | 455 | 310 |
+| Odisha CHCs (audited 382) | 673 | 472 |
+| PHCs nationally | 51,645 | 44,986 |
+| CHCs nationally | 13,556 | 10,567 |
+| same-named records of two sources that merged | 40% | 82% |
+| CAG-named facilities matching exactly one row, of 1,172 | 576 | 828 |
+
+```bash
+.venv/bin/python eda/build_v3.py          # needs db/facilities_v2.duckdb, for the ids
+.venv/bin/python eda/benchmark.py         # v2 and v3 against the audited counts
+.venv/bin/python eda/export.py v3         # -> exports/v3/
+.venv/bin/python eda/cag/load.py v3       # CAG tables into v3 -> exports/v3/cag/
+```
+
+**It removes about half of the measured over-count, not all of it.** Of the
+1,488 PHCs Chhattisgarh still lists, 403 are one source's row with no place
+name whose nearest counterpart is too far to identify, and 564 are one source's
+named row. **It does nothing for coverage**: Odisha still has 4 sub-centres
+against 6,688 audited, because no source here lists them.
+
+**No person has checked a v3 merge.** The evidence is a model's reading of 100
+sampled pairs, pincode agreement in line with v2's own rules, and the CAG names.
+[eda/05_V3_CHECKLIST.md](eda/05_V3_CHECKLIST.md) has each problem addressed, the
+evidence, and what is left.
 
 ## CAG audit data
 
@@ -155,7 +221,9 @@ hospitals only).
 
 `extract.py` needs the PDFs and `pdfplumber`; its output is committed, so
 `load.py` and everything after it do not. Rerun `load.py` after every
-`build_v2.py`, which rebuilds the database without the CAG tables.
+`build_v2.py`, which rebuilds the database without the CAG tables. `load.py v3`
+does the same for v3 and writes to `exports/v3/cag/`, leaving `exports/cag/` on
+v2's ids.
 
 **What is in it.** 49 tables, 26,504 values: staffing (sanctioned posts, in
 position, vacancy) for every district hospital, CHC and PHC of Chhattisgarh and
@@ -208,8 +276,9 @@ Doesn't work:
   packages for 6.5% of facilities. It is not a service census, and has no
   anaesthesia category.
 - **Bed counts** outside the CAG tables. 0.1% populated in the facility sources.
-- **Exact facility counts.** The matcher is conservative and unvalidated; public
-  tiers in particular still hold duplicates.
+- **Exact facility counts.** The matcher is conservative and unvalidated, and
+  in v2, which the agent reads, PHCs and CHCs are listed two to three times
+  where several sources cover them. v3 removes about half of that.
 - **Profit status of private facilities.** Most sources say only "Private".
 
 ## Privacy
