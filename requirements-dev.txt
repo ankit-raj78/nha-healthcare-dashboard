@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8
+# CI checks formatting with the 26.x series; the style changes between series.
+black>=26,<27
