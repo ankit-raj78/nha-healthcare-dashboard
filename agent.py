@@ -9,6 +9,9 @@ writes the SQL. See eda/00_PLAN.md for why this is not a vector RAG.
 """
 
 import os
+import re
+import textwrap
+import threading
 
 import anthropic
 import duckdb
@@ -31,13 +34,19 @@ VIEWS = (
     "v_cag_entity",
 )
 
-# Populated by run_sql during a turn so callers can show their work.
-# Each entry: {"sql": str, "df": DataFrame | None, "error": str | None}
-QUERY_LOG: list = []
-
-
-def reset_log() -> None:
-    QUERY_LOG.clear()
+# Limits on any one query. On a hosted copy anyone who can open the dashboard
+# can make the server run one, by typing SQL or by asking the model to write it.
+TIMEOUT_S = float(os.environ.get("FACILITY_SQL_TIMEOUT_S", "30"))
+MAX_ROWS = int(os.environ.get("FACILITY_SQL_MAX_ROWS", "100000"))
+_CONFIG = {
+    # No files, no network, no extensions, no environment: the database file
+    # the connection was opened on is all a query can read.
+    "enable_external_access": False,
+    # ...and no query can SET that back.
+    "lock_configuration": True,
+    "memory_limit": os.environ.get("FACILITY_DB_MEMORY", "1GB"),
+    "threads": int(os.environ.get("FACILITY_DB_THREADS", "2")),
+}
 
 
 SCHEMA_CARD = """
@@ -314,67 +323,122 @@ Rules:
 {SCHEMA_CARD}
 """
 
-_BANNED = (
-    "insert",
-    "update",
-    "delete",
-    "drop",
-    "create",
-    "attach",
-    "copy",
-    "install",
-    "pragma",
-)
+
+def worked_examples() -> list[tuple[str, str]]:
+    """The schema card's worked examples as (question, SQL), ready to run.
+
+    The SQL page offers these. An example with a {placeholder} is left out.
+    """
+    section = SCHEMA_CARD.split("## Worked examples", 1)[1]
+    examples = []
+    for block in re.split(r"\n\s*\n", section.strip()):
+        lines = block.strip("\n").splitlines()
+        if not lines or not lines[0].startswith("Q: "):
+            continue
+        sql = textwrap.dedent("\n".join(lines[1:])).strip()
+        if sql and "{" not in sql:
+            examples.append((lines[0][3:].strip(), sql))
+    return examples
 
 
-def execute_sql(query: str) -> tuple[pd.DataFrame | None, str | None]:
-    """Run a guarded read-only SELECT. Returns (dataframe, error)."""
-    q = query.strip().rstrip(";")
-    low = q.lower()
-    if not (low.startswith("select") or low.startswith("with")):
-        return None, "only SELECT / WITH queries are allowed."
-    for banned in _BANNED:
-        if f" {banned} " in f" {low} ":
-            return None, f"'{banned}' is not permitted; this connection is read-only."
+def connect(db: str | None = None) -> duckdb.DuckDBPyConnection:
+    """A read-only connection that can reach the facility database and nothing else.
+
+    Everything in the app opens the database through here. DuckDB refuses a
+    second connection to an open file with different settings, so a page that
+    connected any other way would fail whenever a query was running.
+    """
+    return duckdb.connect(db or DB, read_only=True, config=_CONFIG)
+
+
+def check_sql(query: str) -> str | None:
+    """Why a query may not run, or None if it may: one statement, and a read."""
     try:
-        con = duckdb.connect(DB, read_only=True)
-        df = con.execute(q).df()
-        con.close()
-        return df, None
+        statements = duckdb.extract_statements(query)
+    except duckdb.Error as e:
+        return f"could not parse the query: {e}"
+    if len(statements) != 1:
+        return "send one statement at a time."
+    if statements[0].type != duckdb.StatementType.SELECT:
+        return "only SELECT / WITH queries are allowed; this connection is read-only."
+    return None
+
+
+def execute_sql(
+    query: str,
+    *,
+    max_rows: int = MAX_ROWS,
+    timeout_s: float = TIMEOUT_S,
+    db: str | None = None,
+) -> tuple[pd.DataFrame | None, str | None]:
+    """Run one read-only query. Returns (dataframe, error).
+
+    At most `max_rows` rows come back, in the query's own order;
+    `df.attrs["truncated"]` says whether there were more. A query still running
+    after `timeout_s` seconds is stopped.
+    """
+    err = check_sql(query)
+    if err:
+        return None, err
+    try:
+        con = connect(db)
     except Exception as e:
         return None, str(e)
+    timer = threading.Timer(timeout_s, con.interrupt)
+    timer.daemon = True
+    timer.start()
+    try:
+        df = con.sql(query).limit(max_rows + 1).df()
+    except duckdb.InterruptException:
+        return None, f"the query ran longer than {timeout_s:g} s and was stopped."
+    except Exception as e:
+        return None, str(e)
+    finally:
+        timer.cancel()
+        con.close()
+    truncated = len(df) > max_rows
+    df = df.head(max_rows)
+    df.attrs["truncated"] = truncated
+    return df, None
 
 
-@beta_tool
-def run_sql(query: str) -> str:
-    """Run a read-only DuckDB SELECT against the facility database.
+def make_tools(log: list) -> list:
+    """The model's tools for one question, writing every query it runs to `log`.
 
-    Args:
-        query: A single SELECT (or WITH ... SELECT) statement. Query
-            `v_facility` (one row per resolved facility) and `v_source_record`
-            (provenance); they join on `facility_uid`. CAG audit data is in
-            `v_cag_district`, `v_cag_facility` and `v_cag_entity`. Results are
-            truncated to 100 rows.
+    Each entry: {"sql": str, "df": DataFrame | None, "error": str | None}. The
+    log is per question so that, on a hosted copy, two people asking at once
+    never see each other's queries.
     """
-    df, err = execute_sql(query)
-    QUERY_LOG.append({"sql": query.strip(), "df": df, "error": err})
-    if err:
-        return f"SQL ERROR: {err}"
-    if df.empty:
-        return "0 rows."
-    out = df.head(100).to_string(index=False)
-    if len(df) > 100:
-        out += f"\n… {len(df):,} rows total, showing first 100."
-    return out
 
+    @beta_tool
+    def run_sql(query: str) -> str:
+        """Run a read-only DuckDB SELECT against the facility database.
 
-@beta_tool
-def get_schema_card() -> str:
-    """Return the schema, column semantics, known data-quality traps, and example queries."""
-    return SCHEMA_CARD
+        Args:
+            query: A single SELECT (or WITH ... SELECT) statement. Query
+                `v_facility` (one row per resolved facility) and `v_source_record`
+                (provenance); they join on `facility_uid`. CAG audit data is in
+                `v_cag_district`, `v_cag_facility` and `v_cag_entity`. Results are
+                truncated to 100 rows.
+        """
+        df, err = execute_sql(query)
+        log.append({"sql": query.strip(), "df": df, "error": err})
+        if err:
+            return f"SQL ERROR: {err}"
+        if df.empty:
+            return "0 rows."
+        out = df.head(100).to_string(index=False)
+        if len(df) > 100:
+            more = "or more " if df.attrs.get("truncated") else ""
+            out += f"\n… {len(df):,} rows {more}in total, showing first 100."
+        return out
 
+    @beta_tool
+    def get_schema_card() -> str:
+        """Return the schema, column semantics, known data-quality traps, and example queries."""
+        return SCHEMA_CARD
 
-TOOLS = [run_sql, get_schema_card]
+    return [run_sql, get_schema_card]
 
 
 def build_client() -> anthropic.Anthropic:
@@ -388,13 +452,13 @@ def answer(client: anthropic.Anthropic, messages: list) -> tuple[str, list, list
     Returns (reply_text, updated_messages, queries) where `queries` is the list
     of SQL statements executed this turn with their result frames.
     """
-    reset_log()
+    log: list = []
     kwargs = dict(
         model=MODEL,
         max_tokens=MAX_TOKENS,
         thinking={"type": "adaptive"},
         system=SYSTEM,
-        tools=TOOLS,
+        tools=make_tools(log),
         messages=messages,
     )
     # Claude Opus 5's safety classifiers can decline a request; server-side
@@ -408,7 +472,7 @@ def answer(client: anthropic.Anthropic, messages: list) -> tuple[str, list, list
     except anthropic.BadRequestError:
         turns = list(client.beta.messages.tool_runner(**kwargs))
 
-    queries = list(QUERY_LOG)
+    queries = list(log)
     if not turns:
         return "(no response)", messages, queries
 
